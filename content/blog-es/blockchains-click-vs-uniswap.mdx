@@ -1,44 +1,114 @@
 ---
-title: "Blockchains.Click vs. Uniswap: Comparando Comisiones y Modelo de Swap Cross-Chain"
-metaTitle: "Blockchains.Click vs. Uniswap: Comisiones y Modelo"
-description: "Las comisiones de pool de Uniswap más el ruteo cross-chain por subasta de UniswapX, comparadas contra la comisión plana de 0.25% por tramo de Blockchains.Click, mostrada antes de firmar."
+title: "Blockchains.Click vs. Uniswap: comisiones cross-chain"
+metaTitle: "Blockchains.Click vs. Uniswap: comisiones"
+description: "Blockchains.Click vs. Uniswap: comisión de la app, del pool, gas y cobertura cross-chain con Solana, y cómo comparar dos cotizaciones."
 date: "2026-08-25"
+updatedDate: "2026-12-07"
 category: "Guías"
 faq:
-  - question: "¿Uniswap cobra una comisión de plataforma?"
-    answer: "Uniswap eliminó su comisión de interfaz de 0.15% en 2026. Lo que sigues pagando es la comisión propia del nivel del pool de liquidez (típicamente entre 0.01% y 1%, elegida por el pool mismo, no por Uniswap como empresa) más el gas."
-  - question: "¿Uniswap puede hacer swaps cross-chain?"
-    answer: "Sí, a través de UniswapX — en lugar de una operación directa en un AMM, firmas una orden off-chain y una red de \"fillers\" en competencia la ejecuta mediante una subasta holandesa, que puede cruzar cadenas. El costo de esa subasta queda incluido en la cantidad de destino que se te cotiza, no se muestra como una línea de comisión separada."
-  - question: "¿Qué cobra Blockchains.Click?"
-    answer: "Una comisión plana de 0.25% por tramo, mostrada antes de firmar. Un swap dentro de la misma cadena o un swap directo de SOL a la cadena destino es un tramo (0.25% total); un swap que empieza en un token SPL que primero necesita convertirse a SOL son dos tramos (0.5% total). La tasa nunca depende de qué ruta o filler se elija."
+  - question: "¿Puedo ver una cotización de Blockchains.Click sin conectar una wallet?"
+    answer: "Sí. Puedes ver primero la tasa en vivo y el desglose de comisiones, y conectar tu wallet solo cuando quieras confirmar el swap."
+  - question: "¿Necesito una wallet en las dos cadenas para un swap de Solana a EVM?"
+    answer: "Necesitas una wallet en la cadena de origen para firmar. El destino puede ser tu propia wallet u otra dirección que indiques, y no hace falta conectarla."
+  - question: "¿Puedo cambiar la dirección de destino después de cotizar?"
+    answer: "No. La dirección de destino queda fija al momento de cotizar, así que revisa cada carácter antes de confirmar."
+  - question: "¿Cuánto tarda un swap cross-chain en Blockchains.Click?"
+    answer: "En las rutas de Relay depende de las condiciones de red en ambas cadenas y no se garantiza un tiempo fijo. Los pares con Bitcoin o Sui suelen entregar pocos minutos después de que se confirma tu depósito."
+  - question: "¿Hay un monto mínimo para swaps con Bitcoin o Sui?"
+    answer: "Sí. ChangeNOW define un mínimo por par que se mueve con las tasas en vivo. Si tu monto es muy bajo, la cotización te muestra el mínimo actual."
 mentions:
   - "Uniswap"
-  - "UniswapX"
 ---
 
-Uniswap y Blockchains.Click resuelven un objetivo final similar — llevarte del token A al token B — a través de mecanismos genuinamente distintos, y ahí es exactamente donde la comparación de comisiones se vuelve confusa si solo miras un porcentaje de portada.
+Uniswap y Blockchains.Click pueden convertir un token en otro, pero no cobran igual ni cubren las mismas rutas. Un solo porcentaje anunciado esconde casi todo el panorama. Esta guía separa el costo en partes, muestra dónde encaja cada producto y te da una forma sencilla de revisar tu propia operación.
 
-## Cómo cotiza Uniswap un swap
+## Comisiones de Blockchains.Click vs. Uniswap: respuesta corta
 
-Un trade de Uniswap dentro de la misma cadena pasa por un pool de liquidez AMM, y la comisión que pagas es el propio nivel de comisión del pool — comúnmente entre 0.01% y 1%, definido por pool (un par de stablecoins podría usar el nivel más bajo, un par volátil uno más alto). Uniswap como empresa solía agregar su propia comisión de interfaz de 0.15% encima de eso; **esa comisión se eliminó en 2026**, así que hoy lo que pagas a nivel de pool está cerca de la comisión propia del pool más el gas — sin margen adicional de plataforma.
+En la comisión de la aplicación, Uniswap es más barato: su propuesta UNIfication fija en cero las comisiones de interfaz de Uniswap Labs, mientras Blockchains.Click cobra 0.25% por tramo en rutas de Jupiter y Relay. La diferencia real está en la cobertura: Blockchains.Click une Solana con cadenas EVM, algo que Uniswap no hace según su ayuda.
 
-## Cómo maneja Uniswap el cross-chain
-
-Los trades cross-chain en Uniswap corren a través de **UniswapX**: en lugar de ejecutarse directamente contra un pool, firmas una orden off-chain, y una red de "fillers" en competencia hace ofertas para ejecutarla mediante una subasta holandesa — incluyendo entre cadenas distintas. Esto tiene ventajas reales (ejecución sin gas para quien hace el swap en algunas rutas, protección contra MEV), pero el costo de ganar esa subasta queda incluido en la cantidad de destino que se te cotiza, no se desglosa como un porcentaje de comisión visible. Ves el número final, no un desglose de comisión de pool vs. spread del filler vs. costo de bridge.
-
-## Cómo cotiza Blockchains.Click un swap
-
-Una comisión plana de **0.25% por tramo**, mostrada antes de firmar, siempre. Un swap dentro de la misma cadena o un swap directo de SOL a la cadena destino es un tramo (0.25% total). Un swap que empieza en un token SPL que primero necesita convertirse a SOL son dos tramos (0.5% total). La tasa no cambia según qué ruta, filler o pool se elija por debajo — es fija y se muestra desde el inicio.
-
-| | Uniswap | Blockchains.Click |
+| Costo o función | Uniswap | Blockchains.Click |
 |---|---|---|
-| Comisión misma cadena | Nivel propio del pool (~0.01%-1%) + gas, sin comisión de plataforma separada desde 2026 | 0.25% plano + gas |
-| Mecanismo cross-chain | Fillers de subasta holandesa de UniswapX | Jupiter (tramo Solana) + red de solvers de Relay |
-| Visibilidad del costo cross-chain | Incluido en la cantidad de destino cotizada, sin desglose | 0.25% plano por tramo, mostrado antes de firmar |
-| Predictibilidad de la comisión | Varía según el nivel del pool y el resultado de la subasta | Fija, la misma tasa en cada swap |
+| Comisión de app o plataforma | Cero de parte de Uniswap Labs | 0.25% por tramo en rutas de Jupiter y Relay |
+| Otros costos a revisar | Comisión del pool y gas | Gas de red, o la tasa de ChangeNOW en sus pares |
+| Swap cross-chain directo entre Solana y EVM | No, según el centro de ayuda de Uniswap | Sí, mediante Relay |
+| Rutas con Bitcoin y Sui | No se revisó en esta comparación | Sí, mediante ChangeNOW |
 
-## ¿Cuál modelo es "mejor"?
+## Cuánto cuesta un swap en Uniswap sin comisión de interfaz
 
-Ninguno es estrictamente más barato en todos los casos — un pool de Uniswap muy líquido en su nivel de comisión más bajo puede ganarle a 0.25%, y la competencia de fillers de UniswapX a veces puede lograr un mejor precio neto que una cotización de tasa fija. Lo que Blockchains.Click optimiza específicamente es la **predictibilidad**: el mismo número de 0.25% por tramo, mostrado antes de firmar, sin importar qué pools o fillers estén involucrados por debajo.
+Una comisión de interfaz de cero no vuelve gratis un swap en Uniswap. Sigues pagando la comisión del pool de liquidez que usa tu operación, más el gas de la red. La propuesta UNIfication, publicada el 10 de noviembre de 2025, también deja en cero las comisiones de Uniswap Labs en la wallet y la API.
 
-[Prueba una cotización](/swap) y mira la comisión exacta antes de comprometerte a nada.
+Un pool de liquidez es un fondo compartido de tokens contra el que operas. Quienes llenan ese fondo se llaman proveedores de liquidez, y la comisión del pool es su pago. La misma propuesta también da al protocolo una parte de esa comisión:
+
+- **Pools v2:** una vez activada la comisión de protocolo, 0.25% va a los proveedores de liquidez y 0.05% al protocolo.
+- **Pools v3 de 0.01% y 0.05%:** la parte del protocolo empezaría en un cuarto de la comisión de los proveedores de liquidez.
+- **Pools v3 de 0.30% y 1%:** la parte del protocolo empezaría en un sexto de la comisión de los proveedores de liquidez.
+
+Estos son los niveles escritos en la propuesta, y no necesariamente aplican hoy a todos los pools.
+
+Para ti, el pool en el que cae tu operación importa mucho. Un pool de 1% cobra una tasa cien veces mayor que uno de 0.01%. En una operación de $1,000, es la diferencia entre unos 10 centavos y unos $10 de comisión de pool, antes del gas. Lee la comisión que se muestra para tu operación en lugar de asumir un solo número para todo Uniswap.
+
+El gas va aparte de ambas. Depende de la red en la que operas y de qué tan ocupada esté, así que el mismo par de tokens puede costar distinto según el día. Las operaciones pequeñas son las que más lo sienten, porque el gas no baja solo porque tu operación sea chica.
+
+## Qué cobra Blockchains.Click en cada ruta
+
+Blockchains.Click cobra una comisión de plataforma de 0.25% por tramo en las rutas que pasan por Jupiter o Relay, más el gas de la red. Un swap de token nativo entre Solana y una cadena EVM usa un tramo. Los pares con Bitcoin o Sui no llevan comisión de plataforma separada.
+
+Un tramo es un paso de la ruta. Así se ve en la práctica:
+
+- **SOL a ETH, o ETH a SOL:** un tramo de Relay a 0.25%. Puedes revisar ambos sentidos en las páginas de [Solana a Ethereum](/swap/solana-to-ethereum) y [Ethereum a Solana](/swap/ethereum-to-solana).
+- **Un token de Solana distinto de SOL hacia otra cadena:** Jupiter lo convierte primero y luego Relay lo entrega. Son dos tramos de 0.25% cada uno, 0.5% en total.
+- **Pares con Bitcoin y Sui, como [Solana a Bitcoin](/swap/solana-to-bitcoin):** pagas la tasa de cambio en vivo de ChangeNOW, que aparece en la cotización, más la comisión de transacción de cada red.
+
+En dinero, si el monto que llega vale $1,000, un tramo de 0.25% es de unos $2.50 y dos tramos son unos $5. El paso de revisión muestra los tramos de comisión que aplican a tu swap antes de firmar, así que no tienes que calcularlos.
+
+La ruta de Bitcoin y Sui también tiene otro modelo de confianza. Es custodial: envías fondos a una dirección de depósito que controla ChangeNOW, y ChangeNOW te envía el otro activo. Que falte la comisión de plataforma no significa que el swap no cueste nada, porque la tasa de cambio es parte de lo que pagas. Si te importa conservar tus llaves durante toda la operación, considéralo antes de elegir esta ruta.
+
+## Swaps cross-chain con Solana: dónde se diferencian
+
+Uniswap no se limita a cadenas EVM. Su aplicación web admite swaps en Solana desde octubre de 2025, enrutados mediante la API de Jupiter. Según el centro de ayuda de Uniswap, a diciembre de 2026, esos swaps se quedan dentro de Solana: no puedes cruzar directamente entre Solana y una cadena EVM.
+
+Blockchains.Click tiene rutas en ambos sentidos entre Solana y Ethereum, Base, Arbitrum, Optimism, Polygon, Avalanche y Robinhood Chain. Eliges el token que vendes y el que quieres, revisas la cotización y firmas. No hay un paso manual de bridge ni tienes que hacer wrapping.
+
+Supón que tienes SOL y necesitas ETH en Base. Un swap dentro de Solana no mueve tus fondos a Base, por bueno que sea su precio. La ruta de [Solana a Base](/swap/solana-to-base) está hecha para ese movimiento. Si mover valor entre redes es nuevo para ti, lee primero [qué es un swap cross-chain](/es/blog/que-es-un-swap-cross-chain).
+
+Más allá de las cadenas EVM, Blockchains.Click también tiene pares que conectan Bitcoin y Sui con Solana, con Ethereum y entre sí.
+
+## Cómo comparar cotizaciones de Uniswap y Blockchains.Click
+
+Compara la cantidad final que recibirías, no la comisión anunciada. Pide las dos cotizaciones con el mismo token de entrada, el mismo monto y el mismo token de destino, una justo después de la otra. Luego resta el gas que pagues aparte. La ruta que te deje más es la más barata para esa operación.
+
+Usa esta lista:
+
+1. **Iguala los datos.** Usa la misma cadena de origen, token, monto, cadena de destino y token de destino.
+2. **Lee cada línea de costo.** Busca la comisión de app o plataforma, la del pool o protocolo, cualquier costo de relayer o bridge, y el gas.
+3. **Revisa qué ya está incluido.** Mira si la cantidad a recibir se muestra antes o después de esos costos, para no contar uno dos veces.
+4. **Cuenta cada paso.** Si un camino necesita dos o más transacciones, suma el gas y las comisiones de todas.
+5. **Actualiza antes de firmar.** Las tasas en vivo se mueven, así que una cotización vieja es mala base para decidir.
+
+Una cotización sin comisión de app puede entregar menos que una que sí la tiene, y también puede pasar lo contrario. La profundidad del pool, la ruta y el gas influyen en el resultado. Por eso el porcentaje solo no te dice qué opción gana.
+
+Confirma además que el token que recibes es el que querías. Dos tokens pueden compartir símbolo, así que revisa la dirección del contrato o del mint cuando trates con un activo poco conocido, como una meme coin nueva.
+
+## Cuándo usar Uniswap y cuándo Blockchains.Click
+
+Empieza con Uniswap para un swap que se queda en una sola cadena, donde su ventaja en comisión de aplicación aplica de forma directa. Elige Blockchains.Click cuando la operación deba pasar entre Solana y una cadena EVM, o incluya Bitcoin o Sui. Entre dos cadenas EVM no afirmamos ventaja: cotiza también en Uniswap.
+
+Tres ejemplos rápidos:
+
+- **Quieres cambiar un token de Ethereum por otro.** Empieza con Uniswap y revisa la comisión del pool y el gas.
+- **Tienes una meme coin de Solana y ahora quieres ETH.** Cotiza la ruta directa de Blockchains.Click y cuenta los dos tramos.
+- **Quieres BTC a partir de tu SOL.** Usa el par de ChangeNOW solo si aceptas el paso de depósito custodial.
+
+Si quieres sumar más opciones cross-chain a tu comparación, mira [cómo se compara Blockchains.Click con Jumper y deBridge](/blog/blockchains-click-vs-jumper-vs-debridge).
+
+<Callout href="/swap" cta="Ver cotización en vivo">
+  Ingresa tus propios tokens y monto, y pon el resultado junto a tu cotización de Uniswap.
+</Callout>
+
+## Fuentes
+
+Los datos sobre Uniswap de esta comparación vienen de las tres páginas de Uniswap de abajo, según esta actualización de diciembre de 2026. Las comisiones y rutas de Blockchains.Click reflejan la configuración actual del producto. Todo esto puede cambiar, así que confirma los números en tu cotización en vivo antes de firmar.
+
+- [Uniswap: propuesta UNIfication](https://blog.uniswap.org/unification)
+- [Uniswap: Solana ya está disponible](https://blog.uniswap.org/solana-now-live)
+- [Centro de ayuda de Uniswap: qué son los swaps crosschain](https://support.uniswap.org/hc/en-us/articles/43793128689549-What-are-crosschain-swaps)

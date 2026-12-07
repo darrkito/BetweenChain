@@ -1,44 +1,114 @@
 ---
-title: "Blockchains.Click vs. Uniswap: Comparing Cross-Chain Swap Fees and Model"
-metaTitle: "Blockchains.Click vs. Uniswap: Fees Compared"
-description: "Uniswap's AMM pool fees plus UniswapX's auction-based cross-chain routing, compared to Blockchains.Click's flat 0.25%-per-leg fee shown before you sign."
+title: "Blockchains.Click vs. Uniswap: Cross-Chain Swap Fees"
+metaTitle: "Blockchains.Click vs. Uniswap Fees"
+description: "Blockchains.Click vs. Uniswap: app fee, pool fee, gas and Solana cross-chain coverage, plus how to compare two quotes before you sign a swap."
 date: "2026-08-25"
+updatedDate: "2026-12-07"
 category: "Guides"
 faq:
-  - question: "Does Uniswap charge a platform fee?"
-    answer: "Uniswap removed its 0.15% interface fee in 2026. What you still pay is the liquidity pool's own fee tier (typically 0.01%-1%, chosen per pool by the pool itself, not by Uniswap as a company) plus gas."
-  - question: "Can Uniswap do cross-chain swaps?"
-    answer: "Yes, via UniswapX — instead of a direct AMM trade, you sign an off-chain order and a network of competing fillers executes it via a Dutch auction, which can span chains. The cost of that auction is embedded in the destination amount you're quoted, not shown as a separate fee line."
-  - question: "What does Blockchains.Click charge?"
-    answer: "A flat 0.25% per leg, shown before you sign. A same-chain swap or a direct SOL-to-destination-chain swap is one leg (0.25% total); a swap starting from an SPL token that first needs converting to SOL is two legs (0.5% total). The rate never depends on which route or filler gets picked."
+  - question: "Can I see a Blockchains.Click quote without connecting a wallet?"
+    answer: "Yes. You can preview the live rate and the fee breakdown first, and connect your wallet only when you are ready to confirm the swap."
+  - question: "Do I need a wallet on both chains for a Solana to EVM swap?"
+    answer: "You need a wallet on the source chain to sign. The destination can be your own wallet or another address you specify, and it does not need to be connected."
+  - question: "Can I change the destination address after I get a quote?"
+    answer: "No. The destination address is locked in at quote time, so check every character before you confirm."
+  - question: "How long does a Blockchains.Click cross-chain swap take?"
+    answer: "On Relay routes it depends on network conditions on both chains, and no fixed time is guaranteed. Bitcoin and Sui pairs usually deliver a few minutes after your deposit confirms."
+  - question: "Is there a minimum amount for Bitcoin or Sui swaps?"
+    answer: "Yes. ChangeNOW sets a minimum for each pair that moves with live rates. If your amount is too small, the quote tells you the current minimum."
 mentions:
   - "Uniswap"
-  - "UniswapX"
 ---
 
-Uniswap and Blockchains.Click solve a similar end goal — get you from token A to token B — through genuinely different mechanisms, and that difference is exactly where the fee comparison gets confusing if you only look at a headline percentage.
+Uniswap and Blockchains.Click can both turn one token into another, but they do not charge for it the same way or cover the same routes. A single headline percentage hides most of the picture. This guide splits the cost into its parts, shows where each product fits, and gives you a simple way to check your own trade.
 
-## How Uniswap prices a swap
+## Blockchains.Click vs. Uniswap fees: the short answer
 
-A same-chain Uniswap trade goes through an AMM liquidity pool, and the fee you pay is the pool's own fee tier — commonly somewhere in the 0.01%-1% range, set per pool (a stablecoin pair might use the lowest tier, a volatile pair a higher one). Uniswap the company used to add its own 0.15% interface fee on top of that; **that fee was removed in 2026**, so today what you pay at the pool level is close to the pool's own fee plus gas — no separate platform markup.
+On the app fee line, Uniswap is cheaper: its UNIfication proposal sets Uniswap Labs interface fees to zero, while Blockchains.Click charges 0.25% per leg on its Jupiter and Relay routes. The real difference is coverage. Blockchains.Click offers direct routes between Solana and EVM chains, which Uniswap's help center says Uniswap does not.
 
-## How Uniswap handles cross-chain
-
-Cross-chain trades on Uniswap run through **UniswapX**: instead of executing directly against a pool, you sign an off-chain order, and a network of competing "fillers" bids to execute it via a Dutch auction — including across chains. This has real upsides (gasless execution for the swapper on some routes, MEV protection), but the cost of winning that auction is baked into the destination amount you're quoted, not broken out as a visible fee percentage. You see the final number, not a line-item breakdown of pool fee vs. filler spread vs. bridging cost.
-
-## How Blockchains.Click prices a swap
-
-A flat **0.25% per leg**, shown before you sign, every time. A same-chain swap or a direct SOL-to-destination-chain swap is one leg (0.25% total). A swap starting from an SPL token that first needs converting to SOL is two legs (0.5% total). The rate doesn't move based on which route, filler, or pool gets selected under the hood — it's fixed and disclosed upfront.
-
-| | Uniswap | Blockchains.Click |
+| Cost or feature | Uniswap | Blockchains.Click |
 |---|---|---|
-| Same-chain fee | Pool's own tier (~0.01%-1%) + gas, no separate platform fee since 2026 | Flat 0.25% + gas |
-| Cross-chain mechanism | UniswapX Dutch-auction fillers | Jupiter (Solana leg) + Relay solver network |
-| Cross-chain cost visibility | Embedded in quoted destination amount, not itemized | Flat 0.25% per leg, shown before signing |
-| Fee predictability | Varies by pool tier and auction result | Fixed, same rate on every swap |
+| App or platform fee | Zero from Uniswap Labs | 0.25% per leg on Jupiter and Relay routes |
+| Other costs to check | Pool fee and network gas | Network gas, or ChangeNOW's rate on its pairs |
+| Direct Solana and EVM cross-chain swap | No, per Uniswap's help center | Yes, through Relay |
+| Bitcoin and Sui routes | Not checked for this comparison | Yes, through ChangeNOW |
 
-## Which model is "better"?
+## What a Uniswap swap costs with no interface fee
 
-Neither is strictly cheaper in every case — a very liquid same-chain Uniswap pool at its lowest fee tier can beat 0.25%, and UniswapX's filler competition can sometimes land a better net price than a fixed-rate quote. What Blockchains.Click optimizes for specifically is **predictability**: the same 0.25%-per-leg number, disclosed before you sign, regardless of which pools or fillers are involved behind the scenes — see [how that same flat rate compares to Jumper and deBridge](/blog/blockchains-click-vs-jumper-vs-debridge) for a similar breakdown against two other cross-chain platforms.
+A zero interface fee does not make a Uniswap swap free. You still pay the fee of the liquidity pool your trade uses, plus the gas of the network. The UNIfication proposal, published on November 10, 2025, also sets Uniswap Labs fees on the wallet and the API to zero.
 
-[Try a quote](/swap) and see the exact fee before you commit to anything.
+A liquidity pool is a shared pot of tokens that you trade against. The people who fill that pot are called liquidity providers, and the pool fee is how they get paid. The same proposal also gives the protocol itself a share of that fee:
+
+- **v2 pools:** once the protocol fee is switched on, 0.25% goes to liquidity providers and 0.05% goes to the protocol.
+- **v3 pools at 0.01% and 0.05%:** the protocol share would start at one quarter of the liquidity provider fee.
+- **v3 pools at 0.30% and 1%:** the protocol share would start at one sixth of the liquidity provider fee.
+
+These are the levels written in the proposal, and they do not necessarily apply to every pool today.
+
+For you as a swapper, the pool you land in matters a lot. A 1% pool charges one hundred times the rate of a 0.01% pool. On a $1,000 trade, that is the gap between about 10 cents and about $10 in pool fee, before gas. Read the fee shown for your specific trade instead of assuming one number for all of Uniswap.
+
+Gas is separate from both. It depends on the network you trade on and how busy it is, so the same token pair can cost different amounts on different days. Small trades feel this the most, because gas does not shrink just because your trade is small.
+
+## What Blockchains.Click charges on each route
+
+Blockchains.Click charges a platform fee of 0.25% per leg on routes that run through Jupiter or Relay, plus network gas. A native token swap between Solana and an EVM chain uses one leg. Pairs involving Bitcoin or Sui work differently: they carry no separate Blockchains.Click platform fee.
+
+A leg is one step of the route. Here is how that plays out:
+
+- **SOL to ETH, or ETH to SOL:** one Relay leg at 0.25%. You can check both directions on the [Solana to Ethereum](/swap/solana-to-ethereum) and [Ethereum to Solana](/swap/ethereum-to-solana) pages.
+- **A Solana token other than SOL to another chain:** Jupiter converts it first, then Relay delivers it. That is two legs at 0.25% each, or 0.5% in total.
+- **Bitcoin and Sui pairs, such as [Solana to Bitcoin](/swap/solana-to-bitcoin):** you pay ChangeNOW's live exchange rate, shown in the quote, plus each network's transaction fee.
+
+In money terms, if the amount arriving is worth $1,000, one 0.25% leg is about $2.50 and two legs are about $5. The review step lists the fee legs that apply to your swap before you sign, so you do not have to work them out yourself.
+
+The Bitcoin and Sui route also has a different trust model. It is custodial: you send funds to a deposit address that ChangeNOW controls, and ChangeNOW sends the other asset back. The missing platform fee does not mean the swap costs nothing, because the exchange rate is part of what you pay. If holding your own keys through the whole trade matters to you, weigh that before choosing this route.
+
+## Cross-chain swaps with Solana: where the two differ
+
+Uniswap is not limited to EVM chains. Its web app has supported Solana swaps since October 2025, routed through the Jupiter API. According to Uniswap's help center, as of December 2026, those swaps stay inside Solana: you cannot cross directly between Solana and an EVM chain on Uniswap.
+
+Blockchains.Click has routes in both directions between Solana and Ethereum, Base, Arbitrum, Optimism, Polygon, Avalanche and Robinhood Chain. You pick the token you are selling and the token you want, review the quote, and sign. There is no manual bridging step and no wrapping for you to handle.
+
+Say you hold SOL and need ETH on Base. A swap inside Solana will not move your funds to Base, however good its price is. The [Solana to Base](/swap/solana-to-base) route is built for that exact move. If the idea of moving value between networks is new to you, read [how cross-chain swaps work](/blog/how-cross-chain-swaps-work) first.
+
+Beyond EVM chains, Blockchains.Click also has pairs that connect Bitcoin and Sui with Solana, with Ethereum and with each other.
+
+## How to compare Uniswap and Blockchains.Click quotes
+
+Compare the final amount you would receive, not the headline fee. Request both quotes for the same input token, the same amount and the same destination token, one right after the other. Then subtract any gas you pay separately. The route that leaves you with more is cheaper for that trade.
+
+Use this checklist:
+
+1. **Match the inputs.** Use the same source chain, token, amount, destination chain and destination token.
+2. **Read every cost line.** Look for an app or platform fee, a pool or protocol fee, any relayer or bridge cost, and gas.
+3. **Check what is already included.** See whether the received amount is shown before or after those costs, so you do not count one twice.
+4. **Count every step.** If one path needs two or more transactions, add the gas and the fees for all of them.
+5. **Refresh before signing.** Live rates move, so an old quote is a poor basis for a choice.
+
+A quote with no app fee can still deliver less than a quote that has one, and the reverse can happen too. Pool depth, route and gas all feed into the result. That is why the percentage alone cannot tell you which option wins.
+
+Also confirm that the token you receive is the one you meant to get. Two tokens can share a symbol, so check the contract or mint address when you deal with a less known asset, such as a new meme coin.
+
+## When to use Uniswap and when to use Blockchains.Click
+
+Start with Uniswap for a swap that stays on a single chain, where its app fee advantage applies directly. Choose Blockchains.Click when the trade has to move between Solana and an EVM chain, or involves Bitcoin or Sui. For trades between two EVM chains, we claim no advantage, so quote Uniswap as well.
+
+Three quick examples:
+
+- **You want to trade one Ethereum token for another.** Begin with Uniswap and check the pool fee and gas.
+- **You hold a Solana meme coin and now want ETH.** Quote the direct Blockchains.Click route and count both legs.
+- **You want BTC from your SOL.** Use the ChangeNOW pair only if you accept the custodial deposit step.
+
+If you want more cross-chain options in your comparison, see [how Blockchains.Click compares to Jumper and deBridge](/blog/blockchains-click-vs-jumper-vs-debridge).
+
+<Callout href="/swap" cta="Get a live quote">
+  Enter your own tokens and amount, then put the result next to your Uniswap quote.
+</Callout>
+
+## Sources
+
+Uniswap facts in this comparison come from the three Uniswap pages below, as of this December 2026 update. Blockchains.Click fees and routes reflect the current product configuration. Fees, supported networks and protocol settings can change, so confirm the numbers in your own live quote before you sign a swap.
+
+- [Uniswap: UNIfication proposal](https://blog.uniswap.org/unification)
+- [Uniswap: Solana is now live](https://blog.uniswap.org/solana-now-live)
+- [Uniswap Help Center: What are crosschain swaps?](https://support.uniswap.org/hc/en-us/articles/43793128689549-What-are-crosschain-swaps)
