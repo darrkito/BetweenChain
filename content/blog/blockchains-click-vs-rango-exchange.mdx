@@ -1,47 +1,129 @@
 ---
-title: "Blockchains.Click vs. Rango Exchange: Fee Structure and Chain Coverage Compared"
-metaTitle: "Blockchains.Click vs. Rango Exchange"
-description: "Rango covers 74+ chains with zero platform fee. Blockchains.Click covers fewer chains with a flat, published fee. Here's what that tradeoff actually means."
+title: "Is Rango Exchange Legit? Fees and Chains Compared"
+metaTitle: "Is Rango Exchange Legit? Fees Compared"
+description: "Is Rango Exchange legit? Check its published audit reports, real swap costs and safety risks, then compare it with Blockchains.Click's 0.25% fee."
 date: "2026-08-25"
+updatedDate: "2026-12-07"
 category: "Guides"
 mentions:
   - "Rango Exchange"
 faq:
-  - question: "Does Rango Exchange charge a platform fee?"
-    answer: "Rango's own published positioning is a zero-platform-fee model — you pay the underlying bridge/DEX fees the selected route uses, but Rango itself doesn't add a separate percentage on top, per its own documentation as of August 2026."
-  - question: "How many chains does Rango support vs. Blockchains.Click?"
-    answer: "Rango connects 74+ blockchains and aggregates 150+ DEXs and bridges. Blockchains.Click covers a smaller, curated set — Solana, 40+ EVM chains via Relay, plus native Bitcoin and Sui via ChangeNOW — routed through two specific engines (Jupiter and Relay) rather than a broad aggregator layer."
-  - question: "If Rango has no platform fee, why would anyone pay Blockchains.Click's 0.25%?"
-    answer: "Zero platform fee doesn't mean zero cost — Rango's total is whatever the underlying route's bridge/DEX fees add up to, which varies by route and isn't fixed in advance. Blockchains.Click's 0.25% per leg is a known number before you sign, which some users trade a possibly-lower-but-variable Rango total for."
+  - question: "Do I need to connect a wallet to preview a Blockchains.Click quote?"
+    answer: "No. You can preview the live rate and fee breakdown without a wallet connection. You connect only when you want to confirm the swap."
+  - question: "Can Blockchains.Click send swapped tokens to a different address?"
+    answer: "Yes. On Solana and EVM pairs, the destination can be your own wallet or another address you specify, and it does not need to be connected. It is locked in at quote time, so check it carefully."
+  - question: "How long does a Blockchains.Click swap take?"
+    answer: "There is no guaranteed time for Solana and EVM swaps, because it depends on conditions on both chains. Bitcoin and Sui pairs usually take a few minutes after the deposit confirms."
+  - question: "Is there a minimum amount for Bitcoin and Sui swaps?"
+    answer: "Yes. ChangeNOW sets a minimum that moves with live rates, and the quote tells you the current figure if your amount is too small."
 ---
 
-<QuickFacts items='["Rango: 74+ chains, 150+ DEXs/bridges aggregated, zero platform fee (route fees still apply)", "Blockchains.Click: Solana + 40+ EVM chains + native Bitcoin/Sui, flat 0.25% per leg", "Rango total cost varies by which underlying route gets selected; Blockchains.Click does not", "Bitcoin and Sui on Blockchains.Click route through ChangeNOW directly — no wrapped-token step"]' />
+<QuickFacts items='["Rango publishes audit reports from PeckShield and AstraSec; an audit does not remove risk", "The official Rango app adds no Rango fee, but network and route fees still apply", "Rango API integrations usually add a 0.15% Rango fee", "Blockchains.Click charges 0.25% per leg on Jupiter and Relay swaps", "Bitcoin and Sui pairs on Blockchains.Click use ChangeNOW, which is custodial"]' />
 
-Rango Exchange and Blockchains.Click solve the same basic problem — getting a token from one chain to a different token on another chain — with genuinely different tradeoffs, not just different branding.
+Most people ask this right before connecting a wallet. Here is what you can check yourself, what a swap costs and where Blockchains.Click fits.
 
-## Chain coverage: breadth vs. curation
+## Is Rango Exchange legit?
 
-Rango's own positioning is broad by design: **74+ blockchains**, aggregating **150+ DEXs and bridges** into one interface, picking a route across whichever combination gets you there. That's a real advantage if you're moving between two less-common chains that a narrower tool simply doesn't reach.
+Rango Exchange is a working cross-chain swap aggregator with an official app, a documented fee structure and published third-party audit reports for its smart contracts. Those are real signs of a genuine project. They do not make it risk free: contract bugs, bridge problems and phishing copies can still cost you money.
 
-Blockchains.Click covers a smaller, deliberately curated set: **Solana and 40+ EVM chains** (via [Relay](https://relay.link)), plus **native Bitcoin and Sui** as direct swap origins or destinations (via ChangeNOW, no wrapped-token intermediate step). Within that set, routing is handled by exactly two engines — Jupiter for the Solana leg, Relay for cross-chain delivery — rather than a wide aggregator layer choosing among dozens of possible paths.
+An aggregator sends your swap through other swap and bridge protocols. That matters for safety, because the outcome depends on Rango and also on the route you end up using. A good review of one part tells you little about the others.
 
-## Fee model: zero-fee-but-variable vs. flat-but-narrower
+It helps to split the question into three smaller ones:
 
-Rango's model is **zero platform fee** — per its own documentation, it doesn't add its own percentage on top of a route. What you pay is whatever the underlying bridge and DEX combination for that specific route charges, which moves with market conditions and which route gets selected. "Zero platform fee" is a true statement; "the total cost is fixed" is not — those are different claims.
+- **Is the project real?** Rango has public documentation and a public app you can inspect.
+- **Has the code been reviewed?** Rango publishes audit reports, listed in the next section.
+- **Is my specific swap safe?** No review page can answer that. It depends on the link you opened, the route, the token and what you sign.
 
-Blockchains.Click charges a flat **0.25% per leg**: a same-chain swap or a swap starting from native SOL is one leg; converting an SPL token to SOL first adds a second leg (0.5% total). That rate doesn't change based on which underlying route gets picked, because there isn't a route-selection layer to vary — it's shown before you sign and stays what it says.
+Be careful with reviews and automatic trust scores that give a simple yes or no. A single score does not tell you which contracts your swap will touch or what your wallet is about to approve. The documents and the transaction in front of you tell you more.
 
-<StatBar title="At a glance" data='[{"label": "Rango chain coverage", "value": 74, "display": "74+ chains"}, {"label": "Rango DEXs/bridges aggregated", "value": 150, "display": "150+"}, {"label": "Blockchains.Click fee", "value": 0.25, "display": "0.25%/leg"}]' />
+## Which Rango audit reports can you read?
 
-## Which one actually fits
+Rango's documentation lists reports from two security firms, PeckShield and AstraSec. Each report covers a specific contract version or component, so read the scope before you rely on it. An audit is a review of certain code at a certain time. It is not a guarantee, insurance or a promise about future updates.
 
-If the swap you need touches a chain outside Solana/major-EVM/Bitcoin/Sui, Rango's broader reach is the more useful tool — that's not a close call. If you're swapping within that narrower set and want to know the exact cost before you commit, without needing to trust that a "zero fee" route selection is actually landing on the cheapest real total, the flat published rate is the more predictable choice. Neither claim ("more chains" vs. "fixed price") makes the other one wrong — they're optimizing for different things.
+These are the versioned reports on the audit page:
 
-<Callout href="/faq" cta="See the full fee breakdown">
-  Full detail on exactly how the 0.25%-per-leg model works, and how BTC/Sui swaps differ, is in the FAQ.
+- **PeckShield, June 26, 2023:** Rango V2, version 1.0.
+- **AstraSec, September 25, 2024:** version 2.1.
+- **AstraSec, October 15, 2025:** version 2.1.1.
+
+The same page also lists a PeckShield report on Rango Comet Intermediary, which is a separate component.
+
+When you open a report, look for three things. First, the version or component it names. Second, which contracts or files were in scope. Third, what the auditor found and whether each item is marked as fixed, acknowledged or still open.
+
+Then look at the date. Code changed after a report may include things the auditor never saw. A report also does not review your wallet, the website you typed or a fake token with a familiar name. This guide does not summarize the findings, so read the originals through the link under Sources.
+
+## What does a Rango swap actually cost?
+
+According to Rango's documentation, its official app at app.rango.exchange adds no Rango fee to swaps. You still pay network fees, plus the fees of the swap or bridge protocols in your route, which are calculated as a percentage of the amount. So zero platform fee does not mean a free swap.
+
+The zero applies to the official app, not to every place where you might use Rango. Integrations built on Rango's API, with either the public test key or a private key, usually have a 0.15% Rango fee added on top of the affiliate fee. The app that integrates Rango can also charge its own fee. If you reach Rango through a third party, you may pay more than in the official app.
+
+To read any quote properly, write down these items:
+
+- The token and amount you send.
+- The token and amount you are set to receive.
+- The network gas you pay on top.
+- Any bridge, protocol, platform or affiliate fee shown.
+
+The amount that arrives, together with the gas you pay, is what counts. Compare quotes only when they use the same pair and size and were taken close together, since a route can change from one moment to the next.
+
+## Rango fees vs. Blockchains.Click's 0.25%
+
+On platform fee alone, the Rango app is cheaper: Rango adds nothing there, while Blockchains.Click charges 0.25% per leg on swaps routed through Jupiter and Relay. Total cost is a separate question that only two live quotes can settle. Neither service is automatically cheapest for every pair or every amount.
+
+How many legs you pay depends on the shape of the swap:
+
+- **Native token to native token**, such as SOL to ETH: one leg, so 0.25% plus network gas.
+- **A Solana token other than SOL going to another chain:** a second 0.25% leg converts it before bridging.
+- **Bitcoin and Sui pairs:** these run through ChangeNOW with no separate Blockchains.Click platform fee. You pay ChangeNOW's live exchange rate and each network's transaction fee.
+
+As simple arithmetic, one 0.25% leg on a $1,000 swap is $2.50. A published rate lets you estimate our share in advance, but it is not the whole bill. Gas still applies, and the exchange rate still decides how much you receive.
+
+To test it with your own numbers, get a [cross-chain swap quote](/swap) and set it beside the Rango one. If you are weighing other routers too, see our [Jumper and deBridge comparison](/blog/blockchains-click-vs-jumper-vs-debridge).
+
+## Chain coverage: which swaps can each one handle?
+
+Blockchains.Click focuses on swaps between Solana and major EVM networks, plus Bitcoin and Sui pairs. Rango is a separate aggregator with its own route list, and we did not verify a current chain count for it. Before choosing, search both apps for your exact source chain, destination chain and token.
+
+Blockchains.Click has dedicated pages for swaps in both directions between Solana and Ethereum, Arbitrum, Avalanche, Base, Optimism, Polygon and Robinhood Chain. The [Solana to Ethereum](/swap/solana-to-ethereum) page is one example. Bitcoin and Sui pairs connect with Solana, Ethereum and each other, such as [Solana to Bitcoin](/swap/solana-to-bitcoin).
+
+One difference matters for safety. On Solana and EVM pairs, you sign the swap from your own wallet. The Bitcoin and Sui pairs are custodial: you send funds to a deposit address that ChangeNOW controls, and ChangeNOW sends the other asset back. If you do not want a third party to hold funds at any point, weigh that before you send anything.
+
+A long chain list is only useful if it includes your route. Check that the exact token contract on the destination chain is the one you want, because different tokens can share a name or ticker.
+
+## How to check a Rango swap before you sign
+
+Start with the address bar, then read the whole quote and the wallet prompt. The official app named in Rango's documentation is app.rango.exchange. Open it from a bookmark you saved yourself, not from an ad, a reply or a private message. If anything on screen differs from what you expected, stop and do not sign.
+
+Use this short checklist:
+
+1. **Confirm the domain** letter by letter before connecting your wallet.
+2. **Open the audit reports** from Rango's own documentation, not from a link someone sent you.
+3. **Check the destination** chain, token and address.
+4. **Read the received amount** and every fee line in the quote.
+5. **Inspect the token approval.** Note which token, how much and which contract. If your wallet lets you limit the amount, limit it to what this swap needs.
+6. **Test with a small amount** when the route is new to you.
+7. **Protect your seed phrase.** Never share it or your private key. Treat anyone who messages you first and claims to be support as a scammer.
+
+After the swap, save the transaction hash. If funds seem delayed, look up that hash on the source chain's block explorer and use only support channels linked from the official documentation.
+
+Then review the permissions you granted. Our guide to [revoking token approvals](/blog/revoke-token-approvals-crypto-security) explains that cleanup, and [swap security basics](/blog/swap-security-101) covers more habits that apply to any swap tool.
+
+## Which one should you use?
+
+Choose by the swap in front of you. The Rango app makes sense when you want no added platform fee or find your route there but not here. Blockchains.Click fits when your pair is on its list and you prefer a published per-leg rate. Compare both quotes when the amount matters.
+
+- **Your chain or token is missing from our picker:** check whether Rango offers it.
+- **Moving between Solana and a listed EVM network:** quote both and compare what arrives.
+- **Swapping Bitcoin or Sui:** decide first whether a custodial step is acceptable to you.
+
+<Callout href="/swap" cta="Get a live quote">
+  Pick your source chain, destination chain and token to see what Blockchains.Click offers for that route.
 </Callout>
 
 ## Sources
 
-- [Rango Docs — Rango vs. Competitors](https://docs.rango.exchange/rango-vs.-competitors)
-- [CoinCodeCap — Rango Exchange Review](https://coincodecap.com/rango-exchange-review)
+These two pages from Rango's own documentation support the Rango details in this guide. The first lists the published audit reports, and the second explains how fees apply in the official app and in API integrations. Open both before you swap, because documentation can change after this article is updated.
+
+- [Rango Docs: Audit Reports](https://docs.rango.exchange/smart-contracts/audit-reports)
+- [Rango Docs: Fee Structure](https://docs.rango.exchange/technical/fee-structure)
