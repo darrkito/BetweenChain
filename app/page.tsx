@@ -309,7 +309,7 @@ export default async function LandingPage() {
           </Link>
         </div>
         <div className="flex flex-col divide-y divide-hairline rounded-2xl border border-hairline bg-surface shadow-sm">
-          {FAQ_ITEMS.slice(0, 4).map((item) => (
+          {FAQ_ITEMS.map((item) => (
             <div key={item.question} className="flex flex-col gap-1.5 p-4">
               <h3 className="text-sm font-semibold text-ink">{item.question}</h3>
               <p className="max-w-[65ch] text-sm text-ink-muted">{item.answer}</p>

@@ -6,7 +6,7 @@ import { Reveal } from "@/app/components/Reveal";
 import { getAllBlogPostsEs } from "@/lib/content/blog";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Blog en español",
   description: "Guías y novedades sobre swaps cross-chain, NFTs, y cómo funciona todo esto por dentro.",
   alternates: { canonical: "/es/blog", languages: { "en-US": "/blog", "es-419": "/es/blog" } },
 };

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Blog",
   description:
     "Guides and updates on cross-chain swaps, NFTs, and how Blockchains.Click works under the hood.",
-  alternates: { canonical: "/blog" },
+  alternates: { canonical: "/blog", languages: { "en-US": "/blog", "es-419": "/es/blog" } },
 };
 
 const BREADCRUMB_ITEMS = [

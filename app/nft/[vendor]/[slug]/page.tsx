@@ -85,7 +85,8 @@ export async function generateMetadata({ params }: { params: Promise<{ vendor: s
   }
   const collection = rawCollection ? applyNftImageOverride(vendor, slug, rawCollection) : undefined;
   if (!collection) return collectionFallbackMetadata(vendor, slug);
-  const title = collection.name;
+  const vendorLabels: Record<string, string> = { magiceden: "Magic Eden", opensea: "OpenSea", tradeport: "Tradeport" };
+  const title = `${collection.name} (${vendorLabels[vendor] ?? vendor})`;
   const description = collection.description?.trim()
     ? collection.description
     : `Browse and buy ${collection.name} NFTs on Blockchains.Click — pay from any supported chain.`;

@@ -490,6 +490,8 @@ export function CollectionPageClient({
         </div>
       )}
 
+      {!collection && <h1 className="font-display text-2xl font-normal text-ink">NFT collection</h1>}
+
       {collection ? (
         <>
           <NftCollectionHero collection={collection} />

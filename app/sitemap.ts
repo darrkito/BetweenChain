@@ -124,6 +124,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       },
     },
   }));
+  blogEsEntries.push({
+    url: `${SITE_URL}/es/blog`,
+    changeFrequency: "weekly",
+    priority: 0.6,
+    alternates: {
+      languages: {
+        "en-US": `${SITE_URL}/blog`,
+        "es-419": `${SITE_URL}/es/blog`,
+      },
+    },
+  });
   const gameEntries: MetadataRoute.Sitemap = getAllGames().map((g) => ({
     url: `${SITE_URL}/games/${g.slug}`,
     lastModified: g.addedDate,
