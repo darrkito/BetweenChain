@@ -1,9 +1,9 @@
 ---
-title: "Solana vs. Ethereum NFTs: What's Actually Different"
-metaTitle: "Solana vs. Ethereum NFTs Compared"
-description: "Fees, marketplaces, buy-flow mechanics, and mint culture — a practical comparison for anyone buying NFTs across chains for the first time."
+title: "NFT on Solana vs Ethereum: What's Actually Different"
+metaTitle: "NFT on Solana vs Ethereum Compared"
+description: "NFT on Solana vs Ethereum: compare token standards, mint costs, royalties, marketplaces and the buy flow before you buy or create."
 date: "2026-07-22"
-updatedDate: "2026-08-11"
+updatedDate: "2026-12-07"
 category: "NFTs"
 mentions:
   - "Magic Eden"
@@ -11,37 +11,103 @@ mentions:
   - "Tradeport"
 faq:
   - question: "Can I buy a Solana NFT with ETH, without bridging first?"
-    answer: "Yes — connect an EVM wallet, pick the Solana listing, and Blockchains.Click handles the cross-chain delivery as part of the purchase flow. You never hold an intermediate wrapped asset."
-  - question: "Do Solana and Ethereum NFT purchases use the same number of signatures?"
-    answer: "A same-chain purchase (ETH-in-hand buying an Ethereum NFT, or SOL-in-hand buying a Solana NFT) is one signature. A cross-chain purchase is two: one to deliver the paying asset to the destination chain, one to actually sign the marketplace's buy transaction once funds land."
-  - question: "Which marketplaces does Blockchains.Click pull listings from?"
-    answer: "Magic Eden for Solana, OpenSea for Ethereum/Base/Arbitrum and other EVM chains, and Tradeport for Sui — one browse and buy flow across all three, rather than three separate accounts."
+    answer: "Yes. You do not need to bridge by hand. Pick the Solana listing, pay from your EVM wallet, and Blockchains.Click handles the delivery to Solana as part of the purchase flow."
+  - question: "Will I end up holding a wrapped token after a cross-chain NFT purchase?"
+    answer: "No. The purchase flow does not leave you with an intermediate wrapped asset. What arrives on the NFT's chain is what you use to sign the marketplace purchase."
+  - question: "Can I see swap costs before connecting a wallet?"
+    answer: "Yes. The live swap quote shows the rate and the fee breakdown with no wallet connection. It covers the swap that moves your funds, not the listing price of an NFT."
 ---
 
-NFT culture on Solana and Ethereum grew up separately, and it shows — the marketplaces, fee structures, buy-flow mechanics, and even the vocabulary differ more than people expect. If you're used to one chain and buying on the other for the first time, here's what actually changes.
+Comparing an NFT on Solana vs Ethereum is easier when you skip the fan arguments and look at what you will actually do: buy, pay, sign or create. This guide covers token standards, the parts of a mint cost, royalty rules, marketplaces, and what changes when your money sits on the other chain.
 
-## Marketplaces
+## NFT on Solana vs Ethereum: the main differences
 
-Blockchains.Click pulls NFT listings from across every ecosystem it supports: **Magic Eden** for Solana, **OpenSea** for Ethereum and other EVM chains (including Base and ApeChain), and **Tradeport** for Sui.
+The practical differences are in the asset format, the costs, the royalty rules you can rely on, and the marketplace you buy through. Solana NFTs do not all use one format, and an Ethereum royalty standard does not force payment. Check both points before you buy or create anything.
 
-You browse and buy from all three in one place, and — the actually useful part — you can pay from a different chain than the NFT itself lives on. Want a Solana NFT but you're holding ETH? You don't need to bridge and swap manually first; see [how cross-chain swaps actually work](/blog/how-cross-chain-swaps-work) for the underlying mechanism this reuses.
+A useful comparison starts with four questions:
 
-## How the buy flow itself differs
+- Which standard does this NFT use?
+- What makes up the amount you pay to create it?
+- Will a creator royalty really be paid on resale?
+- Which chain and wallet will you pay from?
 
-This is the part that surprises people more than fees do. A **same-chain** purchase — ETH in your wallet buying an Ethereum listing, or SOL buying a Solana listing — is one signature: you sign the marketplace's buy transaction directly, and there's no platform fee on that leg since no cross-chain conversion happened.
+The answers matter more than a general ranking of the two chains. A collector who wants one specific collection has little choice about the chain, because the collection already lives somewhere. A creator starting a new project does get to choose, and has more to compare before launch.
 
-A **cross-chain** purchase is two signatures, not one: first, the paying asset is delivered to your own wallet on the NFT's chain (a real, self-custodied delivery step, not a middleman holding funds), then you separately sign the actual marketplace buy transaction once that lands. Splitting it this way exists for a real safety reason — see [Swap Security 101](/blog/swap-security-101) for why a single combined signature would have been unsafe for this specific flow.
+## Which NFT standard are you looking at?
 
-## Fees and speed
+On Solana, check whether the NFT is a Metaplex Core asset or uses the older Token Metadata standard. Both come from Metaplex, but they store data differently. Core keeps an asset in a single account, while Token Metadata needs three or more accounts for the same job.
 
-Solana's transaction fees are a rounding error compared to Ethereum mainnet — this is why "minting culture" (rapid, cheap, often speculative minting of new collections) is so much more prevalent on Solana. Ethereum NFT activity skews toward established, higher-value collections where a larger gas fee is a smaller percentage of the transaction.
+With Token Metadata, those accounts include a mint account, a metadata account and a token account. Metaplex also states that a Core asset costs about 80% less to create. That is Metaplex's own comparison between its two standards, so read it as the publisher's figure and not as a comparison with Ethereum.
 
-Sui, still newer to NFTs than either, has fee economics closer to Solana's — fast and cheap — with a smaller but growing collection ecosystem, and its own buy-transaction shape (Tradeport listings execute via Sui's Kiosk model, distinct from both Solana's and Ethereum's transaction formats under the hood, though you never have to think about that difference as a buyer).
+Why should a buyer care? The words "Solana NFT" tell you the chain, not the format. If you depend on a certain wallet or tool, confirm that it supports the standard your collection uses.
 
-## What doesn't change
+Creators have the same homework from the other side. Choose the standard first, then check that the places where you plan to show and sell the work can handle it. Changing your mind after a collection is already out is a much harder conversation with your holders.
 
-Whichever chain the NFT lives on, the same protections apply: your destination/paying address is locked in at quote time and can't be altered mid-transaction, and every purchase is independently re-verified against the real on-chain result before it's marked complete — not accepted on a client-reported transaction hash alone.
+## What minting costs on Solana
 
-## Browse
+According to Metaplex, creating one Core asset on Solana costs about 0.003 SOL. That total has three parts: roughly 0.0015 SOL in account rent, a 0.0015 SOL Metaplex protocol fee, and about 0.000005 SOL as the network transaction fee. The network fee is the smallest piece.
 
-Head to [the NFT marketplace](/nft) to browse live collections across every supported chain, or check [our FAQ](/faq) for more on how cross-chain payment works.
+The rent figure is not fixed. Metaplex notes that it changes with the name, the URI (the link to the asset's data) and any plugins you add. A longer name or extra features can move your total.
+
+This is the detail that quick comparisons often miss. If you only look at the network fee, you will budget for a very small part of what a Core mint costs. Multiply before you launch: at about 0.003 SOL each, 1,000 assets come to about 3 SOL.
+
+Keep the limits of that number in mind. It covers creating a Core asset. It is not the price of buying an NFT on a marketplace, it is not a figure for Token Metadata mints, and it does not include anything a third party minting site might add.
+
+For Ethereum, this guide does not quote a mint figure. Read the amount your wallet shows before you sign, and compare it with the Solana total for the same size of collection.
+
+## Are NFT royalties guaranteed on Ethereum?
+
+No. ERC-2981, an Ethereum royalty standard for NFTs, only reports how much should be paid and to whom. The proposal itself says payment is voluntary. If a marketplace does not implement the standard, the creator receives nothing from a secondary sale through that standard.
+
+For creators, this changes how you plan. Do not build a project budget around resale royalties just because your contract reports them. Look at the terms of each marketplace where your collection is likely to trade, and tell your community what you found.
+
+For buyers, a royalty percentage attached to a collection is not proof that money reaches the artist on every resale. If supporting the creator matters to you, check how the marketplace you are using handles that payment.
+
+Solana is a separate question, and you should not assume that every Solana royalty is enforced. Check the collection's standard and the marketplace's current policy before you decide either way.
+
+## Where each chain's NFTs are listed
+
+On Blockchains.Click, Solana listings come from Magic Eden and Ethereum listings come from OpenSea, which also supplies other EVM chains such as Base and ApeChain. Sui listings come from Tradeport. You browse all of these from one place instead of switching between separate sites for each chain.
+
+Open the [NFT marketplace](/nft) to see live collections. If you already know what you want, you can go straight to a collection page, such as [Mad Lads on Solana](/nft/magiceden/mad_lads) or [Pudgy Penguins on Ethereum](/nft/opensea/pudgypenguins).
+
+Before you buy, make sure you are on the collection you meant to find. Names can look alike, so check the chain, the item and the price in the listing, then read what your wallet asks you to sign.
+
+## How buying works on each chain
+
+Buying with the chain's own coin takes one signature: SOL for a Solana listing, or ETH for an Ethereum listing. Paying from another chain takes two. The first delivers your funds to your own wallet on the NFT's chain. The second signs the marketplace purchase itself.
+
+A same-chain purchase has no platform fee, because no cross-chain conversion happens. In a cross-chain purchase, the funds land in a wallet you control, not with a middleman, and you sign the purchase only after they arrive. The split exists for safety. [Swap Security 101](/blog/swap-security-101) explains why one combined signature would have been unsafe for this flow.
+
+This also means you need a wallet on the NFT's chain as well as the one holding your money. Set it up before you start shopping, and keep your recovery phrase offline.
+
+You can also move funds first and buy later with the [Ethereum to Solana swap](/swap/ethereum-to-solana) or the [Solana to Ethereum swap](/swap/solana-to-ethereum). A default swap from one native coin to the other has a 0.25% platform fee plus network gas. Starting from a Solana token other than SOL adds a second 0.25% conversion leg. See [how cross-chain swaps work](/blog/how-cross-chain-swaps-work) for the mechanics.
+
+## What stays the same when you pay cross-chain
+
+Two protections apply on every supported chain. The paying and destination addresses are locked when you get the quote, so they cannot be changed during the transaction. Each purchase is also checked against the real on-chain result before it is marked complete, not just against a reported transaction hash.
+
+These checks cover how the payment and purchase are handled. They do not tell you whether a collection is genuine, whether its artwork will stay online, or whether anyone will want it later. That research is still your job.
+
+Read every wallet prompt in full. If the chain, amount or address is not what you expected, reject it and start again. You can find more answers about cross-chain payment in [our FAQ](/faq).
+
+## Which chain fits your goal?
+
+Start from your goal, not the chain. If you want a specific collection, buy on the chain where it already lives. If you are creating, choose where your audience already keeps a wallet, then test one mint before launching a full set. Neither chain is the right answer for everyone.
+
+Ask your community which wallet they use today. A drop on a chain your audience has never touched adds a setup step for each of those buyers.
+
+Then run one test asset all the way through. Create it, view it in a wallet, and find it on the marketplace you plan to use. Write down what you really paid and compare it with your estimate. Fixing a wrong name or a broken image link on one test item is far easier than fixing it across a whole collection.
+
+None of this is investment advice. A cheaper mint or a familiar marketplace says nothing about what an NFT will be worth.
+
+<Callout href="/nft" cta="Browse NFT collections">
+  Compare live listings from Solana, EVM chains and Sui in one place, then choose which wallet you want to pay from.
+</Callout>
+
+## Sources
+
+These are the primary sources behind the standards, royalty and mint cost facts above. The royalty points come from the Ethereum proposal itself, and the Solana account and cost details come from Metaplex documentation. Fees and standards can change, so open the pages and confirm the current wording before relying on them.
+
+- [Ethereum Improvement Proposals: ERC-2981 NFT Royalty Standard](https://eips.ethereum.org/EIPS/eip-2981)
+- [Metaplex documentation: Creating a Core Asset](https://www.metaplex.com/docs/smart-contracts/core/create-asset)
