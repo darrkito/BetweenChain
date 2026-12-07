@@ -1,8 +1,9 @@
 ---
-title: "Portfolio Baskets: Split One Token Across a Curated Multi-Chain Basket"
+title: "Portfolio Baskets: Split One Token Across Chains"
 metaTitle: "Portfolio Baskets, Explained"
-description: "Instead of manually swapping into five different tokens across three chains, split one token into a curated basket in a single guided flow. How it works, and how the split math stays exact."
+description: "Portfolio baskets split one token into a curated multi-chain set. See how the split works, what each swap costs and what to check before you sign."
 date: "2026-08-08"
+updatedDate: "2026-12-07"
 category: "Guides"
 chains:
   - "solana"
@@ -17,38 +18,97 @@ howTo:
     - "A destination wallet for each chain the basket touches"
   steps:
     - name: "Browse Baskets"
-      text: "Open /basket and pick a curated basket — e.g. Solana Ecosystem, AI Agent Index, or a chain-specific starter basket — and review its allocations."
+      text: "Open /basket, pick a curated basket and review its allocations."
     - name: "Pick Your Source Token and Amount"
-      text: "Choose the token you're splitting from and how much to spend. Blockchains.Click previews the real, live-quoted amount each allocation will receive before you commit to anything."
+      text: "Choose the token you are splitting and how much to spend, then check the live preview for each allocation."
     - name: "Confirm Each Allocation"
-      text: "Each allocation executes as its own swap in sequence — sign each one in your wallet. Allocations that land on the same chain as your source token settle fastest; cross-chain ones bridge automatically."
+      text: "Sign each swap in your wallet as the allocations run in sequence."
 faq:
-  - question: "Is a basket one transaction or several?"
-    answer: "Several — one swap per allocation, executed in sequence through the same engine as a normal swap. There's no single-signature batch transaction across chains; each leg needs its own wallet confirmation."
-  - question: "What happens to rounding — do the percentages ever not add up?"
-    answer: "No. The split math (lib/baskets/split.ts) allocates atomic units directly and gives any leftover from rounding to the largest allocation, so the total spent always equals exactly what you typed — never a few cents short."
-  - question: "Can I make my own basket?"
-    answer: "Not yet — today's baskets are curated by Blockchains.Click, not user-created. That's a real, scoped follow-up, not a permanent limitation."
-  - question: "What if one allocation's swap fails partway through?"
-    answer: "Each allocation is independent — a failure on one doesn't roll back the others. You can retry just the failed leg without redoing the whole basket."
+  - question: "Can one basket include tokens on more than one chain?"
+    answer: "Yes. Allocations in the same basket can sit on different chains. The legs that cross chains are bridged as part of the swap, so you do not run a separate bridging step yourself."
+  - question: "Do I need a different wallet for every token in a basket?"
+    answer: "No. What matters is the chain. You need a destination wallet for each chain the basket touches, so tokens that land on the same chain can go to the same address."
+  - question: "Is a curated basket investment advice?"
+    answer: "No. A basket is a convenient way to run several swaps from one amount. A theme name does not tell you whether a token is safe or suitable for you, so research each token before you sign."
 ---
 
-Buying into a themed set of tokens usually means picking each one, checking its chain, and running a separate swap for every single one — five tokens across three chains can mean five separate quote-review-sign cycles, each with its own slippage and fees to track. Portfolio Baskets collapse that into one guided flow: pick a basket, pick an amount, confirm each leg.
+Buying a themed set of tokens by hand means choosing each one, checking its chain and working out how much to spend on it. Our [crypto portfolio baskets](/basket) put that plan into one guided flow. This guide covers how they work, what they cost and where you still need to pay attention.
 
-<QuickFacts items='["A basket is a curated, fixed set of destination tokens with percentage allocations — not a user-created list (yet)", "One swap per allocation, same execution engine as a normal Blockchains.Click swap — no new signing model", "Split math allocates exact atomic units, so rounding never leaves the total under what you typed", "Allocations can span multiple chains in the same basket — Solana Ecosystem lands in Solana SPL tokens, cross-chain baskets bridge automatically"]' />
+<QuickFacts items='["Curated sets with fixed percentages that add up to 100%", "One signed swap per allocation, run in sequence", "Platform fee of 0.25% per leg, plus network gas"]' />
 
-## How the split actually works
+## What are portfolio baskets?
 
-A basket is just a list of `{ token, chain, percentage }` allocations that adds up to 100%. When you enter an amount to spend, `splitAmount()` converts it into atomic units for your source token and divides it across every allocation by percentage — in atomic units, not floating-point dollars, so there's no cent-level drift. Whatever remainder rounding produces goes to the largest allocation rather than getting silently dropped, so the sum always equals exactly what you spent.
+Portfolio baskets are curated sets of tokens with fixed percentage allocations. You choose a basket, pick the token you want to spend and enter one amount. Blockchains.Click divides that amount across the allocations, previews what each one should receive and then runs one swap per allocation, which you sign in your wallet.
 
-From there, each allocation is priced independently using the same quote pipeline every other swap on this app uses — Jupiter for a same-chain Solana leg, Relay for anything that bridges. You see a live preview of what each allocation is expected to receive before signing anything.
+Think of a basket as a saved shopping list. Each line names a token, the chain it lives on and its share of your amount. The shares add up to 100%.
 
-## Executing a basket
+What you get from the flow is the list and the math. The swaps themselves are the same kind you would run one at a time, using the same quote pipeline as the rest of the app. If the idea of moving between chains in one step is new to you, start with [how cross-chain swaps work](/blog/how-cross-chain-swaps-work).
 
-Confirming a basket runs its allocations one at a time, in sequence, each going through the normal quote → sign → confirm flow. This isn't a single cross-chain batch transaction (no wallet or bridge protocol supports atomically signing five swaps across three chains in one click) — it's the same trusted single-swap flow, run several times with its own progress tracked per allocation. If one allocation fails (a network hiccup, a rejected signature), the others aren't affected — you can retry just that leg.
+## Which baskets can you choose today?
 
-## What's curated today
+You can choose from curated baskets built by Blockchains.Click, including Solana Ecosystem, AI Agent Index, Base Ecosystem Starter and Robinhood Chain Starter. Each has its own page where you can review the allocations first. Creating your own basket is not available today, so the choice is between the published sets.
 
-Baskets currently ship pre-built by Blockchains.Click — themed sets like a broad Solana ecosystem basket, an AI-agent-token index, and chain-specific starter baskets (including one for Robinhood's own chain). User-created baskets aren't available yet; that's real, scoped future work, not something quietly dropped.
+- [Solana Ecosystem basket](/basket/solana-ecosystem): a themed set built around Solana tokens.
+- [AI Agent Index](/basket/ai-agent-index): a set built around AI agent tokens.
+- [Base Ecosystem Starter](/basket/base-ecosystem-starter): a starter set for the Base chain.
+- [Robinhood Chain Starter](/basket/robinhood-chain-starter): a starter set for Robinhood's own chain.
 
-Ready to try one? [Browse the current baskets](/basket) and see the live allocation preview before you commit anything.
+Open the basket page for the current tokens and percentages. Read that list instead of relying on the name, because two themes that sound close can hold different things.
+
+## How to buy a basket step by step
+
+To buy a basket, open the basket page, review the allocations, choose your source token and amount, check the live preview and sign each swap in turn. You need a wallet holding the source token, on Solana or an EVM chain, plus a destination wallet for each chain the basket touches.
+
+1. **Pick a basket.** Look at every token, chain and percentage before going further.
+2. **Choose what to spend.** Select the source token and type the total amount, not an amount per token.
+3. **Set your destinations.** Have an address ready for each chain in the basket, and copy it carefully.
+4. **Read the preview.** Compare the expected amount for each allocation. Small allocations deserve a close look, since network costs weigh more on a small swap.
+5. **Sign one at a time.** Each allocation goes through quote, signature and confirmation, with its own progress shown.
+
+Keep some of the native gas token on your source chain. If you spend your whole balance on the basket, you may not be able to pay for the remaining transactions.
+
+## How does the split math work?
+
+The split works in atomic units, the smallest units of your source token, instead of rounded dollar values. Each allocation receives its percentage of your amount. Any remainder left by rounding goes to the largest allocation, so the parts always add up to exactly what you typed, with nothing dropped along the way.
+
+Here is an example with made-up percentages. Say your amount equals 1,000,001 atomic units and the shares are 50%, 30% and 20%. Whole units give 500,000, 300,000 and 200,000. One unit is left over, so the 50% allocation receives 500,001.
+
+After the split, each allocation is priced on its own. A swap that stays on Solana goes through Jupiter, and anything that bridges goes through Relay. That is why two allocations of the same size can show different costs and expected results: they follow different routes. Our guide to [reading swap quotes](/blog/route-auditor-transparent-swap-quotes) explains what to look for.
+
+## What do portfolio baskets cost?
+
+The platform fee on Solana and EVM swaps is 0.25% per leg, and every allocation is its own swap. A leg is one conversion or bridge step. Network gas is charged separately, so a basket with more allocations means more transactions and potentially more gas than a single swap.
+
+One case adds a leg. If you sell a Solana token other than SOL to receive something on another chain, it is first converted on Solana and then bridged. That is two legs of 0.25% each for that allocation.
+
+As a rough illustration, suppose you spend the equivalent of 100 dollars and every allocation is a single leg. The platform fee comes to about 0.25 dollars in total, spread across the swaps. If every allocation needed two legs, it would be about 0.50 dollars. Gas and price movement are not part of that figure, so rely on the live preview for your actual numbers.
+
+## Portfolio baskets vs swapping one by one
+
+A basket saves you the planning work of building the same set by hand: the tokens, chains and percentages are already defined, and the amounts are calculated for you. It does not remove the signing. Both routes use the same swap engine, so you still confirm each swap in your own wallet.
+
+A basket fits when a published set already matches what you want and you would rather not calculate each share yourself.
+
+Swapping by hand fits better when you want different tokens, different weights or only one or two assets. In that case, use the [cross-chain swap page](/swap) and choose each pair and amount yourself. You can also skip a basket entirely if some of its tokens are ones you do not want to hold.
+
+## What happens if one swap fails?
+
+If one swap fails, the others are not affected, because each allocation runs independently. A network problem or a rejected signature on one leg does not roll back the swaps that already completed. You can retry only the failed allocation instead of buying the whole basket again from the beginning.
+
+This also means a basket can end up partly filled. Until you retry, your holdings will not match the published percentages, and the unspent share stays in your source token. Check the progress of every allocation before you close the page. Before retrying, look at your wallet history to confirm that the first attempt did not go through.
+
+## What to check before you sign
+
+Before you sign, check the allocations, the destination address for each chain, the previewed amount for every leg and the fee breakdown. The destination address is locked at quote time and cannot be changed afterward. Review every wallet prompt separately, and reject anything that does not match what you saw.
+
+Signing several transactions in a row can make you click without reading. Slow down on each one. If a token in the list is unfamiliar, you can [check contract risk](/burner-shield) with Burner Shield before buying it. Our [swap security basics](/blog/swap-security-101) cover more habits that help.
+
+## What comes after the purchase?
+
+After the purchase, you hold the individual tokens in your destination wallets, and price changes can move their weights away from the original percentages. Blockchains.Click offers a separate portfolio rebalancer for setting target allocations. Treat it as its own tool and decision, since confirming a basket only runs the swaps shown.
+
+If you want to manage target weights, open the [portfolio rebalancer](/rebalance) or read [how target allocations work](/blog/portfolio-rebalancer-set-target-allocations). Keep a note of what you bought, on which chain and at which address, so you can find every token later.
+
+<Callout href="/basket" cta="Browse baskets">
+  Compare the current sets and review each allocation before you spend anything.
+</Callout>
