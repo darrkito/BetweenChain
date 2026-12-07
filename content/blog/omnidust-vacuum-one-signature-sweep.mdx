@@ -1,33 +1,129 @@
 ---
-title: "OmniDust Vacuum: Sweep Every Dust Token With One Signature"
-metaTitle: "OmniDust Vacuum: Sweep Dust in One Signature"
-description: "Instead of one signature per stranded token, authorize a bounded relayer once and let it convert every selected Solana dust token to SOL automatically."
+title: "Sweep Dust Tokens on Solana With One Signature"
+metaTitle: "Sweep Dust Tokens on Solana in One Signature"
+description: "Sweep dust tokens on Solana with one signature. How OmniDust Vacuum works, what you approve, when it runs, and how to check or revoke the delegate."
 date: "2026-08-09"
+updatedDate: "2026-12-07"
 category: "Guides"
 chains:
   - "solana"
 mentions: ["OmniDust Vacuum", "Dust Sweeper"]
 faq:
-  - question: "How is this different from the regular Dust Sweeper?"
-    answer: "Dust Sweeper's manual flow signs one swap per token, live, right then. OmniDust Vacuum signs ONE delegate-approval transaction covering every selected token, and a relayer sweeps + converts them to SOL for you automatically — you don't need to be present when it actually executes."
-  - question: "Is this custodial — does the relayer hold my funds?"
-    answer: "No. The one signature you give grants a bounded SPL delegate approval for the EXACT amount of each selected token — the relayer can never move more than that, enforced on-chain by the SPL token program itself, not by anything this app's backend does. It pulls, swaps, and forwards the result back to your own wallet in one pass; it never holds a balance at rest."
-  - question: "How fast does it run?"
-    answer: "Up to once per day — the automatic delivery check runs on a daily schedule. If you want it swept immediately, use the regular manual sweep instead."
-  - question: "Does this work for EVM chains too?"
-    answer: "Not yet — v1 is Solana-only. An EVM version using Permit2 (Uniswap's real, deployed universal-approval contract) for genuinely gasless authorization is a real, scoped follow-up, not implemented yet."
+  - question: "What are dust tokens?"
+    answer: "Dust tokens are small leftover balances that stay in a wallet, for example after a swap or an airdrop. Each one may be worth very little, which makes selling them one at a time feel like more work than it is worth."
+  - question: "If I receive more of a token after signing, can the relayer take it too?"
+    answer: "The allowance does not grow when your balance grows. It stays at the number you approved, minus anything the delegate has already moved. The Token Program counts units of that token, so keep in mind that the limit is an amount and is not tied to particular units you held when you signed."
+  - question: "Does OmniDust Vacuum work on EVM chains?"
+    answer: "Not yet. The current version of OmniDust Vacuum is for Solana tokens only."
 ---
 
-Sweeping five stranded tokens the normal way means five separate signatures. OmniDust Vacuum authorizes all of them at once.
+<QuickFacts items='["One signature approves the selected Solana dust tokens, instead of one signature per swap", "Each token approval is capped at its current balance, and the Solana Token Program enforces the cap", "A relayer converts the tokens to SOL and sends the SOL to your own wallet on a daily schedule", "The platform fee is 0.25%", "The current version is Solana only"]' />
 
-<QuickFacts items='["One signature authorizes every selected Solana dust token at once, instead of one per token", "Non-custodial — a bounded on-chain SPL delegate approval, capped at the exact amount of each token, enforced by Solana itself", "A relayer sweeps, converts to SOL, and sends it back to your own wallet automatically (up to once daily)", "v1 is Solana-only — EVM support via Permit2 is a real, scoped follow-up"]' />
+Clearing five stranded tokens the normal way means signing five swaps. OmniDust Vacuum asks for one signature and finishes the job later. This guide covers what you approve, when it runs, and how to cancel it.
 
-## How it works
+## What does it mean to sweep dust tokens with one signature?
 
-Select the dust tokens you want to clear from Dust Sweeper as usual, then click "Vacuum with 1 signature" instead of the manual sweep. That signs a single transaction delegating a bounded relayer — this app's own relayer, the same one that powers [Trigger Orders](/blog/trigger-orders-limit-orders-dca)' automatic delivery — to move up to the exact current balance of each selected token, nothing more. On the next scheduled check, the relayer pulls each token, swaps it to native SOL, and sends the result straight back to your own wallet.
+To sweep dust tokens with one signature means approving every selected Solana token in a single transaction, instead of signing one swap per token. With OmniDust Vacuum, a relayer later moves each approved amount, converts it to SOL, and sends the SOL back to your own wallet.
 
-## Why this is safe
+The important change is in what you sign. A normal swap trades a token right away. The vacuum signature gives permission for a trade that happens afterward. A relayer, in plain terms, is a service that submits those later transactions for you using the permission you gave.
 
-The bound is enforced by the SPL token program itself, not by trust in this app's backend: a delegate approval for, say, 1,000 units of a token can never be used to move 1,001 — that ceiling is on-chain, checked by Solana on every transfer regardless of what any server-side code does or doesn't do correctly. The relayer never accumulates a balance at rest either — it pulls, swaps, and forwards in one pass per token, the same design as this app's other automated-delivery features.
+This app uses its own relayer for the job. It is the same one that handles automatic delivery for [Trigger Orders](/blog/trigger-orders-limit-orders-dca).
 
-[Go find your dust](/dust-sweeper) — the vacuum option shows up once you've selected at least one Solana token.
+That trade of speed for convenience is the whole idea. You spend less time approving pop-ups, and in return the SOL does not arrive the moment you sign. If you hold only one leftover token, the difference is small. With a long list of them, signing once is much less repetitive.
+
+## How to sweep dust tokens with OmniDust Vacuum
+
+Open Dust Sweeper, select the Solana tokens you want to clear, and click "Vacuum with 1 signature" instead of running the manual sweep. Your wallet asks you to sign one delegate approval. After that, you do not need to be present, because the relayer handles each token on its next scheduled check.
+
+1. Go to [Dust Sweeper](/dust-sweeper) and connect your Solana wallet.
+2. Review the list and tick only the tokens you are ready to turn into SOL.
+3. Choose "Vacuum with 1 signature". The option appears once at least one Solana token is selected.
+4. Read the request in your wallet, then sign it.
+5. Come back after the daily run and check your SOL balance and token list.
+
+Take your time on step two. The selection decides which tokens receive an approval, so a token you leave unticked is not part of the vacuum. If you are unsure about one, skip it. You can always include it in a later sweep.
+
+If you also hold small balances outside Solana, our guide to [crypto dust across chains](/blog/unlock-crypto-dust-across-chains) covers that wider cleanup.
+
+## OmniDust Vacuum or the manual Dust Sweeper?
+
+Choose the vacuum when you have several dust tokens and can wait up to a day for the result. Choose the manual Dust Sweeper when you want the swaps now. The manual flow signs one swap per token while you watch. The vacuum signs once and runs later without you.
+
+**The vacuum fits when:**
+
+- You have a list of leftover tokens and do not want to confirm each one.
+- You have no urgent use for the SOL.
+- You are comfortable leaving a limited approval in place until the relayer runs.
+
+**The manual sweep fits when:**
+
+- You want to see each swap happen while you are at the screen.
+- You need the SOL for something today.
+- You prefer not to give any delegate permission, even a capped one.
+
+Neither choice is right for everyone. The question is whether you value fewer signatures more than immediate, hands-on control. You can also split the list: sweep the token you care about by hand and send the rest through the vacuum.
+
+## What your signature actually approves
+
+You approve a delegate, which is an address allowed to move tokens on behalf of the owner. OmniDust Vacuum sets the limit for each selected token at its current balance. The Solana Token Program checks every delegated transfer against that limit and rejects any amount above what remains.
+
+Say the approved balance is 1,000 units. A delegated transfer of 1,001 units fails. This check happens on-chain, so it does not depend on this app's server behaving correctly. Each delegated transfer also lowers the remaining allowance. When the allowance reaches zero, the program removes the delegate from the account.
+
+A token account holds one delegate and one allowance at a time. If you later approve a different delegate for the same token account, the new approval replaces the vacuum approval. Keep that in mind if you use another app with the same token before the sweep runs.
+
+It also helps to know where the protection stops. The cap limits how much can move. It does not decide what happens after tokens leave your account. The swap and the return of SOL are carried out by the relayer, which is built to pull, swap, and forward each token in one pass without keeping a balance at rest. You are trusting that part of the service, so sign only if you are comfortable with it.
+
+## When the sweep runs and what you receive
+
+The automatic check runs on a daily schedule, so a sweep can take up to a day to happen. On that run, the relayer pulls each selected token, swaps it to native SOL, and sends the result to your own wallet. You do not sign again for each swap.
+
+Because the swap happens later, the SOL you receive reflects market conditions when the relayer runs, not when you selected the tokens. Small tokens can change in value between those two moments, so treat any figure you saw earlier as a reference and not as a promise.
+
+The Blockchains.Click platform fee is 0.25%. Dust balances are small by definition, so look at what each token is worth and decide whether converting it makes sense for you.
+
+If a token is still in your wallet after the daily run, work through these checks:
+
+- Has a full day passed since you signed?
+- Did you move or sell some of that token in the meantime?
+- Did you approve another delegate for the same token account?
+- Is the original approval still recorded on the account?
+
+If you no longer want to wait, cancel the approval as described below and then use the manual sweep.
+
+## How to check or cancel the delegate
+
+Your token account records the delegate address and the approved amount, so you can inspect both on-chain. To cancel, send the Token Program Revoke instruction, signed by you as the owner, with a wallet or tool that supports it. Revoke removes the delegate and sets the approved amount to zero.
+
+Revoke works on one token account at a time. If you approved several tokens and want to cancel all of them, make sure every one of those accounts has been cleared. Cancel before the scheduled run if you change your mind.
+
+Revoking only removes permission for future transfers. It does not reverse a swap that already happened. For the broader habit of reviewing what you have approved, read our notes on [token approval safety](/blog/revoke-token-approvals-crypto-security).
+
+## What happens to empty token accounts
+
+Do not assume a sweep closes your empty token accounts. Closing is a separate Token Program instruction. For tokens other than wrapped SOL, it only works when the balance is zero, and it moves the SOL held by that account to a destination chosen in the instruction.
+
+That SOL is the deposit people often call rent. It is separate from the market value of the dust itself. Selling a token turns its balance into SOL, while closing an account releases the SOL stored in the account.
+
+The vacuum steps above cover converting balances, so treat account closing as its own task. Before using any tool that closes or burns, read what it will do to each token. Burning destroys tokens, which is very different from swapping them.
+
+## Checklist before you sweep your dust
+
+Check four things before signing: that every selected token is one you are willing to sell, that you will not need it before the next run, that you accept the approval you are signing, and that your wallet shows the tokens you expect. Remove anything uncertain from the selection.
+
+- **Keepers:** untick tokens you hold for access, membership, a game, or any other use.
+- **Unknown tokens:** if you do not recognize one, do not rush. Look into it first with our [contract safety checks](/burner-shield).
+- **Frozen accounts:** the Token Program rejects an approval on a frozen token account, so a frozen token cannot be delegated.
+- **Wallet prompt:** confirm you are on the right site and the right wallet before you sign.
+- **Follow up:** check the result after the daily run, and revoke any leftover approval you no longer want.
+
+<Callout href="/dust-sweeper" cta="Find your dust">
+  Open Dust Sweeper, pick the Solana tokens you are done with, and choose between a manual sweep and the one signature vacuum.
+</Callout>
+
+## Sources
+
+These sources support the technical points in this guide. The Token Program instruction definitions and processor code from Solana Program describe how delegate approvals, spending limits, revoking, frozen accounts, and account closing behave. The Pangeon documentation is included for its definition of dust in the context of a Dust Sweeper.
+
+- [Solana Program: Token Program instruction definitions](https://raw.githubusercontent.com/solana-program/token/main/interface/src/instruction.rs)
+- [Solana Program: Token Program processor source code](https://raw.githubusercontent.com/solana-program/token/main/program/src/processor.rs)
+- [Pangeon docs: Dust Sweeper, definition of dust](https://pangeon.gitbook.io/pangeon/dust-sweeper)
