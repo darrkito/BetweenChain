@@ -1,50 +1,125 @@
 ---
 title: "Doggy Racing Chart: Ride $DOGGY's Real Price Chart on a Dirt Bike"
 metaTitle: "Doggy Racing Chart: Ride $DOGGY's Price Chart"
-description: "Doggy Racing Chart turns real Solana memecoin price charts into motocross terrain — survive the pumps, conquer the dumps, powered by $DOGGY. Meet the devs, the token, and the community behind it."
+description: "Play Doggy Racing Chart, a free browser motocross game where a real Solana memecoin price chart becomes your dirt bike track. No wallet needed."
 date: "2026-08-08"
+updatedDate: "2026-12-07"
 category: "Games"
 mentions: ["Doggy", "$DOGGY", "Doggy Racing Chart"]
+faq:
+  - question: "Do I need to buy $DOGGY or connect a wallet to play?"
+    answer: "No. The game is free to play in your browser and asks for no wallet connection, so holding the token is not a condition for riding. A wallet only comes into the picture if you separately decide to make a swap."
+  - question: "Why can a token price chart have flat stretches or time gaps?"
+    answer: "A quiet market is one possible reason. In CoinGecko's pool data API, time intervals with no swaps are left out by default. If empty intervals are filled in on request, each one repeats the previous closing price and shows zero volume."
+  - question: "Does the time interval change the shape of a price chart?"
+    answer: "Yes. The same trading history grouped by day, hour, minute or second can look very different, because longer candles fold many small moves into one. This is a point about price charts in general, not a description of a setting inside the game."
+  - question: "Is a good run a sign that a token is worth buying?"
+    answer: "No. Your result reflects how you rode a track, and the track reflects past prices. Neither one predicts where a token will trade next. Nothing in the game or in this article is investment advice."
 ---
 
-<QuickFacts items='["Doggy Racing Chart is a free browser motocross game where the terrain is generated live from a real Solana memecoin price chart", "Powered by $DOGGY (mint BS7HxRitaY5ipGfbek1nmatWLbaS9yoWRSEQzCb3pump), a real, verified, Jupiter-indexed Solana token", "Built by devs @adriansanpei and @isracryptoeth, powered by @elholder__", "Play free at blockchains.click/games/doggy-racing-chart, no wallet required"]' />
+<QuickFacts items='["Doggy Racing Chart is a free browser motocross game with terrain generated live from a real Solana memecoin price chart", "Powered by $DOGGY, mint BS7HxRitaY5ipGfbek1nmatWLbaS9yoWRSEQzCb3pump, verified and indexed on Jupiter", "Built by @adriansanpei and @isracryptoeth, powered by @elholder__", "Play at blockchains.click/games/doggy-racing-chart, no wallet required"]' />
 
-Motocross meets crypto: **Doggy Racing Chart** is a free browser game where your dirt bike's terrain isn't hand-designed — it's generated live from an actual memecoin's price chart. Ride the pumps, survive the dumps, land backflips on a green candle. It's a genuinely clever idea, and it's built around a real, actively-traded token: **$DOGGY**.
+Motocross meets crypto in **Doggy Racing Chart**, a free browser game where your dirt bike does not ride a hand-drawn level. The ground under your wheels comes from an actual memecoin price chart. You ride the pumps, try to survive the dumps and, if you are feeling bold, throw a backflip off a green candle. This guide explains where the track comes from, how to read it, who made it and what to check if you later look at the token.
 
 <Callout href="/games/doggy-racing-chart" cta="Play Doggy Racing Chart free">
-No wallet needed to play — pick a memecoin chart and ride it. Powered by $DOGGY.
+No wallet needed to play. Pick a memecoin chart and ride it.
 </Callout>
 
-## How it works
+## How Doggy Racing Chart works
 
-Every run generates its bike terrain from a real price chart, so the game is quite literally different depending on what the market is doing that day. Pump hard and you're riding a steep climb; dump hard and you're dropping into a crash you have to survive. It's motocross built on top of live crypto data, not a static hand-built level.
+Doggy Racing Chart is a free browser motocross game that builds its terrain from a real Solana memecoin price chart. You pick a chart, then ride it on a dirt bike. Rising prices become climbs, falling prices become drops, and your job is to stay on the bike through both.
 
-## $DOGGY, the token behind it
+The idea is simple enough to understand in one sentence, which is part of its charm. Most racing games give you a track that a designer shaped by hand, with jumps placed where they are fun. Here the market did the shaping. A token that pumped hard hands you a steep climb. A token that dumped hard sends you down a drop that you have to survive.
 
-$DOGGY is a real Solana token — mint address `BS7HxRitaY5ipGfbek1nmatWLbaS9yoWRSEQzCb3pump`, verified and indexed on Jupiter with real on-chain liquidity and an active holder base. Here's its current live price and market cap:
+That also means the game can feel different depending on what the market has been doing. A chart that moved calmly and a chart that swung wildly do not make the same ride. You are not just replaying one memorized level, because the level is tied to the price history behind it.
+
+It is still a game. You are not trading anything while you ride, and your score is not a position, a balance or a profit. The chart supplies the scenery and the challenge, and the rest is your handling of the bike.
+
+## What is inside a memecoin price chart
+
+A token chart can be drawn as candles, where each candle summarizes one slice of time. In CoinGecko's pool data, for example, each candle holds a timestamp, an opening price, a high, a low, a closing price and the trading volume. That data belongs to one specific liquidity pool.
+
+Knowing those six pieces helps you picture what a price line leaves out:
+
+- **Timestamp:** when the slice of time begins or is recorded.
+- **Open:** the price at the start of that slice.
+- **High:** the highest price reached inside it.
+- **Low:** the lowest price reached inside it.
+- **Close:** the price at the end of it.
+- **Volume:** how much trading took place during it.
+
+The pool detail matters more than many people expect. A pool is identified by its network and its address, and one token can be traded in more than one place. When two charts for what looks like the same coin do not match, check whether they are reading the same pool before you assume one of them is broken.
+
+These points describe how pool price data is organized. They are background for reading charts, and they are not a statement about which data provider, pool or candle size the game uses.
+
+## How to read the terrain like a chart
+
+Read the track as a story about direction. A long climb stands for a stretch where price rose, a sharp drop stands for a fall, and choppy bumps suggest price moving back and forth. The shape describes what happened, never what comes next.
+
+That makes the game a playful way to get a feel for volatility, meaning how far and how fast a price moves. A smooth slope and a jagged one can start and end at similar heights while feeling nothing alike on a bike. The same is true on a chart: the start and end prices alone hide everything that happened in between.
+
+Keep the limits in mind. A hill does not tell you why people were buying. A cliff does not tell you who sold. A shape on its own also says nothing about whether you could have traded at a particular price, or in what size. Those are separate questions, and a motocross track cannot answer them.
+
+A useful habit is to look at the ordinary chart for a token next to your memory of the ride. Find the climb that gave you trouble and the drop that surprised you. Then ask what time span the chart is showing, since a move that looks enormous over a short window can look small over a longer one.
+
+## $DOGGY, the token behind the game
+
+$DOGGY is the Solana token that powers Doggy Racing Chart, and it is verified and indexed on Jupiter. Identify it by its mint address, not by its name or ticker, because a ticker alone does not prove which token you are looking at. The full address is below.
+
+The mint address is `BS7HxRitaY5ipGfbek1nmatWLbaS9yoWRSEQzCb3pump`. Copy it from here and compare the whole string with what your wallet, explorer or swap screen shows. Checking only the first and last few characters is a weak test, so take the extra moment and match all of it.
+
+The box below shows the current price and market cap for that exact mint:
 
 <BlogTokenStats mint="BS7HxRitaY5ipGfbek1nmatWLbaS9yoWRSEQzCb3pump" symbol="DOGGY" swapHref="/swap?radarMint=BS7HxRitaY5ipGfbek1nmatWLbaS9yoWRSEQzCb3pump&radarUsd=10" />
 
-These numbers are live, pulled fresh on every page load — not a snapshot that goes stale the day this post was published.
+The numbers are pulled fresh on each page load, so they are not a snapshot frozen on the day this article was written. Treat them as information about the present moment. They are not a forecast, and a memecoin price can move sharply in either direction.
 
-## Who built it
+## What to check before you swap $DOGGY
 
-Doggy Racing Chart was built by **@adriansanpei** and **@isracryptoeth**, with the project powered by **@elholder__**. This is a small, community-driven build — not a large studio — which is exactly the kind of project this app's Games Hub exists to spotlight: real people building something fun around a token they're actually part of.
+Playing the game and swapping the token are separate choices. If you decide to swap, compare the mint address, preview the quote, and read the fee lines before you sign. The platform fee rate is 0.25% per leg by default, and network gas is paid on top of it.
+
+You can [swap tokens](/swap) on Blockchains.Click and preview a quote without connecting a wallet. A leg is one step of the route, and the review step lists the fee legs that apply to your particular swap. Read that list instead of assuming every route looks the same.
+
+Before signing, run through a short checklist:
+
+- The token you are receiving matches the mint address above.
+- The amount you are spending is the amount you meant to type.
+- The estimated amount you will receive still makes sense to you.
+- The fee lines and the network cost are ones you accept.
+- You are on the site you intended to visit.
+
+If any item looks wrong, close the wallet prompt and start again. For a wider view of the risks, read our guide to [swap security basics](/blog/swap-security-101). None of this is a suggestion to buy $DOGGY or any other token.
+
+## Who built Doggy Racing Chart
+
+Doggy Racing Chart was built by **@adriansanpei** and **@isracryptoeth**, and the project is powered by **@elholder__**. It is a small, community-driven build rather than a large studio release. The project account on X is @soyeldoggy, so that is the handle to look for if you want to follow it.
+
+Projects like this are why our [Games Hub](/games) exists: it gives people building something fun around a token a place to be found. You can also visit [Crash Dummy](/games/crash-dummy).
 
 <QuickFacts items='["Devs: @adriansanpei and @isracryptoeth", "Powered by: @elholder__", "Project X: @soyeldoggy", "Community Discord: discord.gg/cJfja9XZ23"]' />
 
-## Join the community
+## Join the Doggy community
 
-The Doggy community runs its own Discord where the devs and players hang out — worth joining if you want to follow development, chat about runs, or just talk about $DOGGY.
+The Doggy community runs its own Discord server, where the developers and players hang out. Join it if you want to follow development, talk about your runs, ask the builders a question or chat about $DOGGY. The invite is discord.gg/cJfja9XZ23, linked in the box below.
 
 <Callout href="https://discord.gg/cJfja9XZ23" cta="Join the Doggy Discord">
-Chat with the devs (@adriansanpei, @isracryptoeth) and the rest of the community.
+Chat with the devs and the rest of the community.
 </Callout>
 
-## Try it yourself
+As with any crypto community, be careful with private messages. Nobody needs your seed phrase or private key to talk about a game. If someone asks for either one, or pushes you to sign something you do not understand, stop and leave the conversation.
 
-Doggy Racing Chart is free, playable directly in your browser with no wallet connection required, and takes about ten seconds to get into. If you like it, $DOGGY itself is swappable directly from this app.
+## Try Doggy Racing Chart on your first run
+
+Open the game page in your browser, pick a memecoin chart and start riding. Treat the first attempt as practice: watch how the ground changes, notice where the steep sections are, and then try again. After that, compare a second chart to see how a different price history feels.
+
+It works well as a short break between other things, and it is an easy link to send a friend who finds candlestick charts dull. Talking about why one track was harder than another is a friendly way into the subject of volatility, without anyone needing to put money on the line.
 
 <Callout href="/games/doggy-racing-chart" cta="Play now">
-Ride the charts — free, no wallet required.
+Ride the charts in your browser.
 </Callout>
+
+## Sources
+
+The notes on candles, pools, empty intervals and time frames in this post come from the CoinGecko documentation page listed here. That page describes its own API for pool price data. It is a reference for how charts are structured, and it does not describe how the game is built.
+
+- [CoinGecko API: Pool OHLCV chart by pool address](https://docs.coingecko.com/reference/pool-ohlcv-contract-address)
