@@ -1,49 +1,108 @@
 ---
 title: "How Cross-Chain Token Swaps Actually Work"
-description: "A plain-English look at what happens when you swap a token on one chain for a token on another — no bridging, no manual steps."
+description: "How cross-chain token swaps work: where your funds go, how solvers deliver, what happens if an order fails, and what it costs."
 date: "2026-07-15"
-updatedDate: "2026-08-24"
+updatedDate: "2026-12-07"
 category: "Guides"
 faq:
   - question: "Do I need a wallet on both chains?"
-    answer: "Only if the swap actually spans two chains — you need a Solana wallet for any swap starting from Solana, and an EVM wallet as the destination if you're swapping into an EVM chain (or as the source, for an EVM-origin swap)."
-  - question: "How long does a cross-chain swap take?"
-    answer: "A same-chain swap confirms as fast as the one chain it touches. A cross-chain swap depends on both legs' confirmation times — typically well under a minute, since Relay's solver network delivers from its own inventory rather than waiting on a slow canonical bridge."
-  - question: "What happens if the destination chain leg fails after the first leg succeeds?"
-    answer: "This is exactly the scenario the on-chain re-verification step exists to catch — a swap is never marked complete based on a client-reported transaction hash alone."
-  - question: "Can I swap between two EVM chains, not just Solana and an EVM chain?"
-    answer: "Yes. An EVM chain swap here — for example Ethereum to Base, or Base to Arbitrum — skips the Solana leg entirely and routes directly through Relay's cross-chain leg, since both sides are already EVM. Same quote-then-sign flow, same flat 0.25% fee, one less leg than a Solana-origin swap."
+    answer: "No. For Solana and EVM swaps, you need a wallet on the source chain to sign. The destination can be your own wallet or another address you specify, and it does not need to be connected."
+  - question: "Can I swap a token other than the native one?"
+    answer: "Yes. Solana and EVM pair pages start with each chain's native token, and you can pick any supported token on either side once you continue to the full swap page."
+  - question: "Is there a minimum amount for Bitcoin or Sui swaps?"
+    answer: "Yes. ChangeNOW enforces a minimum tradeable amount that moves with live rates. If your amount is too small, the quote tells you the current minimum."
 ---
 
-If you've ever tried to move value between blockchains the "old" way, you know the drill: wrap a token, bridge it, wait for confirmations on two different networks, then swap again on the other side. It's slow, it's error-prone, and it's easy to send the wrong asset to the wrong address.
+Say you hold a token on one blockchain and want a different token on another. You can move it yourself in several steps, or use a swap that quotes the whole trip at once. This guide explains what happens in between, in plain English, including what to check if something does not go through.
 
-Blockchains.Click collapses that into a single transaction from your perspective: you start with a token on one chain (say, SOL on Solana) and end with a token on another chain (say, an ERC-20 on Ethereum or Base) — one swap, one confirmation flow. The same flow also works same-chain (EVM token to EVM token on the same network, no bridging leg needed at all).
+## What happens during a cross-chain token swap?
 
-## Why this isn't the same thing as "a bridge"
+A cross-chain token swap takes a token you hold on one chain and delivers the token you chose on another. You get a live quote, sign from your source wallet, and delivery follows without a manual bridging step. On Blockchains.Click, Solana and EVM routes use Relay between chains, with Jupiter when needed.
 
-A classic token bridge (lock-and-mint, or a liquidity-pool bridge) moves the *same* asset representation from one chain to another — you still end up needing a separate swap afterward if you actually wanted a different token. A cross-chain **swap** is a stronger guarantee: you specify the exact destination token you want, and the whole multi-step process (routing, bridging, final conversion) is quoted and executed as one unit. You never hold an intermediate wrapped asset you didn't ask for.
+The order of events looks like this:
 
-## What's actually happening under the hood
+1. **Pick both sides.** Choose the token you want to sell and the token you want to receive, each on its own chain.
+2. **Review the quote.** The rate and the fee breakdown appear before you connect a wallet.
+3. **Convert on Solana, only if needed.** If you sell a Solana token other than SOL, Jupiter first converts it into SOL. If you start with SOL, or on an EVM chain, this step does not run.
+4. **Cross over.** Relay handles the move to the destination chain and into the final token.
+5. **Receive.** The token arrives at the destination address you set.
 
-There are two independent legs to a cross-chain swap:
+It helps to think in legs. A leg is one conversion step handled by one engine. A SOL to ETH swap is a single Relay leg. Selling a different Solana token for ETH takes two legs: Jupiter first, then Relay. You can follow the simple version on the [Solana to Ethereum swap](/swap/solana-to-ethereum) page.
 
-- **The Solana leg** (via Jupiter) routes your source token into native SOL — the bridge-ready asset — using deep, aggregated liquidity across Solana's DEXs to get you the best price. If your source token is already on an EVM chain, this leg doesn't run at all; the EVM-origin path skips straight to the cross-chain leg.
-- **The cross-chain leg** (via Relay's solver network) moves that value to the destination chain and completes the swap into your chosen destination token. Relay's solvers deliver the output from their own inventory on the destination chain — you're not waiting on a slow, sequential bridge-then-swap; both legs are priced together up front.
+## Where are your funds between deposit and delivery?
 
-Both legs are quoted together, so the price you see before confirming is the price you actually get — not a rough estimate that gets revised as the transaction executes.
+In Relay's protocol, you deposit into a Depository contract on the source chain instead of sending funds straight to a solver. The deposit carries an order ID. A solver, the party that fills the order, then carries out the requested action on the destination chain with its own capital.
 
-## What it costs
+This changes what you are waiting for. Your exact tokens do not have to travel across before you get something on the other side. The solver uses its own funds on the destination chain, while your deposit is linked to your order by that ID.
 
-There's a flat 0.25% platform fee applied on each leg of the swap — no separate "hidden" fee beyond that, plus whatever network/gas fee the underlying chain itself charges (which varies by network congestion, not something Blockchains.Click controls or marks up). Same-chain swaps only ever pay one leg's worth of fee, since there's no bridging leg to fee separately. See [how that flat rate compares to Jumper and deBridge's fee models](/blog/blockchains-click-vs-jumper-vs-debridge) if you're weighing this against another platform.
+That is why two records can matter: the deposit on the source chain and the delivery on the destination chain. Each one lives on its own network, so a block explorer for one chain will not show you the whole story. If a swap looks slow, find the source transaction first, then check the destination address. For more on this topic, read about [real bridge status](/blog/stall-transparency-real-bridge-status).
 
-## How long does a cross-chain swap take?
+## How cross-chain token swaps differ from bridges
 
-A same-chain swap confirms as fast as the one chain it touches. A cross-chain swap depends on both legs' confirmation times — typically well under a minute, since Relay's solver network delivers from its own inventory rather than waiting on a slow canonical bridge.
+Bridges do not all work the same way. ethereum.org describes three mechanisms: lock on the source and mint on the destination, burn on the source and mint on the destination, and atomic swaps with a counterparty. A swap is defined by what you ask to receive, not by one mechanism.
 
-## Why the destination address can't change mid-swap
+The difference matters for what lands in your wallet. With lock and mint, you receive a newly minted asset while the original stays held on the source chain. With a solver fill, the solver acts on the destination chain using capital it already has there.
 
-One deliberate design choice: the address you're sending funds to is locked in the moment you get a quote, and it cannot be altered afterward — not from the frontend, not from the backend. Every completed swap is also independently re-verified against the real on-chain result before it's ever marked complete. That closes the door on a whole class of address-substitution attacks that plague less careful bridging setups — see [Swap Security 101](/blog/swap-security-101) for the full threat model this protects against.
+The goal can differ too. If a bridge only moves the same asset and you wanted a different one, you still need a second swap after it arrives. That second step means another quote, another signature, and gas on the destination chain.
 
-## Try it
+A cross-chain swap asks for the destination token up front, so the quote is about the token you actually want. Before you sign, read both the token name and the chain. The same symbol can appear on several networks, and the one you pick is the one the route will target.
 
-You don't need to connect a wallet to see what a swap would cost you — the [quote preview on our homepage](/) works without connecting anything. When you're ready to actually swap, head to [the swap page](/swap) and connect a Solana wallet (plus an EVM wallet, if you're swapping into an EVM chain).
+## What happens if a cross-chain swap fails?
+
+In Relay's protocol, a solver that cannot complete an order can return your funds on the source chain, without waiting for a deadline to expire. So look for a refund where you started, not as the destination token. Relay's documentation also notes that other recovery paths may exist at the product level.
+
+Treat this as a description of how the protocol can recover funds, not as a promise about timing or about every possible case. If you are still waiting, check these in order:
+
+- **Source transaction:** did your deposit confirm on the chain where you started?
+- **Destination address:** did the token you asked for arrive there?
+- **Source wallet:** did funds come back on the original chain?
+
+If none of those explains what you see, keep the transaction hash and reach us through the [contact page](/contact). Do not send a second deposit just to push the first one through.
+
+## How do Bitcoin and Sui swaps work?
+
+Pairs involving Bitcoin or Sui work differently. They run through ChangeNOW, a deposit-address exchange, and not through a wallet-signed Relay route. You send the quoted amount to a deposit address that ChangeNOW controls, and ChangeNOW sends the destination token afterward. That makes these pairs custodial.
+
+Custodial means you are trusting the exchange with your funds while the trade is in progress. You make the deposit from your own wallet, so check the exact amount and the deposit address before you send. Examples include [Solana to Bitcoin](/swap/solana-to-bitcoin) and [Solana to Sui](/swap/solana-to-sui).
+
+## What does a cross-chain swap cost?
+
+A Solana and EVM swap between native tokens costs a flat 0.25% platform fee, plus network gas. Selling a Solana token other than SOL adds a second 0.25% leg for the Jupiter conversion. Bitcoin and Sui pairs carry no separate Blockchains.Click fee; you pay ChangeNOW's live rate and network fees.
+
+Gas is charged by the networks themselves, so it can change from one moment to the next. When you compare routes, look at the amount you will receive in the quote, not only the percentage. For another angle, see our [fee model comparison](/blog/blockchains-click-vs-jumper-vs-debridge).
+
+## How long does a swap take?
+
+There is no guaranteed fixed time. A Solana and EVM swap depends on network conditions on both chains, and delivery happens automatically once you sign. For Bitcoin and Sui pairs, delivery usually takes a few minutes after your deposit confirms, so the clock starts with that confirmation.
+
+## Can the destination address change mid-swap?
+
+No. The destination address is locked in when you get your quote and cannot be changed afterward. That helps against address-swapping attacks, but it cannot fix a wrong address that you typed yourself. Compare the first and last characters, and confirm the chain, before you approve anything.
+
+For a broader checklist, read [Swap Security 101](/blog/swap-security-101).
+
+## What risks remain?
+
+Cross-chain activity is never risk free. ethereum.org lists three bridge risks to understand: bugs in smart contracts, counterparty risk in trusted bridges, such as operators colluding or censoring users, and systemic risk from wrapped assets. A clear quote screen does not remove any of these from the route underneath.
+
+A few habits lower your exposure to everyday mistakes:
+
+- Try a small amount first when a route or token is new to you.
+- Check the token and the chain, not only the symbol.
+- Save the source transaction hash until the funds arrive.
+- Never share your seed phrase. A swap needs your approval, not your recovery words.
+
+## Preview your swap before you sign
+
+You can see a live quote without connecting a wallet, using the [homepage preview](/). When you are ready, open the [cross-chain swap page](/swap), pick both tokens, and connect the wallet that holds your source token. Read the rate, the fee breakdown, and the destination address before you confirm.
+
+<Callout href="/swap" cta="Get a live quote">
+  Check the route and fee breakdown for your own swap before you move anything.
+</Callout>
+
+## Sources
+
+These are the two outside references behind this guide. The Relay documentation supports the explanation of deposits, order IDs, solver fills, and refunds. The ethereum.org page on bridges supports the descriptions of bridge mechanisms and risks. Open them to read the original wording and check for later changes.
+
+- [Relay docs: How the protocol works](https://docs.relay.link/references/protocol/how-it-works)
+- [ethereum.org: Bridges](https://ethereum.org/developers/docs/bridges/)

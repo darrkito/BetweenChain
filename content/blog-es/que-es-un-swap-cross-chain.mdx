@@ -1,49 +1,109 @@
 ---
 title: "¿Qué es un Swap Cross-Chain y Cómo Funciona Realmente?"
 metaTitle: "Qué es un Swap Cross-Chain y Cómo Funciona"
-description: "Una explicación en español sencillo de qué pasa cuando intercambias un token en una cadena por un token en otra — sin bridge, sin pasos manuales."
+description: "Cómo funciona un swap cross-chain: dónde quedan tus fondos, cómo entrega un solver, qué pasa si la orden falla y cuánto cuesta."
 date: "2026-08-25"
+updatedDate: "2026-12-07"
 category: "Guías"
 faq:
   - question: "¿Necesito una wallet en ambas cadenas?"
-    answer: "Solo si el swap realmente cruza dos cadenas — necesitas una wallet de Solana para cualquier swap que empiece en Solana, y una wallet EVM como destino si estás intercambiando hacia una cadena EVM (o como origen, para un swap que empiece en una cadena EVM)."
-  - question: "¿Cuánto tarda un swap cross-chain?"
-    answer: "Un swap dentro de la misma cadena confirma tan rápido como esa única cadena. Un swap cross-chain depende del tiempo de confirmación de ambos tramos — normalmente muy por debajo de un minuto, ya que la red de solvers de Relay entrega desde su propio inventario en vez de esperar un bridge canónico lento."
-  - question: "¿Qué pasa si el tramo de la cadena destino falla después de que el primer tramo tuvo éxito?"
-    answer: "Este es exactamente el escenario para el que existe el paso de re-verificación on-chain — un swap nunca se marca como completo basándose únicamente en un hash de transacción reportado por el cliente."
-  - question: "¿Puedo hacer swap entre dos cadenas EVM, no solo entre Solana y una cadena EVM?"
-    answer: "Sí. Un swap entre cadenas EVM aquí —por ejemplo Ethereum a Base, o Base a Arbitrum— se salta por completo el tramo de Solana y se rutea directamente por el tramo cross-chain de Relay, ya que ambos lados ya son EVM. El mismo flujo de cotizar y firmar, la misma comisión plana de 0.25%, un tramo menos que un swap que empieza en Solana."
+    answer: "No. En los swaps entre Solana y cadenas EVM necesitas una wallet en la cadena de origen para firmar. El destino puede ser tu propia wallet u otra dirección que indiques, y no hace falta conectarla."
+  - question: "¿Puedo intercambiar un token distinto del nativo?"
+    answer: "Sí. Las páginas de pares entre Solana y cadenas EVM empiezan con el token nativo de cada cadena, y puedes elegir cualquier token compatible en ambos lados al continuar a la página completa de swap."
+  - question: "¿Hay un monto mínimo para los swaps con Bitcoin o Sui?"
+    answer: "Sí. ChangeNOW exige un monto mínimo que se mueve con las tasas en vivo. Si tu monto es muy pequeño, la cotización te indica el mínimo actual."
 ---
 
-Si alguna vez intentaste mover valor entre blockchains a la "manera antigua," ya conoces el proceso: envuelves un token, lo pasas por un bridge, esperas confirmaciones en dos redes distintas, y luego vuelves a hacer swap del otro lado. Es lento, propenso a errores, y es fácil enviar el activo equivocado a la dirección equivocada.
+Imagina que tienes un token en una blockchain y quieres un token distinto en otra. Puedes moverlo tú en varios pasos, o usar un swap que cotiza todo el trayecto de una vez. Esta guía explica en lenguaje sencillo qué pasa en medio, incluido qué revisar si algo no se completa.
 
-Blockchains.Click reduce todo eso a una sola transacción desde tu perspectiva: empiezas con un token en una cadena (digamos, SOL en Solana) y terminas con un token en otra cadena (digamos, un ERC-20 en Ethereum o Base) — un swap, un solo flujo de confirmación. El mismo flujo también funciona dentro de la misma cadena (un token EVM a otro token EVM en la misma red, sin necesidad de ningún tramo de bridge).
+## ¿Qué pasa durante un swap cross-chain?
 
-## Por qué esto no es lo mismo que "un bridge"
+Un swap cross-chain toma un token que tienes en una cadena y entrega el token que elegiste en otra. Pides una cotización en vivo, firmas desde tu wallet de origen y la entrega llega sin un paso manual de bridge. En Blockchains.Click, las rutas entre Solana y cadenas EVM usan Relay, con Jupiter cuando hace falta.
 
-Un bridge de tokens clásico (lock-and-mint, o un bridge de pool de liquidez) mueve la *misma* representación de un activo de una cadena a otra — igual terminas necesitando un swap por separado después si en realidad querías un token distinto. Un **swap** cross-chain es una garantía más fuerte: especificas exactamente el token de destino que quieres, y todo el proceso de múltiples pasos (ruteo, bridge, conversión final) se cotiza y se ejecuta como una sola unidad. Nunca terminas sosteniendo un activo envuelto intermedio que no pediste.
+El orden de los hechos es este:
 
-## Qué está pasando realmente por debajo
+1. **Elige ambos lados.** Escoge el token que quieres vender y el token que quieres recibir, cada uno en su cadena.
+2. **Revisa la cotización.** La tasa y el desglose de comisiones aparecen antes de conectar una wallet.
+3. **Conversión en Solana, solo si hace falta.** Si vendes un token de Solana distinto de SOL, Jupiter primero lo convierte a SOL. Si empiezas con SOL, o en una cadena EVM, este paso no se ejecuta.
+4. **Cruce.** Relay se encarga de llevar el valor a la cadena de destino y al token final.
+5. **Recepción.** El token llega a la dirección de destino que definiste.
 
-Hay dos tramos independientes en un swap cross-chain:
+Ayuda pensar en tramos. Un tramo es un paso de conversión que maneja un motor. Un swap de SOL a ETH es un solo tramo de Relay. Vender otro token de Solana por ETH requiere dos tramos: primero Jupiter y después Relay. Puedes ver la versión simple en la página de [swap de Solana a Ethereum](/swap/solana-to-ethereum).
 
-- **El tramo de Solana** (vía Jupiter) convierte tu token de origen a SOL nativo — el activo listo para el bridge — usando liquidez profunda y agregada de los DEX de Solana para conseguirte el mejor precio. Si tu token de origen ya está en una cadena EVM, este tramo simplemente no se ejecuta; el camino que empieza en EVM va directo al tramo cross-chain.
-- **El tramo cross-chain** (vía la red de solvers de Relay) mueve ese valor a la cadena destino y completa el swap hacia el token de destino que elegiste. Los solvers de Relay entregan el resultado desde su propio inventario en la cadena destino — no esperas un bridge lento y secuencial seguido de un swap; ambos tramos se cotizan juntos desde el inicio.
+## ¿Dónde están tus fondos entre el depósito y la entrega?
 
-Ambos tramos se cotizan juntos, así que el precio que ves antes de confirmar es el precio que realmente obtienes — no un estimado que se ajusta mientras se ejecuta la transacción.
+En el protocolo de Relay, depositas en un contrato Depository en la cadena de origen, en lugar de enviar los fondos directamente a un solver. El depósito lleva un ID de orden. Después, el solver, que es quien completa la orden, ejecuta la acción en la cadena de destino con su propio capital.
 
-## Cuánto cuesta
+Esto cambia lo que estás esperando. Tus tokens exactos no tienen que viajar al otro lado antes de que recibas algo allí. El solver usa sus propios fondos en la cadena de destino, mientras tu depósito queda vinculado a tu orden mediante ese ID.
 
-Hay una comisión plana de 0.25% de la plataforma aplicada en cada tramo del swap — sin ninguna comisión "oculta" adicional, más lo que la propia cadena cobre de comisión de red/gas (que varía según la congestión de la red, algo que Blockchains.Click no controla ni incrementa). Los swaps dentro de la misma cadena solo pagan la comisión de un tramo, ya que no hay ningún tramo de bridge que cobrar por separado.
+Por eso pueden importar dos registros: el depósito en la cadena de origen y la entrega en la cadena de destino. Cada uno vive en su propia red, así que el explorador de bloques de una cadena no te muestra la historia completa. Si un swap parece lento, busca primero la transacción de origen y luego revisa la dirección de destino. Para saber más, lee sobre el [estado real del bridge](/blog/stall-transparency-real-bridge-status).
 
-## ¿Cuánto tarda un swap cross-chain?
+## En qué se diferencia un swap cross-chain de un bridge
 
-Un swap dentro de la misma cadena confirma tan rápido como esa única cadena. Un swap cross-chain depende del tiempo de confirmación de ambos tramos — normalmente muy por debajo de un minuto, ya que la red de solvers de Relay entrega desde su propio inventario en vez de esperar un bridge canónico lento.
+No todos los bridges funcionan igual. ethereum.org describe tres mecanismos: bloquear en origen y acuñar en destino, quemar en origen y acuñar en destino, y swaps atómicos con una contraparte. Un swap se define por lo que pides recibir, no por un mecanismo en particular.
 
-## Por qué la dirección de destino no puede cambiar a mitad del swap
+La diferencia importa por lo que llega a tu wallet. Con bloquear y acuñar, recibes un activo recién acuñado mientras el original queda retenido en la cadena de origen. Cuando un solver completa la orden, actúa en la cadena de destino con capital que ya tiene allí.
 
-Una decisión de diseño deliberada: la dirección a la que estás enviando fondos queda fija en el momento en que obtienes una cotización, y no se puede alterar después — ni desde el frontend, ni desde el backend. Cada swap completado también se re-verifica de forma independiente contra el resultado real on-chain antes de marcarse como completo. Eso cierra la puerta a toda una clase de ataques de sustitución de dirección que afectan configuraciones de bridge menos cuidadosas.
+El objetivo también puede ser distinto. Si un bridge solo mueve el mismo activo y tú querías otro, todavía necesitas un segundo swap cuando llega. Ese segundo paso implica otra cotización, otra firma y gas en la cadena de destino.
 
-## Pruébalo
+Un swap cross-chain pide el token de destino desde el principio, así que la cotización trata sobre el token que de verdad quieres. Antes de firmar, lee tanto el nombre del token como la cadena. El mismo símbolo puede aparecer en varias redes, y el que elijas es al que apuntará la ruta.
 
-No necesitas conectar una wallet para ver cuánto te costaría un swap — la [vista previa de cotización en nuestra página principal](/) funciona sin conectar nada. Cuando estés listo para hacer el swap de verdad, ve a [la página de swap](/swap) y conecta una wallet de Solana (más una wallet EVM, si estás intercambiando hacia una cadena EVM).
+## ¿Qué pasa si un swap cross-chain falla?
+
+En el protocolo de Relay, un solver que no puede completar una orden puede devolver tus fondos en la cadena de origen, sin esperar a que venza un plazo. Por eso, busca el reembolso donde empezaste, no como el token de destino. La documentación también señala que puede haber otras vías de recuperación a nivel de producto.
+
+Tómalo como una descripción de cómo el protocolo puede recuperar fondos, no como una promesa sobre tiempos ni sobre todos los casos posibles. Si sigues esperando, revisa esto en orden:
+
+- **Transacción de origen:** ¿se confirmó tu depósito en la cadena donde empezaste?
+- **Dirección de destino:** ¿llegó allí el token que pediste?
+- **Wallet de origen:** ¿volvieron los fondos en la cadena original?
+
+Si nada de eso explica lo que ves, guarda el hash de la transacción y escríbenos desde la [página de contacto](/contact). No envíes un segundo depósito solo para empujar el primero.
+
+## ¿Cómo funcionan los swaps con Bitcoin y Sui?
+
+Los pares con Bitcoin o Sui funcionan distinto. Pasan por ChangeNOW, un exchange con dirección de depósito, y no por una ruta de Relay firmada con tu wallet. Envías el monto cotizado a una dirección que controla ChangeNOW, y ChangeNOW envía después el token de destino. Son pares custodiales.
+
+Custodial significa que confías tus fondos al exchange mientras la operación está en curso. El depósito lo haces desde tu propia wallet, así que revisa el monto exacto y la dirección de depósito antes de enviar. Algunos ejemplos son [Solana a Bitcoin](/swap/solana-to-bitcoin) y [Solana a Sui](/swap/solana-to-sui).
+
+## ¿Cuánto cuesta un swap cross-chain?
+
+Un swap entre tokens nativos de Solana y una cadena EVM cuesta 0.25% de comisión de plataforma, más el gas de red. Vender un token de Solana distinto de SOL suma un segundo tramo de 0.25% por Jupiter. Los pares con Bitcoin o Sui no tienen comisión propia: pagas la tasa de ChangeNOW y las comisiones de red.
+
+El gas lo cobran las propias redes, así que puede cambiar de un momento a otro. Al comparar rutas, mira el monto que vas a recibir en la cotización, no solo el porcentaje. Para otro punto de vista, consulta nuestra [comparación de comisiones](/blog/blockchains-click-vs-jumper-vs-debridge).
+
+## ¿Cuánto tarda un swap?
+
+No hay un tiempo fijo garantizado. Un swap entre Solana y una cadena EVM depende de las condiciones de ambas redes, y la entrega ocurre automáticamente cuando firmas. En los pares con Bitcoin o Sui, suele tardar unos minutos desde que se confirma tu depósito, así que cuenta desde ahí.
+
+## ¿Puede cambiar la dirección de destino a mitad del swap?
+
+No. La dirección de destino queda fija cuando obtienes la cotización y no se puede cambiar después. Eso ayuda contra los ataques de sustitución de dirección, pero no corrige una dirección que escribiste mal. Compara los primeros y últimos caracteres, y confirma la cadena, antes de aprobar.
+
+Para una lista de revisión más amplia, lee [Swap Security 101](/blog/swap-security-101).
+
+## ¿Qué riesgos quedan?
+
+Mover valor entre cadenas nunca está libre de riesgo. ethereum.org señala tres riesgos de los bridges: fallos en smart contracts, riesgo de contraparte en bridges con confianza, como colusión de operadores o censura, y riesgo sistémico de los activos envueltos. Una pantalla de cotización clara no elimina ninguno.
+
+Algunos hábitos reducen tu exposición a errores comunes:
+
+- Prueba primero con un monto pequeño cuando una ruta o un token sean nuevos para ti.
+- Revisa el token y la cadena, no solo el símbolo.
+- Guarda el hash de la transacción de origen hasta que lleguen los fondos.
+- Nunca compartas tu frase semilla. Un swap necesita tu aprobación, no tus palabras de recuperación.
+
+## Previsualiza tu swap antes de firmar
+
+Puedes ver una cotización en vivo sin conectar una wallet con la [vista previa de la página principal](/). Cuando estés listo, abre la [página de swap cross-chain](/swap), elige ambos tokens y conecta la wallet que tiene tu token de origen. Revisa la tasa, las comisiones y la dirección antes de confirmar.
+
+<Callout href="/swap" cta="Ver cotización en vivo">
+  Revisa la ruta y el desglose de comisiones de tu propio swap antes de mover nada.
+</Callout>
+
+## Fuentes
+
+Estas son las dos referencias externas de esta guía. La documentación de Relay respalda la explicación de los depósitos, los ID de orden, la entrega del solver y los reembolsos. La página de ethereum.org sobre bridges respalda los mecanismos y riesgos descritos. Ábrelas para leer el texto original y revisar cambios posteriores.
+
+- [Documentación de Relay: cómo funciona el protocolo](https://docs.relay.link/references/protocol/how-it-works)
+- [ethereum.org: Bridges](https://ethereum.org/developers/docs/bridges/)
