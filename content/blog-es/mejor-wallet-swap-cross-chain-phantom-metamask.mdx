@@ -1,48 +1,126 @@
 ---
-title: "Phantom vs. MetaMask para Swaps Cross-Chain: Qué Wallet(s) Necesitas Realmente"
-metaTitle: "Phantom vs. MetaMask para Swaps Cross-Chain"
-description: "Un swap cross-chain toca dos ecosistemas — Solana y EVM. Esto es qué wallet cubre cada tramo, y por qué Phantom solo puede cubrir más terreno que MetaMask solo."
+title: "OneKey vs Phantom vs MetaMask para trading y swaps"
+metaTitle: "OneKey vs Phantom vs MetaMask para trading"
+description: "OneKey vs Phantom vs MetaMask para trading: compara comisiones de swap, redes, órdenes límite y perps, y elige tu wallet para swaps cross-chain."
 date: "2026-08-25"
+updatedDate: "2026-12-07"
 category: "Guías"
 faq:
-  - question: "¿Puedo usar solo MetaMask para un swap cross-chain aquí?"
-    answer: "Solo para el lado EVM. MetaMask no tiene ningún soporte para Solana, así que cualquier swap que empiece o termine en Solana igual necesita una wallet de Solana separada conectada junto a ella."
-  - question: "¿Phantom solo puede cubrir ambos tramos de un swap cross-chain?"
-    answer: "Phantom ahora incluye su propio soporte EVM además de su wallet original de Solana, así que puede actuar como tu wallet de Solana y tu wallet EVM en la misma sesión de navegador — MetaMask no puede hacer lo contrario, ya que no tiene ninguna capacidad de Solana."
-  - question: "¿Necesito dos wallets separadas conectadas al mismo tiempo?"
-    answer: "Para un swap que cruza entre Solana y una cadena EVM, sí — una wallet capaz de Solana y una capaz de EVM, conectadas al mismo tiempo. Si Phantom está cubriendo ambos roles, sigue siendo dos conexiones desde tu perspectiva (Solana + EVM), solo que desde una sola extensión."
+  - question: "¿OneKey es más barata que MetaMask para hacer swaps?"
+    answer: "Por poco, en la comisión propia de la wallet: 0.85% en OneKey contra 0.875% en MetaMask, una diferencia de $0.25 en un swap de $1,000. Una brecha tan pequeña puede quedar superada por el precio de la ruta, así que compara cuánto recibirías en ambas cotizaciones."
+  - question: "¿MetaMask es compatible con Solana?"
+    answer: "Sí. MetaMask indica que puedes usar Solana de forma nativa en las versiones más recientes de su app móvil y su extensión. Su propia página comparativa señala que todavía no se puede importar una clave privada para direcciones de Solana o Bitcoin."
+  - question: "¿Todavía puedo usar Phantom para Sui?"
+    answer: "No. Phantom terminó el soporte de Sui el 24 de septiembre de 2026. Si haces swap hacia SUI aquí, envíalo a una dirección de una wallet compatible con Sui."
+  - question: "¿Puedo ver una cotización sin conectar una wallet?"
+    answer: "Sí. Puedes previsualizar una cotización en vivo en Blockchains.Click antes de conectar. Conectas cuando estés listo para confirmar un swap firmado con tu wallet."
 mentions:
+  - "OneKey"
   - "Phantom"
   - "MetaMask"
 ---
 
-Un swap cross-chain entre Solana y una cadena EVM (Ethereum, Base y otras) realmente cruza dos ecosistemas separados, cada uno con su propio estándar de wallet. Qué wallet deberías usar depende de qué lado de ese swap estás tocando realmente — y una opción popular cubre más terreno que la otra.
+Guardar tokens es la parte fácil. Al hacer trading es donde aparecen las diferencias entre wallets: cuánto pagas por swap, en qué cadenas puedes firmar y si puedes fijar un precio y esperar. Esta guía compara OneKey, Phantom y MetaMask en esos puntos y muestra qué wallet(s) necesitas para un swap cross-chain.
 
-## Qué soporta realmente cada wallet
+## OneKey vs Phantom vs MetaMask: ¿cuál es mejor para trading?
 
-**MetaMask** es solo EVM. No tiene ningún soporte de Solana en ninguna forma — puede firmar transacciones en Ethereum, Base, Polygon y otras cadenas EVM, pero no puede sostener, enviar ni firmar nada en Solana.
+Para hacer trading, elige según la cadena y el tipo de orden. MetaMask documenta órdenes límite spot en cuatro redes. Phantom encaja con quien parte de Solana y quiere Bitcoin, Base o Ethereum en una app. OneKey reúne swaps y perps. Ninguna gana siempre, así que compara el monto final cotizado antes de firmar.
 
-**Phantom** empezó como una wallet exclusiva de Solana, pero ahora incluye su propio proveedor EVM junto con ella — lo que significa que una sola instalación de Phantom puede actuar como wallet de Solana y wallet EVM en el mismo navegador. Son genuinamente dos implementaciones de wallet bajo una sola extensión, no una wallet de Solana con un envoltorio EVM superficial.
+| Punto | MetaMask | Phantom | OneKey |
+|---|---|---|---|
+| Comisión de swap de la wallet | 0.875% estándar | 0.85% en la mayoría de los swaps | 0.85% de servicio |
+| Redes | EVM, Solana, Bitcoin, TRON y otras | Nueve redes listadas | Bitcoin, Ethereum, Solana, Tron, BNB Smart Chain y otras |
+| Órdenes límite spot | Sí, en móvil | No verificado para esta guía | No verificado para esta guía |
+| Precio de perps | 0.1432% taker, 0.1144% maker | 0.095% en total | 0.08% de builder fee más la comisión de Hyperliquid |
 
-## Qué significa esto para un swap cross-chain aquí
+"No verificado" significa que no lo confirmamos en una página oficial. No significa que la función no exista.
 
-Cada swap cross-chain en esta plataforma tiene un tramo de Solana, un tramo EVM, o ambos, dependiendo de la dirección:
+## ¿Cuánto cobra cada wallet por swap?
 
-| Dirección del swap | Wallets necesarias |
-|---|---|
-| Solana → cadena EVM | Una wallet de Solana (origen) + una wallet EVM (destino) |
-| Cadena EVM → Solana | Una wallet EVM (origen) + una wallet de Solana (destino) |
-| Cadena EVM → cadena EVM (misma u otra) | Solo una wallet EVM |
-| Solana → Solana (misma cadena) | Solo una wallet de Solana |
+MetaMask publica una comisión estándar de 0.875%. Phantom cobra 0.85% en la mayoría de los swaps y OneKey cobra 0.85% de servicio desde la versión 6.2.0 de su app. Las comisiones de red van aparte, y las rutas cross-chain pueden sumar costos de puente. Blockchains.Click cobra 0.25% por tramo en Jupiter y Relay.
 
-Si usas solo MetaMask, las primeras dos filas no quedan cubiertas por completo — necesitarás una segunda wallet, capaz de Solana, conectada junto a ella para cualquier swap que toque Solana en cualquiera de los dos extremos. Si usas Phantom, su soporte EVM significa que una sola wallet puede cubrir realmente cada fila de esa tabla, ya que se anuncia tanto como proveedor de Solana como proveedor EVM.
+Esto es lo que representa solo el porcentaje en un swap de $1,000, antes de diferencias de red, puente y precio:
 
-## Una nota práctica sobre descubrimiento de wallets
+| Dónde haces el swap | Tasa | En $1,000 |
+|---|---|---|
+| MetaMask Swaps | 0.875% | $8.75 |
+| Swapper de Phantom | 0.85% | $8.50 |
+| Swap de OneKey | 0.85% | $8.50 |
+| Blockchains.Click, un tramo | 0.25% | $2.50 |
+| Blockchains.Click, dos tramos | 0.25% por tramo | cerca de $5.00 |
 
-Como Phantom ahora también se anuncia como proveedor EVM, un navegador con Phantom y MetaMask instalados puede tener a ambas compitiendo por ser "la" wallet EVM cuando le das clic a conectar — esta app usa el descubrimiento multi-proveedor EIP-6963 específicamente para que puedas elegir la wallet exacta que querías por nombre, en lugar de la que sea que gane la conexión primero.
+Hay un segundo tramo cuando vendes entre cadenas un token de Solana distinto de SOL: primero se convierte en Solana y luego se envía. El swap predeterminado de nativo a nativo, como [SOL a ETH](/swap/solana-to-ethereum), es de un solo tramo.
 
-## En resumen
+Cada wallet tiene letra pequeña que conviene conocer:
 
-Si solo quieres instalar una wallet y aun así poder hacer swap en cada dirección que soporta esta plataforma, Phantom cubre más terreno por sí sola. Si ya eres un usuario comprometido de MetaMask, eso está perfectamente bien para el lado EVM — solo planea conectar también una wallet de Solana la primera vez que hagas swap hacia o desde Solana.
+- **Phantom** no aplica su comisión a los depósitos en tu saldo de perps ni a los swaps de USDC, USDT, USDG o PYUSD hacia su cuenta Cash. En los swaps cross-chain también pagas comisión de puente y comisiones de red.
+- **MetaMask** aplica la misma comisión estándar a swaps en la misma cadena, puentes y órdenes límite, y señala que puede haber descuentos o promociones.
+- **OneKey** indica que los proveedores de swap pueden sumar sus propias comisiones de canal o cross-chain.
 
-[Prueba una cotización](/swap) — conecta la wallet o wallets que ya tengas para verlo en la práctica.
+Los pares de Bitcoin y Sui de este sitio funcionan distinto. Pasan por ChangeNOW sin comisión de plataforma de Blockchains.Click. Pagas la tasa en vivo de ChangeNOW más las comisiones de red, hay un monto mínimo y el swap es custodial: envías fondos a una dirección de depósito que controla ChangeNOW.
+
+## ¿En qué redes puedes operar realmente?
+
+MetaMask cubre redes EVM y además maneja Solana, Bitcoin y TRON de forma nativa. Phantom lista nueve redes, entre ellas Solana, Ethereum, Base, Bitcoin, Polygon y BNB Chain. OneKey nombra Bitcoin, Ethereum, Solana, Tron y BNB Smart Chain, entre otras. Revisa tu cadena exacta antes de instalar algo.
+
+**MetaMask** dice que soporta más de 700 redes.
+
+**Phantom** lista Solana, Ethereum, Base, Polygon, BNB Chain, Bitcoin, HyperEVM, Robinhood Chain y Arc. Arbitrum, Optimism y Avalanche no están en esa lista, y el soporte de Sui terminó el 24 de septiembre de 2026. Si operas en alguna de esas cuatro, considera otra wallet.
+
+**OneKey** ofrece su app en iOS, Android, escritorio y como extensión de navegador. Su función de swap admite operaciones cross-chain mediante proveedores como LI.FI, SwapKit y NEAR Intents. Las redes disponibles para cada swap pueden variar, así que revisa la lista dentro de la app.
+
+## ¿Las órdenes límite y los perps cambian la respuesta?
+
+Sí, si operas con precios fijados o apalancamiento. MetaMask documenta órdenes límite para swaps de tokens en su app móvil, y las órdenes límite de Phantom citadas aquí son para perps. Los perps tienen tarifas propias, separadas del swap spot, y MetaMask y Phantom indican que no están disponibles en Estados Unidos ni Reino Unido.
+
+**Las órdenes límite spot en MetaMask** requieren la versión móvil 8.18.0 o posterior y funcionan en Ethereum, Base, BNB Smart Chain y Robinhood Chain. Crear o cancelar una no tiene costo extra. La tolerancia de precio es de 3% por defecto y cubre slippage, impacto de precio y comisión de red, así que redúcela si ese margen te parece muy amplio.
+
+**Los perps** en MetaMask funcionan sobre Hyperliquid, con órdenes límite. MetaMask también excluye Ontario, Bélgica y los países sancionados por Estados Unidos. La app móvil de Phantom ofrece órdenes de mercado, límite, TWAP, escalonadas, take profit, stop loss y trailing stop, y cotiza 0.095% como 0.05% de Phantom y 0.045% de Hyperliquid. OneKey suma su builder fee de 0.08% a la comisión de Hyperliquid; su propio ejemplo muestra 12.50 USDC en una ejecución de 10,000 USDC con tasa taker de 0.045%.
+
+Los perps no forman parte de lo que ofrece Blockchains.Click. Para automatizar operaciones spot aquí, mira las [órdenes trigger y DCA](/orders), o lee primero [cómo funcionan las órdenes automáticas](/es/blog/ordenes-automaticas-trigger-orders-crypto).
+
+## ¿Qué wallet(s) necesitas aquí para swaps cross-chain?
+
+Necesitas una wallet que pueda firmar en la cadena desde la que vendes. La dirección que recibe puede ser tu wallet u otra que escribas, y no hace falta conectarla. Para ir y volver entre Solana y EVM, conviene poder firmar en ambos lados.
+
+| Dirección del swap | Qué firma o envía | Qué recibe |
+|---|---|---|
+| Solana a una cadena EVM | Wallet de Solana | Dirección EVM |
+| Cadena EVM a Solana | Wallet EVM | Dirección de Solana |
+| Pares de Bitcoin o Sui | Envías a una dirección de depósito | Dirección en la cadena de destino |
+
+Phantom puede actuar como wallet de Solana y wallet EVM en el mismo navegador. Si además tienes MetaMask instalada, ambas pueden responder como la wallet EVM. Esta app usa el descubrimiento EIP-6963 para que elijas por nombre la que querías.
+
+La dirección de destino queda fija al obtener la cotización, así que léela con cuidado antes de confirmar. ¿El proceso es nuevo para ti? Aquí explicamos [qué es un swap cross-chain](/es/blog/que-es-un-swap-cross-chain).
+
+## ¿Cómo elegir antes de tu primera operación?
+
+Empieza por la cadena desde la que vendes y luego compara cuánto recibirías, no solo la etiqueta de la comisión. Conserva la wallet en la que ya confías si firma en esa cadena. Agrega otra solo cuando a la primera le falte una red o un tipo de orden que necesitas.
+
+- **Sobre todo tokens de Solana:** Phantom es un punto de partida natural.
+- **Arbitrum, Optimism o Avalanche:** usa MetaMask u otra wallet que liste tu cadena.
+- **Órdenes límite spot dentro de la wallet:** MetaMask móvil las documenta.
+- **Ya usas OneKey:** su comisión iguala la tasa principal de Phantom, así que deben decidir la cotización y la lista de redes.
+
+Hacer trading también implica firmar más seguido. Revisa y [revoca aprobaciones de tokens](/es/blog/revocar-aprobaciones-tokens-seguridad-crypto) antiguas, y pasa los contratos desconocidos por [Burner Shield](/burner-shield) antes de interactuar con ellos.
+
+<Callout href="/swap" cta="Ver cotización en vivo">
+  Compara cuánto recibirías con el swapper integrado de tu wallet antes de firmar. No necesitas conectar una wallet para previsualizar.
+</Callout>
+
+## Fuentes
+
+Las comisiones, redes y tipos de orden de esta guía salen de las páginas oficiales de abajo, revisadas el 7 de diciembre de 2026. Las empresas pueden cambiar sus condiciones, así que confirma la cifra en tu cotización. Las comisiones de Blockchains.Click salen de la configuración de la plataforma.
+
+- [MetaMask: How MetaMask fees work](https://support.metamask.com/trade/metamask-fees/)
+- [MetaMask: How to use limit orders](https://support.metamask.com/trade/swap/limit-orders/)
+- [MetaMask: How to trade perps](https://support.metamask.com/trade/perps/how-to-trade-perps/)
+- [MetaMask: Solana on MetaMask](https://metamask.com/news/solana-on-metamask-sol-wallet)
+- [MetaMask: MetaMask vs Phantom vs Rabby](https://metamask.com/news/metamask-vs-phantom-vs-rabby)
+- [Phantom: Swap crypto in Phantom](https://help.phantom.com/articles/swap-crypto-in-phantom-5985106844435)
+- [Phantom: Cross-chain swaps](https://help.phantom.com/articles/understanding-cross-chain-swaps-in-phantom-51384804802195)
+- [Phantom: Supported networks](https://help.phantom.com/articles/41372840389651)
+- [Phantom: Trade perps](https://help.phantom.com/articles/trade-perps-in-phantom-42292249388307)
+- [OneKey: Introducing OneKey App Trade](https://help.onekey.so/en/articles/11461137-introducing-onekey-app-trade)
+- [OneKey: Wallet service fees](https://help.onekey.so/en/articles/13988593-onekey-app-wallet-service-fee-explanation)
+- [OneKey: App source repository](https://github.com/OneKeyHQ/app-monorepo)
