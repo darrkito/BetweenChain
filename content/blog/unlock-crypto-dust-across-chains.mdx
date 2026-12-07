@@ -1,56 +1,128 @@
 ---
-title: "That $0.40 of BONK You Forgot About Adds Up — Here's How to Get It Back"
+title: "Crypto Dust Across Chains: How to Get It Back"
 metaTitle: "Recover the Crypto Dust You Forgot About"
-description: "Almost every active wallet has small, stranded token balances scattered across chains — leftovers from old swaps, airdrops, and rug tokens. Here's what that dust actually costs you and how to reclaim it."
+description: "Recover crypto dust across chains: find small token balances, swap what is worth it, and get back SOL rent from empty Solana token accounts."
 date: "2026-08-08"
+updatedDate: "2026-12-07"
 category: "Guides"
 faq:
-  - question: "What is crypto dust in a wallet?"
-    answer: "Crypto dust is the small token balances left behind in your wallet. It usually comes from leftover change after a swap, airdrops from projects that never launched, and rug or scam tokens that went to zero. Spread across several chains, those balances can add up to more than you expect."
-  - question: "Why do I also get SOL back when cleaning a Solana wallet?"
-    answer: "On Solana, every token you hold sits in its own account, and each account holds a small amount of SOL as rent. That deposit is refundable when the empty account is closed. Many people never close those accounts, so the SOL stays locked there until they do."
-  - question: "Is it worth cleaning up very small amounts of dust?"
-    answer: "Not always. Each token still needs its own transaction to move, so a balance worth a fraction of a cent may cost more to move than it is worth. Balances that add up to real money are usually worth the effort, so compare the value with the transaction cost first."
+  - question: "What does Blockchains.Click charge to swap crypto dust?"
+    answer: "The platform fee is 0.25% per leg. A cross-chain swap that starts from a Solana token other than SOL has two legs, one to convert it and one to deliver it, for 0.5% in total. Network costs are separate. Check the fee breakdown on the review step before you sign."
+  - question: "Do I need ETH to sweep dust on Ethereum?"
+    answer: "Yes. Gas on Ethereum has to be paid in ETH, even when the token you are moving is something else. If a wallet holds tokens but no ETH, you will need to add some before those tokens can move."
+  - question: "Can I close a Solana token account that still holds tokens?"
+    answer: "Not a regular one. You first have to bring the balance to zero by swapping, transferring, or burning the tokens. Burning destroys them for good, so check the token and the amount carefully. Wrapped SOL accounts are the exception and can be closed while they hold a balance."
+  - question: "Can I recover dust from a token that nobody is buying?"
+    answer: "A swap needs a route with a buyer on the other side. If no quote is available, there is nothing to convert. On Solana you may still recover the SOL held by that token account by burning the balance and then closing the account."
 ---
 
-<QuickFacts items='["Most active wallets accumulate $50-200+ in small token balances (\"dust\") over time, spread across Solana, Ethereum, Base, and other chains", "Dust comes from three places: leftover change after a swap, airdrops from projects that never launched, and rug/scam tokens that quietly went to zero", "On Solana specifically, every one of those tokens also has its own account — and every empty account is holding real SOL as rent, refundable the moment the account is closed", "Most bridges refuse to move tiny amounts at all, which is exactly why dust piles up instead of getting cleaned up on its own"]' />
+<QuickFacts items='["Crypto dust is made of small token balances left behind by swaps, airdrops, and tokens that lost their value", "The Blockchains.Click Dust Sweeper scans connected wallets on Solana and EVM chains and consolidates balances into one token", "Empty Solana token accounts still hold SOL, which returns when the account is closed", "Skip any balance that costs more to move than it returns"]' />
 
-Open a wallet you've used for more than a few months and you'll probably find the same thing: a long tail of tiny balances you don't remember acquiring and definitely don't remember why you're still holding. A few dollars of a meme coin that never went anywhere. Fractions of a token from an airdrop you forgot you qualified for. The leftover crumb from a swap that didn't round evenly.
+That $0.40 of BONK you forgot about is probably not alone. Open a wallet you have used for a while and you may find a long list of tiny balances: part of a meme coin, an airdrop you never claimed on purpose, a crumb left after a trade. This guide shows how to find that crypto dust, decide what is worth moving, and get it back without taking silly risks.
 
-Individually, none of it looks worth the effort. Added up across every chain you've ever touched, it often is.
+## What is crypto dust and where does it come from?
 
-## Why dust exists in the first place
+Crypto dust is a token balance so small that you rarely think about it or move it. It usually comes from swap leftovers, airdrops you never asked for, and tokens that lost their market. Each one looks trivial alone, but a wallet used across several chains can collect many of them.
 
-It's not really your fault — the tools that create dust are the same ones that make crypto useful in the first place:
+There is no single dollar line that turns a balance into dust. A useful test is practical: would you bother to swap it by itself? If the answer is no, it belongs on your dust list.
 
-- **Swaps leave remainders.** Trade a token for another and you rarely land on an exact, clean number. The leftover sits in your wallet as its own tiny balance.
-- **Airdrops are unpredictable.** Projects distribute tokens to wallets that meet some criteria, whether or not you ever plan to use that token. Most of these never accrue meaningful value, but they still show up.
-- **Rug tokens go to zero, but the account doesn't disappear.** A token can lose all its value and still leave a real, on-chain footprint behind.
-- **Bridges have minimums.** Most cross-chain routes reject anything below a certain dollar threshold — the exact amounts most dust falls under — so it just sits there, un-movable through normal means.
+The usual sources are:
 
-None of this is a bug. It's just a side effect of how often you've actually used your wallet.
+- **Swap remainders.** Trades rarely end on a clean number, and what is left stays as its own balance.
+- **Airdrops.** Projects can send tokens to wallets that match their criteria, whether or not you plan to use them.
+- **Dead tokens.** A token can lose all its value and still leave an on-chain footprint in your wallet.
+- **Amounts below a minimum.** Some swap routes set a minimum trade size, so a very small balance cannot use them.
 
-## The part that's easy to miss: rent
+None of this means you did something wrong. It is a normal side effect of using a wallet often.
 
-If you've ever held tokens on Solana, this part is worth knowing specifically. Every token you hold there lives in its own dedicated account, and opening that account requires a small SOL deposit — a few thousandths of a SOL, intentionally, to keep the network's storage costs covered. That deposit isn't a fee. It's refundable, in full, the moment the account is closed.
+## How to find crypto dust on every chain
 
-Most people never close these accounts, because most wallets never surface the option. Every one of them left open is real SOL sitting unclaimed.
+To find crypto dust, check each wallet one chain at a time, or connect them to a scanner that does it for you. Sort balances by value, include tokens your wallet app hides, and write down the chain for each. The goal is one complete list before you sign anything.
 
-## What actually helps
+Doing it by hand works if you have one wallet and one network. It gets slow when you have several, because each network keeps its own balances. A token on Base does not show up when your wallet is set to Solana.
 
-Two different problems, two different fixes — and both are worth doing at once:
+A quick manual checklist:
 
-1. **Consolidate small balances into one token you actually want to hold.** Instead of tracking a dozen sub-$5 positions across three chains, sweep them into a single asset — native SOL, ETH, or a stablecoin — in one guided pass.
-2. **Reclaim rent from accounts that are already empty.** If a token balance has already hit zero, there's no swap to make — just an account to close and SOL to get back.
+1. List every wallet address you have used, including old ones.
+2. Switch through each network in your wallet app and note the small balances.
+3. Open the hidden or spam token view and review it without clicking any links.
+4. On Solana, also look for token accounts that show a zero balance. They matter for the rent section below.
 
-Both together tend to turn "a wallet full of stuff I don't remember" into a number that's actually worth having.
+The faster option is the [multi-chain dust sweeper](/dust-sweeper). It scans your connected wallets across Solana and EVM chains and shows what is stranded and what it is worth, so you can decide from one screen.
+
+## How to recover crypto dust step by step
+
+To recover crypto dust, scan your wallets, pick the balances worth more than the cost of moving them, choose the token you want to receive, and review the quote before signing. On Solana, close token accounts once they are empty so the SOL held inside returns to you.
+
+### 1. Scan and select
+
+Connect your wallet and let the scan finish. Select only the tokens you recognize and are happy to give up. A small balance can still be something you want to keep, such as a token you use for a specific app.
+
+### 2. Choose what you want to receive
+
+Pick one asset you actually use. Consolidating into a single token turns many forgotten lines into one balance that is easy to track. Think about gas too: keeping some of the native token on a chain lets you act there later.
+
+### 3. Review and sign
+
+Read the amount you will receive, not only the value of what you are selling. In the standard flow you sign one swap per token. If a quote looks far below what you expected, leave that token out.
+
+For Solana tokens there is also a one-signature option. The [OmniDust Vacuum](/blog/omnidust-vacuum-one-signature-sweep) swaps the selected tokens to native SOL and sends the result back to your own wallet. It is Solana only, runs up to once a day, and its approval is capped at the exact amount of each selected token.
+
+### 4. Check the result
+
+After the transactions confirm, look at your wallet again. If a swap failed, that balance stays where it was. Get a fresh quote before you try again instead of repeating an old one.
+
+If you only have one or two balances to move, a regular [cross-chain token swap](/swap) does the job and lets you pick the destination chain.
+
+## Solana rent: the SOL locked in empty token accounts
+
+Solana token accounts must hold a minimum amount of SOL to stay rent exempt, meaning that SOL is set aside while the account exists. When you close the account, all of its remaining SOL goes to another Solana account. Regular token accounts can only be closed at a zero balance.
+
+This is the part of dust cleanup that is easy to miss. Swapping a token to zero does not by itself close its account. The line may vanish from your wallet app while the account, and the SOL inside it, remain.
+
+That gives you two different jobs:
+
+- **Accounts with a balance:** swap or transfer the tokens first, then close the account.
+- **Accounts already at zero:** there is nothing to swap. Closing the account is the only step.
+
+Closing an account is itself a transaction, so read what you are signing. A genuine close request should not move other assets out of your wallet. The Dust Sweeper can reclaim rent from empty Solana accounts during the same cleanup.
+
+If you later receive the same token again, a new token account has to be created and funded. For a token you trade often, keeping the account open can make more sense than closing it each time.
+
+## When sweeping dust is not worth it
+
+Sweeping is not worth it when the cost of moving a balance is close to or higher than what you would receive. Compare the quoted output with the network costs for each token. Leaving a balance alone is a valid choice, especially for fractions of a cent or tokens with no available route.
+
+Use this order to decide:
+
+1. **Is there a quote at all?** No route means no swap.
+2. **Is the amount you receive above the cost of the transaction?** If not, skip it for now.
+3. **Do you recognize the token?** If not, treat it as a security question first and a money question second.
+4. **Is the account empty on Solana?** Then judge it by the SOL you get back, since the token itself is already gone.
+
+Also keep records. Swapping a token is a transaction like any other, and it may matter for your taxes depending on where you live. A tax professional can tell you how to treat it.
+
+## Stay safe: dusting attacks and token approvals
+
+Not every small balance is a leftover. In a dusting attack, someone sends tiny amounts to many wallets to track their activity and try to link them to their owners. Treat tokens you do not recognize with caution, never follow links in their names, and review your token approvals.
+
+Tracking of this kind can be followed by phishing or other targeted contact. Not all unsolicited dust is hostile, since some senders use it to advertise a project, but you do not need to find out by visiting their website.
+
+Before and after a cleanup:
+
+- Never type your seed phrase into a site that offers to recover dust. A scan does not need it.
+- Check a suspicious token with the [contract risk check](/burner-shield) before you interact with it.
+- Learn how to [revoke token approvals](/blog/revoke-token-approvals-crypto-security) you no longer need.
+- Read each wallet prompt. If it asks for more than the cleanup requires, reject it.
 
 <Callout href="/dust-sweeper" cta="Try the Dust Sweeper">
-Scan your connected wallets across Solana and EVM chains, see exactly what's stranded and what it's worth, and consolidate it into one token — plus reclaim rent from any empty Solana accounts along the way.
+Scan your connected wallets, see which balances are worth moving, and bring them together into one token.
 </Callout>
 
-## A realistic expectation
+## Sources
 
-Sweeping dust isn't free — each token still needs its own small transaction to move, the same way any swap does. For genuinely tiny amounts (think fractions of a cent) the cost of moving it can exceed what it's worth, and that's fine to just leave alone. The value is in the balances that add up to real money once you actually look at them together, which is more often the case than most people expect.
+These references support the technical points in this guide. The Solana Program documentation covers token accounts and how they are closed. The Binance.US article explains crypto dust and converting small balances. The ethereum.org page describes gas and fees. Read the original pages for full details, since platform rules and network behavior can change.
 
-Check what's actually sitting in your wallet before assuming it's not worth the five minutes.
+- [Solana Program: Token Program documentation](https://www.solana-program.com/docs/token)
+- [Binance.US: How to convert small balances and crypto dust](https://blog.binance.us/what-is-crypto-dust/)
+- [ethereum.org: Gas and fees](https://ethereum.org/en/developers/docs/gas/)
