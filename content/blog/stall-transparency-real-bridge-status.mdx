@@ -1,29 +1,130 @@
 ---
-title: "No More Guessing: Real Bridge Status Instead of a Generic Spinner"
-metaTitle: "Real Bridge Status Instead of a Generic Spinner"
-description: "A cross-chain swap that's taking a while now shows what's actually happening — pending, being delivered, or being refunded — instead of a static \"waiting\" message the whole time."
+title: "Bridge Status: What Each Stage of Your Swap Means"
+metaTitle: "Bridge Status: What Each Swap Stage Means"
+description: "Bridge status explained: what waiting, pending, submitted, refund and failure mean on a cross-chain swap, which are final, and what to do at each stage."
 date: "2026-08-09"
+updatedDate: "2026-12-07"
 category: "Guides"
 mentions: ["Stall Transparency"]
 faq:
   - question: "Can I manually force a stalled swap to complete?"
-    answer: "No — Relay's own documentation confirms completion and refunds are entirely managed by their solver network, with no user-triggerable claim mechanism. There's nothing real for a \"force complete\" button to actually do. This feature is about honest status, not a fake rescue action."
-  - question: "What happens if my swap gets refunded?"
-    answer: "You'll see a clear, specific message — \"Relay is refunding your deposit\" — instead of a generic failure. Your original funds are returned automatically by Relay; nothing further to do on your end."
-  - question: "Does this slow down a normal, fast swap?"
-    answer: "No — most swaps complete well within the first few status checks and never show the extended status detail at all. It only kicks in once a swap has been pending long enough that a plain spinner stops being useful."
+    answer: "Blockchains.Click has no force complete button. The feature is built to report what is happening with your transfer, not to offer a rescue action that would have nothing behind it."
+  - question: "Do these bridge statuses apply to Bitcoin or Sui pairs?"
+    answer: "Not to the Bitcoin and Sui pair pages that run through ChangeNOW. Those use a custodial deposit address exchange instead of a wallet signed bridge, so the Relay status names in this guide do not describe them."
+  - question: "Does the destination wallet need to be connected?"
+    answer: "No. On a Relay swap you sign with a wallet on the origin chain. The destination can be your own wallet or another address you specify, and it does not need to be connected."
+  - question: "Can I change the destination address after getting a quote?"
+    answer: "No. The destination address is locked in at quote time. Read it carefully, character by character if needed, before you confirm anything in your wallet."
 ---
 
-A cross-chain swap that takes longer than usual doesn't mean something's broken — but a generic spinner can't tell you the difference between "still processing" and "being refunded." Now it does.
+Is your bridge taking longer than you expected? A spinner cannot tell you whether the deposit is still on its way, the delivery is in progress or a refund has happened. This guide explains each bridge status in plain English, which ones are final, and what to do next.
 
-<QuickFacts items='["Once a swap has been pending long enough to feel slow, real status replaces the generic message", "Distinguishes solver processing from an active refund — very different situations, very different messages", "A refund gets a clear, specific message instead of a generic failure", "No fake \"force complete\" button — Relay itself manages completion/refunds, so there is nothing for a manual action to actually do"]' />
+<QuickFacts items='["Waiting, depositing, pending and submitted are not final", "Success means delivery completed on the destination chain", "Refund means your deposit was returned on the origin chain", "Failure can still be retried or turn into a refund", "Not every failed request is refunded automatically"]' />
 
-## What changed
+## What does your bridge status mean right now?
 
-Every cross-chain swap already polls for its real settlement status behind the scenes. That real status — is it still processing, has the deposit been received, is it being refunded — was previously discarded in favor of one generic "waiting…" message for the entire duration. Now, once a swap has been pending long enough that a static message stops being useful, the real status replaces it.
+Your bridge status tells you where the transfer is: waiting for the deposit, working on delivery, delivered, refunded or failed. Only success and refund are final in Relay's status system. Match the stage to the right chain first, because that decides where you look and what you should do next.
 
-## Why there's no "rescue" button
+A bridge transfer has two sides. The **origin chain** is where your funds start. The **destination chain** is where you want to receive tokens. If those terms are new to you, read [how cross-chain swaps work](/blog/how-cross-chain-swaps-work) first.
 
-We looked into whether a stalled bridge fill could be manually completed by the user — submitting a proof directly, the way some older bridge designs work. Checked directly against Relay's own documentation: no such mechanism exists for this app's bridging engine. Completion and refunds are entirely handled by Relay's own solver network. Building a button that claims to "force" something would have nothing real behind it. The honest improvement is telling you exactly what's actually happening instead.
+Blockchains.Click uses Relay to move value between chains. These are the status names in Relay's status API, in plain words:
 
-[Try a cross-chain swap](/swap).
+- **waiting**: the deposit is awaited on the origin chain. Not final.
+- **depositing**: the deposit is confirmed and delivery has not started. Not final.
+- **pending**: delivery is in progress. Not final.
+- **submitted**: the delivery transaction was sent. Not final.
+- **success**: delivery completed. Final.
+- **refund**: delivery failed and the deposit was returned. Final.
+- **failure**: delivery failed and no refund has completed yet. It can still change.
+
+The words on your screen may differ from these API names. Use the list to understand the stage behind the message.
+
+## Bridge status before delivery: waiting and depositing
+
+Both statuses mean delivery has not started yet. Waiting means Relay is still waiting for your deposit on the origin chain. Depositing means the deposit on the origin chain was confirmed through the Relay execute API, and the fill has not begun. Neither one is final, so the transfer is still open.
+
+A **fill** is the step that delivers funds to you on the destination chain. Before it starts, the origin chain is the useful place to look.
+
+If you see waiting, open your wallet history and find the transaction you signed. Then look it up on a block explorer for the origin chain. Check these points:
+
+- Did you actually confirm the transaction in your wallet, or only close the window?
+- Does the explorer show it as confirmed, still unconfirmed or failed?
+- Is the token and amount what you meant to send?
+- Was it sent on the network you intended?
+
+If you see depositing, the question about your deposit has already been answered: it was confirmed. What remains is for delivery to start. Keep the transaction hash handy and check the status again instead of starting over.
+
+## Bridge status during delivery: pending and submitted
+
+Pending means Relay accepted the request and the fill is in progress. Submitted means the fill transaction has been sent on the destination chain. Submitted is a later step, but it is still not final. A sent transaction is not the same as a completed one, so wait for success.
+
+These two stages are where a plain spinner is least helpful. From the outside they look the same as a transfer that never left your wallet, yet they describe very different moments.
+
+At pending, there may be nothing to see on the destination chain yet. An unchanged balance at this point does not tell you the transfer failed. It only tells you that you have not reached a final status.
+
+At submitted, you can start watching the destination address. Look at it on a block explorer for that chain, not only on your wallet's main screen, so you can see incoming transactions directly. For example, on a [Solana to Ethereum swap](/swap/solana-to-ethereum), your deposit is on Solana and the delivery you are watching for is on Ethereum.
+
+## Final statuses: success and refund, and which chain to check
+
+Success means the fill completed on the destination chain, so look for your tokens there. Refund means the fill failed and your deposit was returned on the origin chain, so look where you started. Checking the wrong chain is an easy way to think money is missing when it is not.
+
+After **success**, confirm three things on the destination chain:
+
+- The receiving address matches the one you entered.
+- The token is the one you asked for.
+- The incoming transaction appears on the explorer.
+
+If the explorer shows the funds but your wallet does not, check that the wallet is set to the right network and the right account before assuming anything went wrong.
+
+After **refund**, switch your attention back to the origin chain. Do not wait for anything else to arrive on the destination side, because this status means that delivery did not happen. Once you have found the returned funds, you can decide whether to request a new quote. Treat it as a new swap and review every detail again, since the earlier rate is not something to rely on.
+
+## What a failure bridge status really means
+
+Failure means the fill failed and a refund has not been completed yet. It is not necessarily the last word: the request can be retried and go back to pending, or it can move to refund. It does not prove your funds are lost, and it does not guarantee a refund.
+
+This is the status people misread most easily, because the word sounds final. Check it again before you act. A request that showed failure may now show pending or refund.
+
+There is one important exception. If a request in failure carries a field called `refundFailReason` in Relay's API response, there will be no automatic refund. That case has to be handled by following Relay's refund documentation. Collect your origin transaction hash, both chain names, the token, the amount and the destination address before you ask for help, so you do not have to rebuild the story later.
+
+Without that field, avoid assuming either outcome. The honest answer is that the request has failed for now and has not yet been refunded.
+
+## What to do when your cross-chain swap is stuck
+
+Save the origin transaction hash, read the current stage, and avoid sending the same transfer again while the first one is still open. Then check the chain that matches the stage. If anyone offering support asks for your seed phrase, stop there. No status check ever needs it.
+
+A simple routine keeps you from making a slow transfer worse:
+
+1. Copy the origin transaction hash from your wallet history.
+2. Write down both chains, the token, the amount and the destination address.
+3. Check the status and note whether it is final.
+4. Look at the origin chain for waiting, depositing or refund.
+5. Look at the destination chain for submitted or success.
+6. Check again later if the status is still open.
+
+Be careful with private messages that arrive after you mention a stuck transfer in public. Do not connect your wallet to a link sent by a stranger, and do not sign a request you cannot explain. Our [swap security guide](/blog/swap-security-101) covers more habits that help before and after you sign.
+
+## What Blockchains.Click shows on a slow swap
+
+A cross-chain swap routed through Relay checks its real settlement status in the background. When a swap has been pending long enough that a plain waiting message stops helping, that real status replaces it. You can tell apart a swap that is still processing, one whose deposit was received, and one being refunded.
+
+Previously, that information was thrown away in favor of one generic message for the whole wait. A transfer being delivered and a transfer being refunded looked identical, even though you would check a different chain for each.
+
+When a refund is under way, the message says **"Relay is refunding your deposit"** instead of showing a vague error. That sentence points you back to the origin chain.
+
+This applies to the bridge leg handled by Relay. A swap that stays on Solana goes through Jupiter, and the stages described in this guide should not be read as Jupiter statuses. They also should not be applied to other bridges, which may use different names or define the same word differently.
+
+## Check the route before you start a swap
+
+You can preview a live quote on the swap page without connecting a wallet. Review the rate, the fee breakdown, both chains and the destination address before you sign. Knowing which chain you are leaving and which one you are heading to makes every later status much easier to read.
+
+The [route auditor guide](/blog/route-auditor-transparent-swap-quotes) explains how to read what sits behind a quote. When you are ready, [get a swap quote](/swap) and keep the transaction hash from the moment you sign.
+
+<Callout href="/swap" cta="Get a live quote">
+  Preview your cross-chain route and fee breakdown before you connect a wallet.
+</Callout>
+
+## Sources
+
+The status names and refund behavior described in this guide come from Relay's API documentation for its status endpoint, linked below. They apply to the bridge leg handled by Relay, not to Jupiter swaps or other bridges. Open the reference if you want to compare the words on your screen with the underlying definitions.
+
+- [Relay Docs: Get Intents Status v3](https://docs.relay.link/references/api/get-intents-status-v3)
