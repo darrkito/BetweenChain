@@ -1,7 +1,8 @@
 ---
 title: "How to Swap SOL or ETH Directly Into SUI"
-description: "No wrapped SUI, no manual bridge step — swap Solana or Ethereum (including several L2s) directly into native SUI in one guided flow, no KYC signup required."
+description: "How to swap SOL or ETH to SUI in one guided flow: get a live quote, send your deposit, and receive native SUI at your own Sui address."
 date: "2026-08-18"
+updatedDate: "2026-12-07"
 category: "Guides"
 chains:
   - "solana"
@@ -14,61 +15,124 @@ howTo:
     - "A destination Sui wallet, or just an address to receive at"
   steps:
     - name: "Pick SUI as Your Destination"
-      text: "On the swap page, choose SOL or ETH as the token you're selling and Sui as what you want to receive — no Sui wallet connection required just to see a quote."
-    - name: "Review the Real Rate"
-      text: "The quote shows the real, live-priced SUI amount you'll receive and the exact deposit address for this specific swap — bound to your request, not a generic address."
+      text: "On the swap page, choose SOL or ETH as the token you are selling and Sui as what you want to receive."
+    - name: "Review the Live Rate"
+      text: "Check the live-priced SUI amount, enter your Sui destination address and note the deposit address for this specific swap."
     - name: "Send Your Deposit and Wait for Confirmation"
-      text: "Send the exact quoted amount from your own wallet. Once the deposit confirms on Solana or Ethereum, native SUI is delivered to your destination address automatically."
+      text: "Send the exact quoted amount from your own wallet. Once the deposit confirms, native SUI is delivered to your destination address automatically."
 faq:
-  - question: "Do I need a Sui wallet to try this?"
-    answer: "No — you can preview a live quote and get a deposit address without connecting a Sui wallet at all. You only need a Sui address to receive at, which can be your own wallet or any address you specify."
-  - question: "Is this wrapped SUI?"
-    answer: "No — you're receiving real, native SUI. The execution engine (ChangeNOW) delivers it directly; there's no synthetic or bridged token to unwrap on the other end."
-  - question: "What does it cost?"
-    answer: "No separate Blockchains.Click platform fee on this pair — you pay ChangeNOW's own live exchange rate, shown in the quote before you send anything, plus the origin network's own transaction fee."
-  - question: "Can I swap from an EVM chain other than Ethereum mainnet?"
-    answer: "Yes, for Sui specifically — Arbitrum, Base, Optimism, zkSync Era, Linea, and Manta Pacific all work as the ETH source too, not just Ethereum mainnet. Pick your chain in the token selector; the quote and deposit network match automatically."
-  - question: "Is this custodial?"
-    answer: "Yes, for this specific pair — you send SOL or ETH to a deposit address ChangeNOW controls, and ChangeNOW sends back SUI afterward. The destination address is still locked in at quote time and can't be changed, closing the door on address-swap attacks; that protection works the same as every other pair on this site. Nothing ever sits in a Blockchains.Click-controlled wallet."
+  - question: "Can I preview a quote without a Sui wallet?"
+    answer: "Yes. Previewing needs no wallet connection. To complete a swap you only need a Sui address to receive at, which can be your own or any address you specify."
+  - question: "Can I swap ETH from a layer 2 into SUI?"
+    answer: "Yes, for Sui destinations. Arbitrum, Base, Optimism, zkSync Era, Linea and Manta Pacific work as ETH sources, as well as Ethereum mainnet."
+  - question: "Is the SUI I receive a wrapped token?"
+    answer: "No. ChangeNOW delivers native SUI, so there is no synthetic token to unwrap on the other end."
+  - question: "What should I have ready if I need help with a swap?"
+    answer: "Keep the deposit transaction hash, the deposit address and your Sui destination address. Never share a seed phrase or private key."
 mentions:
   - "Sui"
   - "ChangeNOW"
 ---
 
-Getting SOL or ETH into a Sui position usually means a centralized exchange, a wrapped-token bridge, or both. Blockchains.Click routes it as one guided flow instead — no wrapped SUI to manage, no separate manual bridge step, and (for ETH specifically) it works from several chains, not just mainnet.
+You can swap SOL or ETH to SUI in one guided flow: get a live quote, send the quoted amount to a deposit address, and receive native SUI at the Sui address you chose. This guide covers the steps, the costs, the custody trade-off and what to check after the coins arrive.
 
-<QuickFacts items='["Swap native SOL or ETH directly into native SUI", "ETH source works from Arbitrum, Base, Optimism, zkSync Era, Linea, and Manta Pacific too, not just Ethereum mainnet", "No separate Blockchains.Click platform fee on this pair", "No account signup or KYC form"]' />
+<QuickFacts items='["Swap native SOL or ETH into native SUI", "ETH can come from several chains, not only Ethereum mainnet", "No separate Blockchains.Click platform fee on this pair", "Custodial deposit-address exchange run by ChangeNOW"]' />
 
-## Why a SUI destination works differently from a Solana/EVM swap
+## How to swap SOL or ETH to SUI, step by step
 
-Every SOL-to-ETH swap on this app is wallet-to-wallet: connect a wallet, sign a transaction, done. Sui isn't reachable through that same Jupiter/Relay pipeline yet, so a SUI-destination swap works the way real BTC/SUI exchanges do — you get a deposit address specific to your swap request, send SOL or ETH to it from your own wallet, and native SUI is delivered once that deposit confirms on-chain. It's genuinely custodial for the brief window in between (your deposit sits with ChangeNOW, not a smart contract, until it delivers), the same trade-off [swapping into Bitcoin](/blog/how-to-swap-bitcoin-cross-chain) already makes on this app — worth being upfront about rather than implied otherwise.
+To swap SOL or ETH to SUI, open the swap page, pick what you are selling, choose Sui as the destination and enter your amount. Review the live quote, add the Sui address that should receive the coins, then send the exact quoted amount from your own wallet to the deposit address shown.
 
-## What executes it
+1. **Choose your starting point.** Use the [SOL to SUI swap](/swap/solana-to-sui) page if your funds are on Solana, or the [ETH to SUI swap](/swap/ethereum-to-sui) page if they are on Ethereum. Each opens with both sides already set, so you can start by typing an amount.
+2. **Read the quote.** It shows the live-priced amount of SUI for your request. Rates move, so rely on the current quote and not on a figure you saw earlier.
+3. **Enter the destination.** Paste a Sui address or connect a Sui wallet. Compare the first and last characters with what your wallet shows. The destination is locked in at quote time, so if it is wrong, start a new quote before sending anything.
+4. **Send the deposit.** Copy the deposit address created for this swap and send the quoted amount on the matching network from your own wallet.
+5. **Wait for delivery.** Once the deposit confirms on the origin chain, ChangeNOW sends SUI to your address automatically. You do not have a manual bridging step to complete.
 
-SOL/ETH-to-SUI swaps run through ChangeNOW, the same real, established exchange engine that handles this app's Bitcoin swaps — not the Jupiter/Relay pipeline used for Solana/EVM pairs. Sui doesn't have a comparable on-chain bridge aggregator the way Solana and EVM do, so a real, live-quoted third-party exchange is the honest way to support it.
-
-## Pick Your Tokens and Preview the Route
-
-Choose SOL or ETH as the token you're selling and Sui as what you want. The preview below is live and doesn't require connecting anything to try:
+The preview below is live, so you can try an amount before deciding anything:
 
 <BlogSwapPreview sellChain="solana" buyChain="sui" />
 
 <BlogTip>
-Selling ETH? You're not limited to Ethereum mainnet — Arbitrum, Base, Optimism, zkSync Era, Linea, and Manta Pacific all work as the source chain for a Sui destination. Pick the chain your ETH is actually on in the token selector; the deposit network matches it automatically.
+Selling ETH? Pick the chain your ETH is actually on in the token selector. The deposit network follows that choice, so your wallet must send on the same network.
 </BlogTip>
 
-## Review and Confirm the Swap
+## What happens to your funds during a SOL to SUI swap
 
-Once you're happy with the quote, continue to the full swap page, paste (or connect) your Sui destination address, then send the exact quoted amount from your own wallet. Delivery happens automatically once your deposit confirms — usually a few minutes.
+This swap is custodial for a short window. You send SOL or ETH to a deposit address that ChangeNOW controls, and ChangeNOW sends SUI back to your destination. Your deposit is not held by a smart contract in the meantime, and nothing sits in a wallet controlled by Blockchains.Click.
 
-<Callout href="/swap?sell=solana&buy=sui" cta="Swap SOL to SUI now">
+That is different from the wallet-signed swaps between Solana and EVM chains on this site, where Jupiter handles the Solana side and Relay handles delivery between chains. Sui is not reachable through that pipeline in this app, so Sui pairs use ChangeNOW, the same exchange engine behind the Bitcoin swaps here. For background on the other model, read [how cross-chain swaps work](/blog/how-cross-chain-swaps-work).
+
+The practical difference is who you are trusting. In a deposit-address swap, you make an ordinary transfer and rely on the exchange to complete the other side. If that trade-off is not acceptable to you, do not use this route. The same model applies when [swapping into Bitcoin](/blog/how-to-swap-bitcoin-cross-chain).
+
+## What a SUI swap costs and the minimum amount
+
+There is no separate Blockchains.Click platform fee on SOL or ETH to SUI swaps. You pay ChangeNOW's live exchange rate, shown in the quote before you send anything, plus each network's own transaction fee. ChangeNOW also enforces a minimum tradeable amount for each of these pairs.
+
+The minimum moves with live rates, so a number you remember from an earlier visit may no longer apply. If you type less than the current minimum, the quote tells you the exact figure instead of just failing. Adjust the amount in the quote first, and never send a smaller deposit to see what happens.
+
+Pricing is not the same across the whole site. The default native-token swap between Solana and an EVM chain, such as [Solana to Ethereum](/swap/solana-to-ethereum), carries a 0.25% platform fee plus network gas. Do not assume the numbers from one kind of pair apply to the other.
+
+The most useful figure to compare is the amount of SUI you will receive, because it reflects the rate for your size. If you look at another service, compare the delivered amount for the same input at the same moment, and count any extra transactions you would have to sign along the way.
+
+## Checks to make before you send the deposit
+
+Before sending, confirm four things: the network matches the one in your quote, the amount equals the quoted figure, the deposit address was copied from this swap, and the Sui destination is one you control or trust. Take a minute here, because this is the point where you can still stop without moving any funds.
+
+- **Network.** ETH lives on several chains. Match the one you selected, even if your wallet shows the same address on all of them.
+- **Amount.** Check whether your wallet subtracts its network fee from the amount you type. The deposit should arrive as quoted.
+- **Deposit address.** Do not reuse one from an older swap or copy one from your transaction history. Take it from the current request.
+- **Website.** Type the site address or use a bookmark, and ignore anyone who sends you a deposit address in a direct message.
+- **Records.** Save the quote details before you send, and the transaction hash right after.
+
+For a broader look at staying safe while trading, see our guide to [swap security basics](/blog/swap-security-101).
+
+## How to confirm you received native SUI
+
+Check the coin type, not just the name or ticker. On Sui, every coin is identified by a full type written as package, module and name, and native SUI is `0x2::sui::SUI`. Open the received coin in your wallet or a Sui explorer and compare that string.
+
+A token can display a familiar symbol and still have a different type. If something labeled SUI shows another package address, it is not the native coin. Leave it alone and do not follow any website named in its description.
+
+Also make sure you are viewing the destination address you entered in the quote. If your Sui wallet holds more than one account, the coins may be in an account that is not currently selected. Switch accounts and compare the full address before assuming something went wrong.
+
+## Paying gas on Sui once your coins arrive
+
+Gas on Sui is paid in SUI, so a swap that delivers SUI also gives you what you need for your next transactions. Fees are measured in MIST, a smaller unit: 1 SUI equals 1,000,000,000 MIST. You do not need to buy a separate gas token afterward.
+
+If a wallet or explorer shows a fee in MIST, divide by one billion to read it in SUI. Sui also has a storage rebate: deleting stored data returns part of the storage cost, which reduces the net fee of that transaction.
+
+Before you move your new balance into another token, consider leaving some SUI unspent. That way you can still sign your next action, including a transfer or a swap back out.
+
+## Native USDC and wUSDC on Sui are not the same
+
+If you later move from SUI into a dollar token, read the token details first. Sui has native USDC issued by Circle and also wUSDC, which is USDC bridged from Ethereum through Wormhole. Circle does not issue wUSDC, and it cannot be redeemed through Circle Mint.
+
+The coin type check helps here too. Two entries can look alike in a token list while pointing to different assets, so confirm which one an app is offering before you accept it. This is worth knowing before your next step, especially if you plan to send those funds to a service that expects one version.
+
+## Other ways to move to and from Sui here
+
+The same deposit-address flow also covers Bitcoin to Sui and the return trips from Sui to Solana, Ethereum or Bitcoin. Each direction has its own live quote and its own minimum, so check the page for the pair you actually need instead of reusing numbers from another one.
+
+- [Bitcoin to Sui](/swap/bitcoin-to-sui), if your starting funds are BTC.
+- [Sui to Solana](/swap/sui-to-solana), to come back to SOL.
+- [Sui to Ethereum](/swap/sui-to-ethereum), to return to ETH on mainnet.
+- [Sui to Bitcoin](/swap/sui-to-bitcoin), to end up in BTC.
+
+On any return trip, the destination address belongs to the receiving chain, so copy it from a wallet for that chain.
+
+<Callout href="/swap/solana-to-sui" cta="Swap SOL to SUI now">
 Ready to go? This link opens the swap page with SOL and Sui already selected.
 </Callout>
 
-Also swappable the same way: [Bitcoin directly into Sui](/swap/bitcoin-to-sui), and [SUI back into Bitcoin or Solana](/swap/sui-to-solana) — same ChangeNOW-backed flow, same custodial disclosure above applies.
-
-Referring a friend earns you 20% of their trading volume as points, ongoing — not a one-time bonus. They get a 10% bonus themselves.
+If you use the referral program, [points and referrals](/blog/points-and-referrals-explained) are explained in a separate guide.
 
 <Callout href="/dashboard" cta="Get your referral link">
 Check your points balance and invite code on the dashboard.
 </Callout>
+
+## Sources
+
+These are the primary documents behind the Sui coin type, gas and USDC facts in this guide. The swap flow, minimum amount and platform fee details describe how Blockchains.Click handles these pairs. Open each link to confirm the current wording, since third-party documentation can change after a post is updated.
+
+- [Sui Documentation: Coin standard](https://docs.sui.io/standards/coin)
+- [Sui Blog: Gas fees explained](https://blog.sui.io/gas-fees-explained/)
+- [Circle: Sui USDC migration guide](https://www.circle.com/blog/sui-migration-guide)
