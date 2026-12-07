@@ -1,34 +1,115 @@
 ---
-title: "Never Get Stranded With No Gas: Automatic Destination Gas Top-Up"
-metaTitle: "Automatic Destination Gas Top-Up Explained"
-description: "Bridge to a new chain and land with zero native gas token — a common trap. Here's the one-checkbox fix built into every cross-chain swap on Blockchains.Click."
+title: "Destination Gas Top-Up: Never Get Stuck With No Gas"
+metaTitle: "Destination Gas Top-Up for Cross-Chain Swaps"
+description: "How destination gas top-up works on cross-chain swaps: when you can get native gas with your tokens, when you cannot, and what to check before signing."
 date: "2026-08-08"
+updatedDate: "2026-12-07"
 category: "Guides"
 chains:
   - "ethereum"
   - "base"
   - "arbitrum"
 faq:
-  - question: "How much gas do I get?"
-    answer: "About $2 worth of the destination chain's native token by default (e.g. ETH on Base or Arbitrum) — enough for several transactions on most chains."
-  - question: "Does this cost extra, separate from my swap?"
-    answer: "No — it's funded out of the same swap you're already doing. Check the box, and the quote adjusts to include it."
-  - question: "Does this work when I'm bridging into a chain's native token itself?"
-    answer: "No — if you're already receiving that chain's native gas token (e.g. bridging into ETH on Base), there's nothing to top up. The option only applies when your destination token isn't the gas token."
-  - question: "Does this work for a Solana destination?"
-    answer: "No — this is specifically an EVM-destination feature. A Solana destination doesn't have the same \"stranded with zero gas\" problem in the same way."
+  - question: "Do I need to connect a wallet on the destination chain?"
+    answer: "On Relay-routed pairs, you need a wallet on the source chain to sign. The destination address can be your own wallet or another address you specify, and it does not need to be connected."
+  - question: "Can I change the destination address after I get a quote?"
+    answer: "No. The destination address is locked in at quote time. If you spot a mistake, do not sign or send anything on that quote. Start again with the correct address."
+  - question: "How long does a cross-chain swap take to arrive?"
+    answer: "It depends on network conditions and on the route. For Relay-routed pairs, Blockchains.Click does not guarantee a fixed delivery time."
+  - question: "Can I preview a quote before connecting my wallet?"
+    answer: "Yes. The swap pair pages for Solana and EVM chains show a live quote that you can review before you connect a wallet."
 ---
 
-Bridge into a new EVM chain holding only the token you asked for, and you can hit an immediate wall: you can't move, sell, or do anything with it without a small amount of that chain's native gas token first — and you don't have any. It's a common, avoidable trap.
+<QuickFacts items='["Opt-in checkbox for EVM destinations when the route supports it", "Relay does not offer it for Solana, Sui or Bitcoin destinations", "Relay default amount: 2 USD of the native coin", "Fallback: swap straight into the native coin of the destination chain"]' />
 
-<QuickFacts items='["One checkbox on the swap page, available for any non-Solana destination", "Delivers roughly $2 of the destination chain’s native gas token by default, funded from the same swap", "Automatically skipped when it would be pointless — e.g. your destination token already IS that chain’s gas token", "No separate transaction or extra signature — it’s part of the same quote you already confirm"]' />
+You move funds to a new chain, the tokens show up, and your very next action stalls because the wallet has no gas there. Destination gas top-up is built to prevent that. This guide covers when you can use it, when you cannot, where to find it, and what to do instead.
 
-## How it works
+## Why you can arrive on a new chain with no gas
 
-This isn't a separate custodial balance or a second transaction — it's a real feature of the routing engine (Relay) this app already uses for cross-chain swaps. When you check "Destination gas top-up," the quote request asks Relay to bundle a small amount of the destination chain's native currency into the same fill that delivers your requested token. Relay's solver network handles sourcing it, priced into your one quote, delivered in your one signature.
+A cross-chain swap delivers the token you asked for, which is not always the coin that pays network fees. On an EVM chain, you generally need its native gas token to move or sell what arrived. If your wallet holds none there, your new tokens can sit untouched until you add some.
 
-It's opt-in and automatically inapplicable in cases where it wouldn't make sense — for example, if you're bridging directly into a chain's own native token, there's nothing to "top up" since you're already receiving gas currency.
+Picture a swap into a stablecoin on Base, sent to a wallet that has never held ETH on that network. The stablecoin lands, but sending it onward calls for ETH on Base. The balance is yours and you can see it, yet your next step is blocked.
 
-## Where to find it
+The same problem can catch you with a token you meant to sell right away, or with a wallet you just created for one chain. ETH held on a different network does not help, because the gas has to be on the chain where you want to act. The easiest time to plan for this is before you sign, while you can still choose what arrives.
 
-Open the swap page, pick a source token and a non-Solana destination, and the gas top-up checkbox appears in the quote summary automatically. No separate page, no extra setup — [try a cross-chain swap](/swap) and look for "Destination gas top-up" once you've picked chains.
+## How destination gas top-up works
+
+Destination gas top-up is an opt-in checkbox for cross-chain swaps. When you tick it, the quote request asks Relay, the routing engine used between chains, to deliver a small amount of the destination chain's native coin along with your requested token. You do not have to set up a second swap for it.
+
+The result is two things from one flow: the asset you wanted and some native currency to act on it. It is not a separate custodial balance on Blockchains.Click, and it is not a second transaction for you to sign.
+
+Because it is a choice, nothing extra is requested if you leave the box empty. That can be fine when the receiving wallet already holds enough of the native coin. It is worth ticking when the wallet is new to that chain or its balance there is close to zero.
+
+If routed swaps are new to you, start with our guide on [how cross-chain swaps work](/blog/how-cross-chain-swaps-work).
+
+## When a gas top-up is available and when it is not
+
+A top-up depends on the destination and the route. Relay offers it only for EVM destination chains, not when you bridge a chain's native token, and only where the route supports bridging that currency. Support also differs from chain to chain, so an EVM destination alone does not guarantee that the option applies.
+
+Run through these cases before you count on it:
+
+- **Solana, Sui or Bitcoin destination:** Relay's top-up does not cover them. On this site, Bitcoin and Sui pairs run through ChangeNOW, a deposit-address exchange, instead of Relay.
+- **Bridging a native token:** when the asset being bridged is a chain's own coin, such as ETH on Ethereum, a top-up cannot be requested.
+- **Receiving the gas coin itself:** if you are swapping into ETH on Base, for example, you already get gas currency, so there is nothing to top up.
+- **Chain without support:** Relay shows this in the "Gas Top Up Supported" column of its supported routes table and in its Chains API.
+- **Currency that cannot be bridged on the route:** in Relay's API terms, either tokenSupport is "All" or the currency has supportsBridging set to true.
+
+The last two points are technical, and you do not need to query an API to make a normal swap. They explain why the option can apply to one route and not to another that looks similar.
+
+## Where to find the checkbox on Blockchains.Click
+
+Open the swap page, choose your source token, then pick an EVM destination chain and the token you want there. When the option applies, a checkbox labeled "Destination gas top-up" shows in the quote summary. Tick it before you confirm. No extra page or separate setup is needed to use it.
+
+The steps in order:
+
+1. Go to the [cross-chain swap page](/swap).
+2. Select the chain and token you are paying with.
+3. Select the EVM chain and token you want to receive.
+4. Find "Destination gas top-up" in the quote summary and tick it.
+5. Review the updated details, then confirm in your wallet.
+
+If you do not see the box, do not assume gas will arrive anyway. Compare your destination and token with the cases above. Then use one of the fallbacks further down before you move a balance you will need to act on.
+
+If you change the destination chain or the token while setting up the swap, look at the checkbox again before confirming.
+
+## How much gas to expect from a top-up
+
+Relay's documentation sets the default top-up at 2 USD worth of the destination's native coin, with a configurable maximum of 10 USD. Those figures are limits of Relay's API. They are not a promise of an amount picker on Blockchains.Click, or that the default will cover everything you plan to do next.
+
+Think about your next step before you rely on it. Sending one token once is a smaller job than a session with several swaps, or a visit to a new app where you expect to sign many transactions.
+
+If you expect a busy session, plan to bring a larger balance of the native coin with a swap made for that purpose. After delivery, check the native balance in your wallet before you start the next transaction. If your wallet does not show that network yet, switch to it or add it so you can see what arrived.
+
+## What to check in your quote before signing
+
+Before you sign, confirm four things: the destination chain, the token you will receive, the destination address, and whether the gas top-up box is ticked. Then read the fee breakdown. A quick review at this point is much easier than discovering afterward that your wallet landed on the new chain without gas.
+
+On Relay-routed swaps, the default platform fee is 0.25% per leg. A native-to-native swap is a single leg. Selling a Solana token other than SOL adds a second 0.25% conversion leg before bridging. Network gas is separate from the platform fee. The review step is where you see which legs apply to your swap.
+
+Read the destination address character by character at the start and end, and make sure it belongs to the network you picked. An address you copied from an old message or a transaction history deserves a second look.
+
+You can also read how our [route auditor](/blog/route-auditor-transparent-swap-quotes) approaches quote transparency. If a transfer seems slow after you sign, see how we report [real bridge status](/blog/stall-transparency-real-bridge-status).
+
+## What to do if destination gas top-up is not available
+
+Get the destination chain's native coin first, then bring over the token you actually want. You can swap directly into that coin, or send some from a wallet or account that already holds it on the right network. Check your balance there before you move the rest of your funds.
+
+The swap pair pages are preset from one native coin to another, which makes them a simple starting point:
+
+- **Going to an EVM chain:** use [Solana to Base](/swap/solana-to-base), [Solana to Arbitrum](/swap/solana-to-arbitrum) or [Solana to Ethereum](/swap/solana-to-ethereum) to receive that chain's native coin.
+- **Going to Solana:** the [Ethereum to Solana](/swap/ethereum-to-solana) page is preset to deliver SOL.
+- **Going to Sui:** the [Solana to Sui](/swap/solana-to-sui) page delivers SUI through ChangeNOW. This route is custodial: you send funds to a deposit address that ChangeNOW controls. It has a minimum amount and no separate Blockchains.Click platform fee, and ChangeNOW's live rate applies.
+
+Doing this in two steps means two sets of costs, so look at both quotes before you start.
+
+Already stuck with tokens and an empty gas balance? Send a small amount of the native coin to that same address from another wallet or an exchange, choosing the correct network. Another option is to swap from a chain where you do have gas, set your stuck wallet as the destination, and pick the native coin as the token to receive.
+
+<Callout href="/swap" cta="Open the swap page">
+  Set up your next cross-chain move and look for the gas option before you confirm.
+</Callout>
+
+## Sources
+
+The Relay conditions, amounts and chain support notes in this guide come from the Relay documentation page linked below. Relay can change them, so open the page if a detail matters for your swap. Statements about fees and swap pairs describe how Blockchains.Click is set up.
+
+- [Relay documentation: Gas Top Up](https://docs.relay.link/features/gas-top-up.md)
