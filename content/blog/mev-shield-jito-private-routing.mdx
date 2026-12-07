@@ -1,31 +1,122 @@
 ---
 title: "MEV Shield: Route Solana Swaps Away From Sandwich Bots"
 metaTitle: "MEV Shield: Avoid Sandwich Bots on Solana"
-description: "An opt-in checkbox that submits your swap directly to Jito's private relay instead of the public mempool — real MEV protection, no new custody, no new signing model."
+description: "MEV Shield sends Solana swaps through Jito to lower sandwich bot risk. See how it works, what it cannot stop, and what to check before signing."
 date: "2026-08-09"
+updatedDate: "2026-12-07"
 category: "Guides"
 chains:
   - "solana"
 mentions: ["MEV Shield", "Jito"]
 faq:
-  - question: "Does this hold my funds or need extra permission?"
-    answer: "No. This changes WHERE your already-signed transaction is broadcast — the same signature you already produce, sent to Jito's relay instead of the default RPC. No new custody, no new signing authority, nothing this app can do with your funds that it couldn't before."
-  - question: "Is my swap guaranteed zero MEV loss?"
-    answer: "No — and this app won't claim that. Private routing reduces a sandwich bot's ability to see and front-run your transaction before it lands; it isn't an absolute guarantee. Your swap's own on-chain minimum-output check (already present regardless of this toggle) is what actually blocks an unacceptable fill."
-  - question: "Does this work for EVM swaps too?"
-    answer: "Not yet. The equivalent EVM protection (Flashbots Protect) needs a raw signed transaction that standard wallets like MetaMask don't expose to websites by design — a real, deliberate wallet security restriction, not something this app can route around."
+  - question: "Does MEV Shield hold my funds or need extra permission?"
+    answer: "No. Checking the box adds no custody and no new signing authority. It does not let this app do anything with your funds that it could not do before."
+  - question: "Can I use MEV Shield for swaps that start on an EVM chain?"
+    answer: "Not yet. The checkbox is for swaps that start on Solana. An equivalent option for swaps that start on Ethereum or another EVM chain is not available, so do not assume those swaps get the same handling."
+  - question: "Does MEV Shield apply to Solana to Bitcoin or Solana to Sui swaps?"
+    answer: "Do not count on it. Those pairs run through ChangeNOW, where you send a transfer from your own wallet to a deposit address. That is a different flow from signing a swap that this app then submits."
 ---
 
-Public Solana RPC nodes broadcast your transaction to everyone before it lands — including sandwich bots watching for exactly that. MEV Shield routes it somewhere they can't see.
+A swap you sign on Solana can attract sandwich bots, which try to trade ahead of it so that you get a worse price. MEV Shield is an opt-in setting that sends your swap through Jito. This guide explains what changes, what the setting cannot stop, and what to check before you sign.
 
-<QuickFacts items='["Opt-in checkbox on Solana-origin swaps — routes your already-signed transaction through Jito instead of the public mempool", "No new custody or signing model — the exact same signature, sent somewhere private instead", "Real, honest disclosure: reduces MEV exposure, does not guarantee zero loss", "EVM equivalent not available yet — standard wallets don’t expose what it would need"]' />
+<QuickFacts items='["MEV Shield is an opt-in checkbox labeled Route via Jito on swaps that start on Solana", "It is meant to lower sandwich risk and does not guarantee zero loss", "Your minimum output check still matters with the box on or off", "There is no EVM version of this option yet"]' />
 
-## How it works
+## What MEV Shield does on a Solana swap
 
-Check "Route via Jito" before confirming a Solana-origin swap. Everything about signing stays identical — your wallet signs the exact same transaction it always would. The only change is where that signed transaction gets sent: Jito's Block Engine, a real, free, public infrastructure Solana validators run to accept transactions privately, instead of the default RPC that broadcasts to the public mempool where bots watch for profitable sandwich opportunities.
+MEV Shield is an optional checkbox, labeled Route via Jito, on swaps that start on Solana. When you check it, your signed transaction goes to the Jito Block Engine instead of the default RPC. Your wallet signs the same transaction it would sign without the box.
 
-## What this actually protects against — and what it doesn't
+An RPC is the server an app talks to when it sends your transaction to the network. Normally your swap takes that default path. With MEV Shield on, only the delivery path changes. The tokens you picked and the amount you are selling stay as you set them.
 
-Private routing means a sandwich bot doesn't get to see your transaction before it's included in a block, which removes most of the opportunity to front-run it. It is not an ironclad guarantee — your swap's own built-in minimum-output check is still what actually prevents an unacceptably bad fill, with or without this toggle. What Jito routing adds on top: avoiding wasted gas on a doomed public-mempool attempt, and avoiding a successful-but-worse-than-expected sandwich that technically stays within your slippage tolerance but still costs you real money.
+Why does the path matter? MEV stands for maximal extractable value. In plain words, it is value that someone can take by influencing which transactions run and in what order. A sandwich bot is one example that hurts traders. It needs to learn about your swap early enough to act before it lands. The goal of private routing is to give that bot less to see and less time to react.
 
-[Try a Solana swap](/swap) with MEV Shield checked.
+The name MEV Shield can sound like a wall around your trade. It is better to think of it as a different delivery route. The route is chosen per swap by you, and the rest of your safety habits still apply.
+
+## Does private routing stop sandwich attacks?
+
+No. Private routing can lower the chance that a bot sees and front-runs your swap, but it does not remove the risk. Treat MEV Shield as one layer of protection, not a promise. A swap sent with the box checked can still fill at a price worse than you hoped for.
+
+It helps to separate what the setting is for from what people sometimes expect of it.
+
+What it is meant to do:
+
+- Send your signed swap to the Jito Block Engine rather than the default RPC.
+- Reduce the opening a bot has to get ahead of your trade.
+- Keep your usual wallet approval step.
+
+What it does not do:
+
+- Promise that no MEV will be taken from your swap.
+- Lock in the quoted price.
+- Tell you whether the token you are buying is worth trusting.
+
+This matters most when you are tempted to relax other settings. Checking the box is not a reason to accept a much lower minimum amount, or to skip reading the confirmation in your wallet. Use it together with those checks, not in place of them.
+
+## What Jito says about the limits of sandwich protection
+
+Jito says its anti-sandwich feature, called jitodontfront, may help reduce sandwich attacks but does not guarantee it. The protection applies only to the Jito block engine, not to other software. These are Jito rules, and you should not read them as saying MEV Shield uses that flag or sends bundles.
+
+A bundle is a group of transactions that is meant to run in order, all together or not at all. According to Jito, the jitodontfront feature rejects a bundle when the flagged transaction is not in the first position, which Jito calls index 0. The idea is that nothing in that bundle can be placed ahead of the flagged transaction.
+
+Jito also warns about an edge case. If a slot is skipped, or a block is not accepted by the network (called an uncled block), transactions from a bundle can move to the normal processing stage. That stage does not keep a bundle together. The group can come apart, so Jito recommends that builders add account checks before and after the actions that matter.
+
+The practical lesson for a trader is simple. A private path has conditions and edge cases. Any tool that tells you sandwich attacks are impossible is claiming more than Jito claims for its own feature.
+
+## How to use MEV Shield, step by step
+
+Open the swap page, choose a token on Solana as the one you are selling, review the live quote, check Route via Jito, and then confirm in your wallet. The setting is opt-in, so make sure the box is checked before you approve the swap.
+
+1. Go to the [Solana swap page](/swap).
+2. Pick the token you are selling on Solana and the token you want to receive.
+3. Enter the amount. The live quote shows the rate and fee breakdown, and you can preview it without connecting a wallet.
+4. If you are swapping to another chain, check the destination address carefully. On wallet-signed cross-chain swaps it is locked in at quote time.
+5. Connect your wallet and check the box labeled Route via Jito.
+6. Read the request in your wallet, then approve it only if the tokens and amounts match what you intended.
+
+For example, someone moving SOL to ETH can start from the [Solana to Ethereum](/swap/solana-to-ethereum) page, which opens with both native tokens already selected. If you are new to moving between networks, read [how cross-chain swaps work](/blog/how-cross-chain-swaps-work) first, so each step on screen makes sense.
+
+## Slippage and minimum output still matter with MEV Shield
+
+Your swap carries a minimum-output check on-chain, whether or not MEV Shield is on. If the result would fall below that minimum, the check blocks the fill. A bot or a price move can still leave you with less than the quote while staying above the limit, so read it.
+
+Slippage tolerance is the gap you are willing to accept between the quoted amount and what you actually receive. The minimum output is the floor that comes from that choice. A wide gap means a lower floor, which leaves more room for a bad fill. A narrow gap raises the floor, but the swap may fail more often when the price moves.
+
+Before you sign, ask three questions:
+
+- What amount does the quote say I should receive?
+- What is the lowest amount I could receive, if my swap screen or wallet shows it?
+- Would I still be satisfied with that lowest amount?
+
+If the answer to the last one is no, stop and change the swap before approving it. Thinly traded tokens, including many meme coins, deserve extra care here, because you may feel pushed to widen the gap just to get the trade through. To understand what sits behind a quote, see our guide to [transparent swap quotes](/blog/route-auditor-transparent-swap-quotes).
+
+## Jito tips and platform fees are separate costs
+
+Jito requires a minimum tip of 1,000 lamports for bundles. That minimum is a network cost and does not guarantee inclusion. It is not the platform fee. Blockchains.Click charges a platform fee of 0.25% per leg on Jupiter and Relay swaps, and you can review the breakdown before signing.
+
+Lamports are tiny units of SOL. The tip rule above is about Jito bundles in general. It is included here so you do not confuse a Jito tip, a network fee and a platform fee when you read about private routing elsewhere.
+
+A leg is one step of a swap that carries its own fee. A cross-chain swap that starts from native SOL is typically one leg. Selling a different Solana token can add a second 0.25% leg, because it is converted on Solana before it is sent across chains.
+
+Before you approve, look at the fee breakdown in the quote and at the network costs shown by your wallet. If either one is not what you expected, you can still walk away, since nothing is swapped until you sign.
+
+## What MEV Shield does not check
+
+MEV Shield is about how your swap is sent. It does not judge whether the token you are buying is safe, whether a website is real, or whether an old token approval still exposes your wallet. Handle those risks separately, ideally before you open the swap and not after you sign.
+
+A few habits cover the gaps:
+
+- Confirm the token address from a source you trust, since names and logos can be copied.
+- Run a [contract risk check](/blog/burner-shield-contract-risk-check) on unfamiliar tokens.
+- If you also use EVM wallets, learn how to [revoke token approvals](/blog/revoke-token-approvals-crypto-security) you no longer need.
+- Type or bookmark the site address instead of following links from direct messages.
+
+Our [swap security basics](/blog/swap-security-101) guide goes through the wider checklist. Think of these as questions about what you are buying and where, while MEV Shield only addresses the trip your signed swap takes.
+
+<Callout href="/swap" cta="Try a Solana swap">
+  Preview a live quote, then check Route via Jito before you confirm a swap that starts on Solana.
+</Callout>
+
+## Sources
+
+The statements about Jito rules on this page come from Jito developer documentation, listed below. They cover the anti-sandwich flag, what can happen to bundles after a skipped or uncled block, and the minimum bundle tip. Documentation can change, so read the current page before you build on any of these rules.
+
+- [Jito: Low Latency Transaction Send](https://docs.jito.wtf/lowlatencytxnsend/)
