@@ -1,7 +1,8 @@
 ---
-title: "Evac Engine: A Panic Button for Your Wallet"
-description: "Move everything in a connected wallet to a safe-haven address in one guided flow, and revoke a token approval you no longer trust — before an exploit or a bad signature costs you."
+title: "Evac Engine: Emergency Wallet Evacuation"
+description: "Emergency wallet evacuation with Evac Engine: when to move funds, when revoking is enough, what the tool does, and the limits to know first."
 date: "2026-08-09"
+updatedDate: "2026-12-07"
 category: "Guides"
 chains:
   - "solana"
@@ -9,26 +10,103 @@ chains:
   - "base"
 mentions: ["Evac Engine"]
 faq:
-  - question: "Does this automatically find every approval I've ever granted?"
-    answer: "No — automatic approval discovery across a wallet's full history needs a paid blockchain indexer (Alchemy, Covalent, or similar), which this app doesn't have configured. Check a tool like revoke.cash first to find exactly which token/spender to revoke, then use Evac Engine to execute the revoke."
-  - question: "Does this automatically withdraw my LP or lending positions?"
-    answer: "Not yet — each protocol (Aave, Uniswap, Kamino, Navi, ...) needs its own separate integration. Evac Engine v1 covers wallet balances directly; protocol-position unwinding is a real, scoped follow-up."
-  - question: "Is evacuating everything one signature?"
-    answer: "No — each token moves as its own swap, same as Dust Sweeper. Not a single atomic transaction."
+  - question: "What does an emergency wallet evacuation cost?"
+    answer: "Evacuation moves run through the same swap engine as the rest of Blockchains.Click, where the platform fee is 0.25% per leg. Network gas is extra. A non-native Solana token that is converted before bridging adds a second 0.25% leg."
+  - question: "Does wiping my computer make a leaked recovery phrase safe again?"
+    answer: "No. Wiping can clean the device, but the old phrase stays compromised. Only a new phrase gives you a wallet that the leaked one cannot open."
+  - question: "Can I revoke an approval without moving all my funds?"
+    answer: "Yes. The revoke tool in Evac Engine is standalone. Give it the token and spender you want to cut off, then sign the transaction. You do not have to run an evacuation first."
 ---
 
-When something goes wrong — an exploit announcement, a stablecoin wobble, a signature you're second-guessing — the slow part isn't deciding to move funds, it's actually doing it across every token and chain fast enough to matter.
+<QuickFacts items='["Suspicious approval with no sign of a leaked key: revoke it", "Exposed recovery phrase or private key: move funds to a wallet with a new phrase", "Evac Engine scans connected Solana and EVM wallets for priced balances", "Each token moves as its own swap, not as one atomic transaction", "No automatic approval discovery and no lending or liquidity withdrawals"]' />
 
-<QuickFacts items='["Scans every connected wallet (Solana + EVM) for real, priced balances — not just \"dust\"", "One guided flow moves everything selected to a safe-haven address you specify", "A standalone revoke tool builds a real approve(spender, 0) transaction for a token/spender you already know about", "Does not auto-discover approvals (needs a paid indexer) or auto-unwind LP/lending positions (protocol-specific, not built yet)"]' />
+An emergency wallet evacuation means moving your funds out of a wallet you no longer trust, to an address you do trust. The decision can be quick. The slow part is doing it across several tokens and chains while you are stressed, and knowing whether moving funds is even the right fix.
 
-## What it actually does
+This guide covers when to move, when a smaller step is enough, and how [Evac Engine](/evac) helps, including where it stops.
 
-Connect your wallet and scan — Evac Engine finds every real balance it can price, not just small stranded amounts. Pick a safe-haven address (your hardware wallet, most likely) and hit evacuate; each selected token runs through the same real swap engine every other feature on this app uses, landing at your specified address.
+## Revoke or evacuate: which do you need?
 
-If you already know a specific approval you want gone — say you spotted it on revoke.cash — the revoke tool below builds a real `approve(spender, 0)` transaction for that exact token and spender, no guessing.
+Revoke when the problem is one permission you granted to a contract. Evacuate when your seed phrase or private key may be exposed. A revoke only removes a specific permission. A leaked key gives an attacker access to everything in the wallet, so revoking approvals will not lock them out.
 
-## What v1 doesn't do (and why)
+Start with what actually happened. Did you approve a contract that now looks wrong? Did you type your recovery phrase into a website, share it, or keep a copy somewhere that was breached? The first case is about a permission. The others are about the key itself.
 
-Automatically discovering every approval a wallet has ever granted needs a real blockchain indexer with deep history — Alchemy, Covalent, or similar — which requires a paid account this session doesn't have credentials for. Rather than fake a scan that silently misses most approvals, Evac Engine points you to a real tool (revoke.cash) for discovery and handles execution. Auto-withdrawing from lending/LP protocols is real, separate, protocol-specific integration work — logged as a follow-up, not silently skipped.
+- **An approval you no longer trust, with no sign your key leaked:** revoke that approval.
+- **A recovery phrase or private key that was typed, shared or copied where it should not be:** move your funds to a new wallet now.
+- **Transfers you do not recognize:** check whether an approval explains them. If you cannot rule out a leaked key, act as if it leaked.
 
-[Open Evac Engine](/evac) — connect a wallet and scan to see what it finds.
+One trap is easy to miss. A second account created from the same recovery phrase is not a safe place to go, because whoever holds the phrase can reach it too. Your destination needs its own new phrase.
+
+If your case is only about permissions, our guide to [revoking token approvals](/blog/revoke-token-approvals-crypto-security) is the better next read.
+
+## How to prepare before something goes wrong
+
+Set up your safe-haven wallet now, while nothing is wrong. Give it its own recovery phrase, ideally on a hardware wallet, and save its public addresses for each network you use. Verify those addresses on the device itself. During an incident, you should be pasting a checked address, not creating one.
+
+If an incident has already started and you have no safe haven, create the new wallet on a device you believe is clean. Do not create it on the machine you suspect.
+
+A short checklist saves time later:
+
+- A destination wallet with a new recovery phrase, stored offline.
+- Its public addresses saved where you can copy them, and compared with the wallet screen.
+- Some of each network's gas token in your everyday wallet, enough for several transactions.
+- A list of where your assets sit: which chains, which tokens, and which apps hold deposits for you.
+- A small test transfer to the destination, so you know it receives what you expect.
+
+Keep the asset list somewhere you can open from a second device, and never write a recovery phrase into it. The list also tells you which apps you will need to visit yourself, and gives you something to compare against a scan.
+
+## How to run an emergency wallet evacuation
+
+Open Evac Engine, connect the affected wallet and run a scan. It looks across connected Solana and EVM wallets for balances it can price, not only small leftovers. Choose what to move, enter your safe-haven address, and start the evacuation. Each selected token runs as its own swap, so expect several signatures.
+
+1. **Open the tool yourself.** Type the site address or use your own bookmark. Do not follow a link that someone sends you during the incident.
+2. **Connect and scan.** Compare the results with your asset list.
+3. **Paste the safe-haven address.** Check the start, middle and end against the destination wallet screen.
+4. **Select the tokens.** If time worries you, run your most valuable balances first.
+5. **Read every wallet prompt.** Because each move is a swap, check which asset and network will receive it. Reject anything that does not match what you expect.
+6. **Confirm arrival.** Open the destination wallet, check what landed, then scan the old wallet again.
+
+The flow is not one atomic transaction. One move can succeed while another fails or gets rejected. Do not assume the wallet is empty because the first few transfers went through.
+
+No emergency, just small stranded balances? The [Dust Sweeper](/dust-sweeper) is the tool for that job.
+
+## What Evac Engine does not do
+
+Evac Engine does not find your past approvals automatically, and it does not withdraw lending or liquidity positions. It moves wallet balances it can price and can revoke an approval you already identified. It also cannot promise a rescue, because an attacker with your key can send transactions too.
+
+**Approval discovery.** Finding every approval a wallet ever granted needs a blockchain indexer with deep history, which this app does not have configured. Use a tool such as [revoke.cash](https://revoke.cash) to find the token and the spender. The standalone revoke tool then builds an `approve(spender, 0)` transaction for that exact pair.
+
+**Protocol positions.** Unwinding a deposit in Aave, Uniswap, Kamino or a similar protocol needs a separate integration for each one, and that is not built. Withdraw from the protocol itself, then scan again.
+
+**Anything missing from the scan.** Look through your wallet app for assets that do not show up in the results, and handle those from the wallet directly.
+
+## Why sweeper bots can beat your rescue
+
+A sweeper bot watches a compromised address and drains whatever arrives, often in the same block. Sending gas money to pay for a rescue rarely works for that reason. These bots can also front-run your outgoing transactions. No guided flow, including this one, should be treated as a guarantee against them.
+
+If the gas you send disappears right away, stop topping up the wallet. Another deposit can be taken the same way.
+
+For high-value funds still at risk in a compromised wallet, Revoke.cash points people to the Flashbots Whitehat Hotline. You can find that referral in the guide listed under Sources. Be wary of strangers who message you first and offer to recover your funds.
+
+## What to do after you move your funds
+
+Retire the old wallet if its key or phrase was exposed. Assume your device may be infected: back up important files and wipe it completely before you trust it again. Never import the old phrase into your new setup. Stop using the old addresses for deposits and update every place where you saved them.
+
+Then work through the loose ends:
+
+- Update saved withdrawal addresses on any exchange you use.
+- Replace payment requests that still point to the old wallet.
+- Write down what happened: the time, the transactions and the last sites you connected to. You will want these details if you report it.
+- Read our [swap security basics](/blog/swap-security-101) before you reconnect to apps.
+- Before signing with an unfamiliar contract, run a [contract safety check](/burner-shield).
+
+If the problem was only a bad approval and your key was never exposed, you can keep the wallet after the revoke confirms. Check in your approval tool that the permission is gone.
+
+<Callout href="/evac" cta="Open Evac Engine">
+  Connect a wallet and scan to see which balances it finds before you ever need to move them in a hurry.
+</Callout>
+
+## Sources
+
+The outside article behind this guide is from Revoke.cash and covers compromised seed phrases. It is linked below. Open it if your recovery phrase or private key may be exposed and you want more detail. The descriptions of what Evac Engine does and does not do refer to the Blockchains.Click tool itself.
+
+- [Revoke.cash: What to do if your seed phrase is compromised](https://revoke.cash/learn/security/seed-phrase-compromise)
