@@ -1,8 +1,9 @@
 ---
-title: "GhostSwap: Deliver a Swap to a Fresh, Unlinked Wallet"
-metaTitle: "GhostSwap: Deliver to a Fresh, Unlinked Wallet"
-description: "Break the direct on-chain link between your wallets — swap from your main wallet and deliver to a brand-new address you generate in one click, without ever trusting this app with the private key."
+title: "Ghost Swap: Send a Swap to a Fresh Wallet"
+metaTitle: "Ghost Swap: Send a Swap to a Fresh Wallet"
+description: "Ghost swap guide: use GhostSwap to deliver a cross-chain swap to a fresh wallet made in your browser, and learn what stays traceable on-chain."
 date: "2026-08-09"
+updatedDate: "2026-12-07"
 category: "Guides"
 chains:
   - "solana"
@@ -10,26 +11,121 @@ chains:
   - "base"
 mentions: ["GhostSwap"]
 faq:
-  - question: "Does this make my transaction anonymous?"
-    answer: "No — it breaks the DIRECT on-chain link between your source and destination wallets. Timing and amount correlation (the same clustering techniques tools like Chainalysis or Arkham use) can still probabilistically connect the two. Treat this as breaking the obvious link, not full anonymity."
-  - question: "Where is the private key stored?"
-    answer: "Nowhere but your own screen, once. It's generated entirely in your browser and shown to you exactly one time — Blockchains.Click never sees it, stores it, or transmits it anywhere. Save it yourself before using the address."
-  - question: "How is this different from a normal cross-chain swap?"
-    answer: "Technically, nothing new — every cross-chain swap on this app already delivers from Relay's own solver inventory on the destination chain, not a direct wallet-to-wallet transfer. GhostSwap is that same mechanism, paired with a one-click fresh-address generator instead of pasting in an address you already control."
+  - question: "Do I have to use the generator to ghost swap?"
+    answer: "No. You can paste a destination address instead. If you create a new, unused address in your own wallet app and keep its keys safe, you get a similar starting point. The generator simply saves you that step inside the swap screen."
+  - question: "What happens if I lose the private key?"
+    answer: "There is no recovery. Blockchains.Click never receives or stores the key, so it cannot send you a copy or reset it. Without the key, you cannot move whatever sits at that address."
+  - question: "Does the fresh wallet need to be connected to the site?"
+    answer: "No. You sign the swap with the wallet you are sending from. The destination only needs to be an address, and it does not have to be connected to receive the funds."
+  - question: "Can GhostSwap generate a Bitcoin or Sui wallet?"
+    answer: "No. The generator creates Solana or EVM wallets only, matching a Solana or EVM destination chain. For a Bitcoin or Sui destination, you need an address from your own wallet."
   - question: "Does this app screen deposits for compliance?"
-    answer: "No — Blockchains.Click doesn't run any compliance/sanctions screening on swap inputs. Don't assume this feature implies any such check exists."
+    answer: "No. Blockchains.Click does not run compliance or sanctions screening on swap inputs. Do not assume that this feature implies any such check exists."
 ---
 
-Every cross-chain swap already delivers to whatever address you specify, from a solver's own inventory rather than a direct wallet-to-wallet transfer. GhostSwap is that same real mechanism, paired with a one-click way to generate a brand-new destination address you've never used before.
+A **ghost swap** sends the result of a cross-chain swap to a wallet that has no history with you. On Blockchains.Click the feature is called GhostSwap: you pay from the wallet you already use, generate a new destination address in your browser, and receive the funds there.
 
-<QuickFacts items='["Generates a fresh Solana or EVM wallet entirely in your browser — nothing sent to Blockchains.Click, ever", "The private key is shown to you exactly once — save it yourself, there is no recovery", "Breaks the DIRECT on-chain link between your source and destination wallets", "Not full anonymity — timing/amount correlation can still probabilistically connect the two addresses"]' />
+<QuickFacts items='["Fresh Solana or EVM wallet generated entirely in your browser", "Private key shown exactly once, so save it yourself", "No direct transfer between your source wallet and the new one", "Not full anonymity: timing and amounts can still be compared"]' />
 
-## How it works
+## What is a ghost swap?
 
-Pick your source token and chain as normal, then on the destination side, click "Generate a fresh, unlinked wallet" instead of pasting an address. A real keypair is generated locally in your browser (Solana or EVM, matching your destination chain) — the address is shown immediately, and the private key once, with a checkbox confirming you've saved it before it's usable. Once confirmed, your swap delivers there like any other cross-chain swap.
+A ghost swap is a cross-chain swap that pays out to a brand-new wallet instead of one you already use. In GhostSwap, you swap from your main wallet and the funds arrive at a fresh address. This removes the direct transfer between the two wallets, but it does not make you anonymous.
 
-## What this actually protects against
+The idea matters because public blockchains keep records that others can read. The Bitcoin.org privacy guide, for example, says Bitcoin transactions are public, traceable and permanently stored, and it advises using a new address for each payment you receive. A ghost swap applies that fresh-address habit to a swap between chains.
 
-Block explorers and analytics tools build wallet-linkage graphs primarily off direct transfers between addresses. A swap that lands funds on a brand-new address, sourced from a solver's inventory rather than a direct hop from your main wallet, doesn't create that obvious edge in the graph. It's genuinely useful for keeping a fresh position from being immediately associated with a wallet you're known to hold — but it's not a substitute for real privacy tooling if that's your actual threat model. Sophisticated analysis can still correlate transactions by timing and amount even without a direct on-chain link.
+The way the funds arrive matters too. On Relay routes, you send funds on the origin chain, and a solver detects the deposit and delivers on the destination chain from its own funds. Your main wallet never sends anything straight to the new address.
 
-[Try a swap](/swap) — the fresh-wallet option appears once you pick a cross-chain destination.
+GhostSwap does not add a new kind of transfer. It pairs that normal delivery with a one-click address generator, so you do not have to set up a destination wallet before you start. If the underlying process is new to you, read [how cross-chain swaps work](/blog/how-cross-chain-swaps-work) first.
+
+## How to do a ghost swap with GhostSwap
+
+To do a ghost swap, choose your source token and chain, choose a cross-chain destination, and click "Generate a fresh, unlinked wallet" instead of pasting an address. Save the private key that appears, tick the confirmation box, then review the quote and sign with your source wallet.
+
+1. Open the [cross-chain swap page](/swap) and pick the token and chain you are sending from.
+2. Pick the token and chain you want to receive. The fresh-wallet option appears once the destination is on another chain.
+3. Click "Generate a fresh, unlinked wallet". A real keypair is created locally, either Solana or EVM to match your destination, and the address shows right away.
+4. Copy the private key and store it before you do anything else. The screen shows it only once.
+5. Tick the box that confirms you saved it. The address becomes usable after that.
+6. Check the live quote and fee breakdown, then sign. The destination address is locked in at quote time and cannot be changed afterward.
+
+If you already know your route, you can start from [Solana to Ethereum](/swap/solana-to-ethereum), [Ethereum to Solana](/swap/ethereum-to-solana) or [Solana to Base](/swap/solana-to-base). Those pages start with the native token selected on both sides, and you can change tokens when you continue to the full swap page.
+
+## What a ghost swap hides and what it does not
+
+A ghost swap hides the obvious connection: no direct transfer from your old wallet to your new one. It does not hide the transactions themselves. Both the deposit and the delivery stay public, and someone comparing timing and amounts may still connect the two addresses.
+
+| Question | After a ghost swap |
+| --- | --- |
+| Is there a direct transfer between your two wallets? | No |
+| Is the deposit from your source wallet public? | Yes |
+| Is the delivery to the fresh address public? | Yes |
+| Can timing and amounts be compared? | Yes |
+| Are you anonymous? | No |
+
+Wallet analysis often begins with direct transfers, because they draw a clear line from one address to another. A delivery from a solver does not draw that line from your main wallet. It is still only one clue removed. An unusual amount that leaves one wallet and shows up on another chain moments later can be a strong hint.
+
+So treat GhostSwap as a way to avoid the most visible link, not as a privacy system. If your personal safety depends on not being traced, this feature is not enough.
+
+## When a fresh destination wallet makes sense
+
+A ghost swap is useful when you want a new holding to sit apart from a wallet others already know. Examples include starting a separate wallet for meme coins, or separating a new purchase from a public address. It works best when you decide on that separation before the swap.
+
+Common cases look like this:
+
+- You have shared your main address in public and do not want the next position listed right beside it.
+- You want to try an unfamiliar app with a wallet that holds only what you chose to send there. Before you connect it, run a [contract risk check](/blog/burner-shield-contract-risk-check).
+- You want to keep a long-term holding apart from your daily trading wallet.
+
+Skip it if you will need to send the funds back to your main wallet soon, since that return trip creates the very link you tried to avoid. Also skip it if you have no safe place to keep one more private key. A normal swap to a wallet you already control is the simpler choice then.
+
+## How to keep the new wallet unlinked
+
+Keep a fresh wallet unlinked by never moving funds between it and your main wallet. One direct transfer, even a tiny one to cover fees, recreates the connection you avoided. Plan how the new wallet will pay network fees, and avoid reusing it for anything tied to your public identity.
+
+- **Plan for gas first.** On Ethereum, gas has to be paid in ETH. A new wallet that receives only a token has no ETH to move it with. Our guide to [gas on cross-chain swaps](/blog/gas-top-up-cross-chain-swaps) covers this problem.
+- **Consider receiving the native coin.** It arrives in the same asset the chain uses for fees.
+- **Do not consolidate.** Sweeping several wallets into one address later ties them together on a public ledger.
+- **Keep the address to yourself.** Posting it next to your name or handle links it to you without any transfer at all.
+- **Use it for one purpose.** Every new interaction adds history that someone can read.
+
+## What a ghost swap costs
+
+GhostSwap has no separate fee of its own in the fee setup of this site. A ghost swap is priced like any other swap: on Relay routes the default platform fee is 0.25% per leg, plus network gas. The review step shows the real breakdown before you sign anything.
+
+| Type of swap on a Relay route | Default platform fee |
+| --- | --- |
+| Native coin to native coin, such as SOL to ETH | 0.25%, one leg |
+| A Solana token other than SOL, converted first and then bridged | 0.25% on each of two legs |
+
+You can preview a quote without connecting a wallet, which helps if you want to compare receiving a token against receiving the native coin before you create the new address.
+
+## Safety checks before you sign
+
+Before you sign, check three things: the private key is saved where you can find it, the destination chain is the one you want, and the quoted amount and fee match your expectations. You alone hold the key to the new wallet, so these checks are your safety net.
+
+- Store the key somewhere private, such as a password manager or an offline note.
+- Never type or paste it into a chat, an email or a site that asks you to "verify" your wallet.
+- Import it into a wallet app that supports the destination chain and confirm the address matches.
+- If this is your first time, try a small amount before a larger one.
+
+For wider habits that apply to every trade, see these [swap security basics](/blog/swap-security-101).
+
+## Other tools called GhostSwap
+
+GhostSwap is a name that more than one crypto project uses, so check which site you are on. The site ghostswap.io describes itself as a no-KYC crypto exchange, and the GhostWareOS documentation describes a GhostSwap module built around shielded liquidity pools. This guide covers only the fresh-wallet feature on Blockchains.Click.
+
+Terms, fees and the way funds are handled can differ completely between services with similar names. Read the documentation of the one you plan to use, and do not assume that anything on this page applies to it.
+
+<Callout href="/swap" cta="Start a ghost swap">
+  Pick a cross-chain destination, generate a fresh wallet, and review the quote before you sign.
+</Callout>
+
+## Sources
+
+These references support the points in this guide about how Relay delivers funds, why Bitcoin transactions stay public, and how gas is paid on Ethereum. The last two links show other services that also use the GhostSwap name, so you can tell them apart from this feature.
+
+- [Relay Docs: How it works](https://docs.relay.link/references/protocol/how-it-works)
+- [Bitcoin.org: Protect your privacy](https://bitcoin.org/en/protect-your-privacy)
+- [ethereum.org: Gas and fees](https://ethereum.org/en/developers/docs/gas/)
+- [GhostSwap.io](https://ghostswap.io)
+- [GhostWareOS Docs: GhostSwap](https://ghostwareos.gitbook.io/docs/core-modules/ghostswap)
