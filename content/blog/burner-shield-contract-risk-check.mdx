@@ -1,35 +1,114 @@
 ---
-title: "Burner Shield: Check a Contract Before You Sign"
-description: "Paste a token or contract address and get a real risk report — honeypot detection, malicious-address flags, mint/tax risk — before you approve anything."
+title: "Burner Shield: Contract Risk Check"
+description: "Run a contract risk check before you sign: honeypot flags, approval amounts, EIP-7702 delegation warnings and what Burner Shield looks at."
 date: "2026-08-09"
+updatedDate: "2026-12-07"
 category: "Guides"
 chains:
   - "ethereum"
   - "base"
 mentions: ["Burner Shield", "GoPlus Security"]
 faq:
-  - question: "Where does this data come from?"
-    answer: "GoPlus Security's real, public, free security API — the same category of data source real drainer-protection tools use. It's a real independent risk signal, not this app's own opinion, and not a guarantee."
-  - question: "Does this isolate my wallet from risky contracts, like the original pitch described?"
-    answer: "Not in v1 — a full isolated-execution engine needs real account-abstraction infrastructure and a decision about who pays gas for interactions with contracts nobody has vetted, a materially bigger commitment than a pre-sign check. This ships the check, which catches most of the real value without that risk."
-  - question: "What chains does this cover?"
-    answer: "EVM chains only — GoPlus's address/token security data is EVM-scoped, no Solana or Sui coverage."
-  - question: "What is honeypot detection?"
-    answer: "It's identifying a token contract engineered so you can buy it but can't sell it — a common scam pattern. Burner Shield flags this via GoPlus Security's real detection data before you ever approve or swap into the token, not after you're already stuck holding it."
-  - question: "What is rugcheck safety data?"
-    answer: "It's a risk report covering the real red flags for a token or contract — honeypot behavior, malicious-address flags, mint authority that could inflate supply, and hidden sell taxes. Burner Shield pulls this from GoPlus Security's public API and shows it before you sign anything."
+  - question: "What chains does Burner Shield cover?"
+    answer: "EVM chains only. The GoPlus Security address and token data it uses is scoped to EVM, so there is no Solana or Sui coverage. For an asset on those networks, you need a different way to review it before you sign."
+  - question: "What is a honeypot token?"
+    answer: "It is a token contract engineered so that you can buy it but cannot sell it. The trap only shows once you try to exit, which is why it is worth looking for before you approve or swap into an unfamiliar token."
+  - question: "Does Burner Shield isolate my wallet from risky contracts?"
+    answer: "No. It is a check you run before signing, not an isolated execution sandbox. A disposable smart wallet for each risky interaction would need account abstraction infrastructure and a decision about who pays gas for unvetted contracts, and that is not part of this tool."
+  - question: "Can I rely on Burner Shield to catch an EIP-7702 request?"
+    answer: "No, do not rely on it for that. Burner Shield looks up an address or token that you paste into it. Reading the signature request that appears in your wallet is still your job."
 ---
 
-The moment before you sign is the only moment that matters — Burner Shield gives you a real answer right then, not after.
+<QuickFacts items='["Review three things before signing: the contract, the permission and the type of signature", "Burner Shield looks up risk flags for a contract or token address using GoPlus Security public data", "EVM chains only", "An EIP-7702 delegation stays active until it is replaced or cleared", "A clean report is not proof that a contract is safe"]' />
 
-<QuickFacts items='["Real risk-flag lookup for any contract or token address — honeypot detection, malicious-address history, mint/tax risk", "Backed by GoPlus Security’s free, public API, the same category of data real drainer-protection tools use", "EVM chains only", "Not a full isolated-execution sandbox — a real, honest pre-sign check instead"]' />
+A contract risk check is a short review you do before approving or signing anything: look at the contract, read what the permission covers, and identify what kind of signature the site wants. This guide walks through each step and shows where Burner Shield helps.
 
-## What it checks
+## How to do a contract risk check before signing
 
-Paste any contract or token address and Burner Shield queries two real signals: whether the address itself has any history of malicious activity (phishing, theft, sanctions, mixer association), and — for tokens specifically — whether it's a honeypot, has abnormal buy/sell tax, or gives the contract owner the ability to directly change balances. All from GoPlus Security's live public data, not a static list.
+Check three things in order: the contract itself, the permission you are about to grant, and the type of signature requested. If any of the three is unclear, do not sign. Closing the tab costs nothing, while a signature can hand a stranger real power over your tokens or your whole account.
 
-## Why this instead of a full isolated-execution sandbox
+Start with the address. A token name, a logo or a polished website tells you very little, because the contract address is what your wallet actually interacts with. Copy it from the wallet prompt or the app, then compare it with the address the project publishes in its own official channels. If the two differ, stop there.
 
-The original idea behind a feature like this was a one-time, disposable smart wallet for every risky interaction — real, but it needs account-abstraction infrastructure this app has never used before, plus a decision about funding gas for contracts nobody has vetted in advance. That's a meaningfully bigger commitment than a pre-sign check, for the same underlying goal: catching a bad interaction before it costs you anything. This ships the check now; the full sandbox stays a real, scoped idea for later.
+Then work through this order:
 
-[Try it before your next unfamiliar contract](/burner-shield).
+1. Look up the address for known risk flags.
+2. Open it on a block explorer and read what is public about it.
+3. Read the token and amount in the approval request.
+4. Confirm whether you are being asked for an approval, a transaction or an account delegation.
+
+Be extra careful when the page rushes you. A countdown, a surprise airdrop or a message saying your wallet must be verified right now are good reasons to slow down. Reach the project through a bookmark or its official documentation instead of a link someone sent you. For habits that apply to trades as well, see our [swap security basics](/blog/swap-security-101).
+
+## What the Burner Shield risk check looks up
+
+Burner Shield takes a contract or token address and returns risk flags from GoPlus Security, a live public data source. It looks at whether the address has a record of malicious activity and, for tokens, at honeypot behavior, abnormal trading tax and owner control over balances.
+
+The address lookup covers history such as phishing, theft, sanctions and association with mixers. A flag in this group is about the address itself, so it matters even when the website around it looks normal.
+
+The token lookup answers different questions:
+
+- **Honeypot:** can holders get out, or only get in?
+- **Buy and sell tax:** does the token take an unusual cut when it is traded?
+- **Owner balance control:** can the contract owner directly change what holders own?
+
+To use it, open the [Burner Shield contract checker](/burner-shield), paste the address and read every flag before going back to the app that sent the request. If something is flagged and you cannot explain why it would be acceptable, do not continue.
+
+Read an empty result carefully. It means the lookup did not report those problems for that address. It does not mean someone reviewed the code for you, and it says nothing about whether the project will keep its promises. Make sure you pasted the right address too, since a clean report for the real token tells you nothing about a copycat.
+
+## Reading the contract on a block explorer
+
+Open the address on the block explorer for that chain and look for verified source code and a contract name. Then scan recent activity. If people appear to buy a token but you see no sales, treat that as a possible honeypot warning, and remember that scammers can manipulate these signals.
+
+Verified code means the source has been published on the explorer so that people can read it. You do not need to understand every line to notice that it is missing. An unnamed contract with no published source gives you very little to judge, and that alone is a fair reason to walk away.
+
+Activity is worth a minute of your time. Check whether the transactions look like many different people using the contract for the purpose the site describes. Compare that with what you are being asked to do. A page that offers a simple claim but leads to a contract with no matching history deserves suspicion.
+
+Use the explorer that matches the network shown in your wallet. The same project can exist on several chains with different addresses, so a result from one network should not be carried over to another. When the network in the prompt is not the one you expected, reject it and find out why before trying again.
+
+## Checking the token and amount in an approval
+
+Read which token the approval covers and how much of it. Both should match what you are trying to do. Many apps ask for an unlimited amount, so look at that field before confirming. If a token or number makes no sense for the action, reject the request and start over.
+
+Suppose you want to swap one token, but the prompt names a different one. That mismatch is more important than any branding on the page. The same applies when a mint, a game or an airdrop claim asks for permission over a stablecoin that has nothing to do with it.
+
+If your wallet lets you edit the amount, set it to what this action needs. A smaller limit may mean approving again next time, which is a modest price for keeping the rest of that balance outside the permission. If the app refuses to work with a limited amount, decide whether you trust it enough to continue at all.
+
+Old permissions are easy to forget. Make a habit of reviewing them after trying a new app, and use our guide to [revoke token approvals](/blog/revoke-token-approvals-crypto-security) for the ones you no longer need.
+
+## Why an EIP-7702 delegation request is different
+
+An EIP-7702 authorization makes your normal account run the code of another contract, called the delegate. It is not a one time permission: it stays in place until you replace or clear it. A badly built or malicious delegate can end up with near total control of the account.
+
+This is a much bigger step than approving an amount of one token. The prompt may use friendly words such as upgrade, smart account or activation, but the question to ask is simple: will this change which code my account runs?
+
+The EIP-7702 specification says applications should not expect to be able to ask users to sign an authorization, because there is no safe way to offer that interface. The practical rule follows from that: if a website asks you to sign a delegation or to upgrade your wallet, reject it.
+
+Pay attention to the chain too. An authorization signed with chain ID 0 is valid on any chain, so its reach is not limited to the network you were using when you saw the prompt. If you do not understand what a signature request will do, leave it unsigned and check the official documentation of your wallet.
+
+## What to do if you already signed
+
+First work out what you signed, because the fix depends on it. A token approval is handled by revoking that approval. An EIP-7702 delegation is cleared with a new authorization that points to the zero address. Neither step is a promise of getting back tokens that already moved.
+
+Stop using the site that sent the request, and do not sign anything else it offers, including a button that claims to undo the problem. Open your wallet activity and the block explorer, find the transaction and note the network, the contract address and the token involved.
+
+For a delegation, follow the instructions published by your wallet for removing it, and reach those instructions yourself instead of through a link in a message. If you signed with an authorization that works on any chain, review every network where you use that account.
+
+Be wary of anyone who contacts you offering recovery. Never share your recovery phrase or private key, whatever reason they give. Write down what happened while it is fresh, since the addresses and times will be useful if you report the incident to your wallet provider.
+
+## What no contract risk check can promise
+
+No check can prove a contract is safe. MetaMask states that there is no way to be completely certain a contract is legitimate. Treat a clean result as one input, not a green light, and keep the amount at risk small whenever you try a contract you have never used.
+
+One practical habit is to keep a separate wallet for unfamiliar apps, holding only what you are prepared to expose, and to leave long term holdings in an account that never connects to them. This does not make a bad contract good. It limits what that contract can reach.
+
+Combine the checks instead of picking one. A lookup can surface a known flag, the explorer shows what is public, and the wallet prompt tells you what you are granting right now. When they disagree, or when you simply cannot tell, not signing is a valid answer.
+
+<Callout href="/burner-shield" cta="Check a contract">
+  Have an unfamiliar address in front of you? Look it up before you approve anything.
+</Callout>
+
+## Sources
+
+These two pages support the outside facts in this guide about block explorer signals, approval amounts and EIP-7702 delegation. Details about what Burner Shield looks up come from this site. Open the originals if you want the exact wording, especially before acting on a delegation you have already signed.
+
+- [Ethereum Improvement Proposals: EIP-7702](https://eips.ethereum.org/EIPS/eip-7702)
+- [MetaMask Support: How to tell if a smart contract is safe to interact with](https://support.metamask.com/stay-safe/protect-yourself/how-to-tell-if-a-smart-contract-is-safe-to-interact-with)
