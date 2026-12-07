@@ -1,69 +1,130 @@
 ---
-title: "How to Swap SOL to ETH on Blockchains.Click"
-description: "A step-by-step guide to swapping Solana (SOL) directly into Ethereum (ETH) — real fees, no manual bridging, no KYC signup."
+title: "SOL to ETH Swap: How to Do It on Blockchains.Click"
+description: "SOL to ETH swap guide: what you receive, the 0.25% platform fee, what to check before signing, and what happens if the swap fails or is delayed."
 date: "2026-08-07"
+updatedDate: "2026-12-07"
 category: "Guides"
 chains:
   - "solana"
   - "ethereum"
 howTo:
   summary: "Swap native SOL directly into native ETH in three steps."
-  totalTime: "PT3M"
   tools:
     - "Solana wallet (e.g. Phantom, Solflare)"
     - "EVM wallet (e.g. MetaMask, Rabby) or a destination address"
   steps:
     - name: "Connect Your Wallets"
-      text: "Open the Blockchains.Click header and connect your Solana wallet. If you want ETH delivered to your own wallet, connect an EVM wallet too — otherwise you can paste any destination address instead."
+      text: "Connect your Solana wallet from the Blockchains.Click header. To receive ETH in your own wallet, connect an EVM wallet too, or paste a destination address instead."
     - name: "Pick Tokens and Preview the Route"
-      text: "Choose SOL as the token you're selling and ETH as the token you want. The live preview shows the real rate and which engine executes the swap, before you connect anything."
+      text: "Choose SOL as the token you are selling and ETH as the token you want. The live preview shows the rate and which engine executes the swap."
     - name: "Review and Confirm the Swap"
-      text: "Continue to the full swap page (pre-filled with SOL to ETH), review the fee and minimum received in the summary, then confirm the signature in your wallet."
+      text: "Continue to the full swap page, review the fee and minimum received in the summary, then confirm the signature in your wallet."
 faq:
-  - question: "What does it cost to swap SOL to ETH?"
-    answer: "0.25% of the swap amount as a platform fee, plus the network's own gas fee. Swapping native SOL to native ETH is a single-leg swap (Relay only) — 0.25% total, not per leg."
   - question: "Do I need to bridge SOL to Ethereum manually first?"
-    answer: "No. Relay delivers ETH directly to the destination chain — there's no separate wrapping or bridging step to do yourself."
-  - question: "How long does the swap take?"
-    answer: "It depends on network conditions on both chains — Blockchains.Click doesn't guarantee a fixed time."
-  - question: "Do I need to complete KYC or create an account?"
-    answer: "No. There's no signup form or identity verification — connecting a wallet is all that's required."
+    answer: "No. There is no separate wrapping or manual bridging step. Once you sign, delivery to the destination chain happens automatically."
+  - question: "How long does a SOL to ETH swap take?"
+    answer: "It depends on network conditions on both Solana and Ethereum. Blockchains.Click does not guarantee a fixed time."
+  - question: "Can I see a quote before connecting a wallet?"
+    answer: "Yes. You can preview the live rate and fee breakdown without a wallet connection. You only need to connect when you are ready to swap."
+  - question: "Is a SOL to ETH swap a deposit-address exchange?"
+    answer: "No. This pair is a wallet-signed swap routed through Relay. On Blockchains.Click, the deposit-address flow through ChangeNOW is used for pairs involving Bitcoin or Sui."
 ---
 
-Swapping SOL for ETH doesn't require a centralized exchange, a manual bridge, or a second "unwrap" transaction on the other side. Blockchains.Click routes it as one flow: pick your tokens, review a real quote, sign once.
+A SOL to ETH swap on Blockchains.Click starts with SOL in your Solana wallet and ends with ETH at an Ethereum address you choose. You preview a live quote, connect your wallet and confirm. This guide covers the steps, the fee, the checks to make before signing and what happens when something goes wrong.
 
-<QuickFacts items='["0.25% platform fee (single leg for native SOL → native ETH)", "No manual bridging — one flow start to finish", "No account signup or KYC form", "Destination address locked in at quote time, never changed afterward"]' />
+<QuickFacts items='["0.25% platform fee for native SOL to native ETH, plus network gas", "Relay handles the cross-chain leg", "Destination address is locked at quote time", "Relay pays refunds on the origin chain, which is Solana here"]' />
 
-Here's the real route this specific pair uses:
+## What you receive in a SOL to ETH swap
+
+You send native SOL on Solana and receive native ETH on Ethereum mainnet, delivered to the destination address set with your quote. That address can be your own EVM wallet or another address you specify. Relay handles the cross-chain delivery, so you sign from the Solana side and the destination wallet does not need to be connected.
+
+This is the route the pair uses:
 
 <RouteDiagram sellChain="solana" buyChain="ethereum" />
 
-Native SOL never touches Jupiter — Jupiter's conversion leg only activates when you're selling a different Solana token (not SOL itself). For the default SOL → ETH pair, Relay is the only engine involved, which is also why the fee is a flat 0.25% here instead of the 0.25%-per-leg figure a non-native token would carry.
+Native SOL does not go through Jupiter. The Jupiter conversion leg only activates when you sell a different Solana token, which is first converted to SOL before the funds cross chains. That difference matters for the fee, so check which token is selected on the selling side before you read the quote.
 
-## Connect Your Wallets
+Also check the network on the receiving side. This guide is about ETH on Ethereum mainnet. If you actually want funds on another network, pick that route instead, for example [Solana to Base](/swap/solana-to-base) or [Solana to Arbitrum](/swap/solana-to-arbitrum). Each of those pages is preset to the native token of its chain, so confirm the network name before you continue.
 
-Open the Blockchains.Click header and connect your Solana wallet. If you want ETH delivered to your own wallet, connect an EVM wallet too — otherwise you can paste any destination address instead. The destination address is locked in the moment you get a quote and can't be changed afterward, which closes off address-swap attacks on this step.
+If this kind of transaction is new to you, read [how cross-chain swaps work](/blog/how-cross-chain-swaps-work) first. It helps to know that two different networks are involved before you approve anything.
 
-<BlogTip>
-Double-check the destination address before confirming, especially if you're sending to an exchange deposit address rather than your own wallet — some exchanges require a specific network tag that a personal wallet doesn't.
-</BlogTip>
+## How to do a SOL to ETH swap, step by step
 
-## Pick Tokens and Preview the Route
+Open the [Solana to Ethereum swap page](/swap/solana-to-ethereum), which already has SOL and ETH selected. Check the live quote and fee breakdown, continue to the full swap page, connect your Solana wallet, enter or connect the destination for your ETH, review the summary and approve the signature request in your wallet.
 
-Choose SOL as the token you're selling and ETH as the token you want. The preview below is live and doesn't require connecting anything to try:
+1. **Connect Your Wallets.** Use the Blockchains.Click header to connect a Solana wallet, such as Phantom or Solflare. To receive ETH in your own wallet, you can connect an EVM wallet such as MetaMask or Rabby. You can also paste a destination address.
+2. **Pick Tokens and Preview the Route.** Choose SOL as the token you are selling and ETH as the token you want. Enter the amount of SOL. The preview shows the rate and which engine executes the swap.
+3. **Review and Confirm the Swap.** Continue to the full swap page, read the summary and then sign in your wallet. If something in the wallet prompt does not match what you meant to do, reject it and start again.
+
+You can try the live preview here:
 
 <BlogSwapPreview sellChain="solana" buyChain="ethereum" />
 
-## Review and Confirm the Swap
+Still choosing a wallet? See our [Phantom and MetaMask comparison](/blog/best-wallet-cross-chain-swap-phantom-metamask) before you set one up.
 
-Once you're happy with the quote, continue to the full swap page — pre-filled with SOL and ETH already selected — review the fee breakdown and minimum received in the summary, then confirm the signature in your wallet.
+## What to check before you sign
 
-<Callout href="/swap?sell=solana&buy=ethereum" cta="Swap SOL to ETH now">
-Ready to go? This link opens the swap page with SOL and ETH already selected.
+Check three things before approving: the destination address, the wallet you are signing with and the quote. The destination address is locked at quote time and cannot be changed afterward, so a typo has to be caught now. Read the fee breakdown and minimum received, and request a new quote if anything changed.
+
+- **Destination address.** Compare the whole address with the place you copied it from, not only the first few characters. If it belongs to an exchange, confirm with that exchange that the address accepts ETH on Ethereum mainnet.
+- **Signing wallet.** Sign with the same wallet that received the quote. If you switch accounts in your wallet extension or move to another wallet, get a new quote first.
+- **Current quote.** If the page has been sitting open while you did something else, request the quote again. Then read the amount you expect to receive and the minimum received as if it were the first time.
+- **Spare balance.** Look at how much SOL stays in your wallet after the swap, and make sure that matches what you intended to keep for later transactions.
+
+<BlogTip>
+Do not approve a wallet request you do not understand. Our [swap security guide](/blog/swap-security-101) is a useful read before your first transaction.
+</BlogTip>
+
+## SOL to ETH swap fees
+
+Swapping native SOL to native ETH costs a flat 0.25% platform fee, plus network gas. It is a single Relay leg. If you sell a different Solana token instead of SOL, a second 0.25% conversion leg applies before bridging. The review step shows the fee breakdown before you sign.
+
+Here is how the two cases compare:
+
+- **You sell native SOL:** one leg through Relay, with one 0.25% platform fee.
+- **You sell another Solana token:** a Jupiter conversion and then Relay, with 0.25% on each of the two legs.
+
+The platform fee is only one part of what you see in a quote. Network gas is a separate cost, and the exchange rate between the two assets is live. This means a quote you saw earlier may not match the one on screen now, so compare the amount you will receive and not just the fee percentage.
+
+When you compare options, use the same amount of SOL, the same destination network and quotes requested close together. Otherwise the difference you see may come from the inputs rather than from the service. For more on gas when moving between chains, see our [gas top-up guide](/blog/gas-top-up-cross-chain-swaps).
+
+## What happens if a SOL to ETH swap fails
+
+If a swap or bridge cannot be completed, Relay starts a refund. Its documentation lists several causes, including a transaction that reverts after the quote, a deposit that is too small, a different depositing wallet, an outage on the destination chain and high slippage when the quote is regenerated.
+
+A swap that is taking a while has not necessarily failed. If you are waiting, work through these steps before doing anything else:
+
+1. Open your Solana wallet activity and confirm that the transaction was actually sent.
+2. Look up the destination address on an Ethereum block explorer to see whether the ETH has arrived.
+3. Look at your Solana wallet again to see whether funds have come back.
+4. Avoid sending a second swap only because the first one is slower than you expected.
+
+Keep the transaction signature, the destination address, the amount and the approximate time you signed. Those details make the problem much easier to trace. If you need help, reach us through the [contact page](/contact). Never include your seed phrase or private key in a support message.
+
+You can also read our article on [real bridge status](/blog/stall-transparency-real-bridge-status) for more background on stalled transfers.
+
+## Where a refund goes and what is deducted
+
+Relay pays refunds on the origin chain, which is Solana for this swap. The money goes to the refundTo address set in the quote, or to the user address if none is set. Relay tries to return the currency you sent, although this can vary by route. Look for it on Solana, not Ethereum.
+
+The amount and timing also have limits that are worth knowing before you swap:
+
+- **Gas comes out of the refund.** The cost of sending it back is deducted from the amount returned.
+- **Very small amounts may not come back.** If the amount cannot cover the refund gas, the request is marked as failed and no refund is sent.
+- **Platform and app fees are not retained** on refunded requests.
+- **A refund may not be instant.** Timing depends on checks for the route and on the origin chain.
+- **An earlier conversion changes what returns.** If your deposit included a swap on the origin chain, the refund is based on what the deposit contract received after that swap, not on your original deposit.
+
+The last point is especially relevant if you start with a token other than SOL. Check which asset and amount arrived in your wallet instead of assuming you will get the original token back.
+
+Once your checks are done, you are ready to get a quote. If you later want to move in the opposite direction, use the [Ethereum to Solana](/swap/ethereum-to-solana) page.
+
+<Callout href="/swap/solana-to-ethereum" cta="Swap SOL to ETH now">
+This page opens with SOL and ETH already selected.
 </Callout>
 
-Referring a friend earns you 20% of their trading volume as points, ongoing — not a one-time bonus. They get a 10% bonus themselves.
+## Sources
 
-<Callout href="/dashboard" cta="Get your referral link">
-Check your points balance and invite code on the dashboard.
-</Callout>
+The refund details in this guide, including why a refund starts, where it is paid and what is deducted from it, come from the Relay documentation page linked below. Read it for the current rules before you swap, especially if your amount is small or you sell a token other than SOL.
+
+- [Relay documentation: Refunds](https://docs.relay.link/references/api/api_core_concepts/refunds.md)
