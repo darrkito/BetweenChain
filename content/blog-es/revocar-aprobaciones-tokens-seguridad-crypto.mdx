@@ -1,43 +1,116 @@
 ---
-title: "Revocar Aprobaciones de Tokens: El Paso de Limpieza Que Casi Ninguna Wallet Te Recuerda"
-metaTitle: "Revocar Aprobaciones de Tokens: Guía de Seguridad"
-description: "Cada aprobación de token que has otorgado sigue activa hasta que la canceles — incluyendo las de contratos que ya olvidaste que existían. Esto es lo que ese riesgo realmente significa y cómo revisarlo."
+title: "Revocar Aprobaciones de Tokens: Guía de Limpieza"
+metaTitle: "Revocar Aprobaciones de Tokens: Guía"
+description: "Cómo revocar aprobaciones de tokens: revisa allowances ERC-20, las dos capas de Permit2 y las delegaciones EIP-7702 en cada red que uses."
 date: "2026-08-25"
+updatedDate: "2026-12-07"
 category: "Guías"
 mentions: ["Burner Shield"]
 faq:
-  - question: "¿Qué hace exactamente revocar una aprobación de token?"
-    answer: "Cancela el permiso que le diste antes a un contrato para gastar un token específico de tu wallet — normalmente una autorización \"ilimitada\" por default, no solo la cantidad que usaste en ese momento. El contrato ya no puede mover ese token de tu wallet después de que la revoques, incluso si el contrato mismo resulta comprometido más adelante."
-  - question: "¿Por qué sería peligrosa una aprobación vieja que ya no uso?"
-    answer: "Si el contrato que aprobaste es explotado después, o resultó malicioso desde el principio, una aprobación activa le permite drenar ese token de cualquier wallet que alguna vez lo haya aprobado — incluyendo la tuya, aunque no hayas tocado esa app en meses. La aprobación no expira sola."
-  - question: "¿Cómo reviso qué aprobaciones tiene activas mi wallet?"
-    answer: "Las cadenas EVM tienen herramientas públicas de revisión de aprobaciones (el Token Approval Checker de Etherscan, o gestores de aprobaciones nativos en MetaMask y otras wallets) que listan cada contrato con una autorización activa en tu dirección, y te dejan revocar cada una directamente on-chain."
+  - question: "¿Cuesta algo revocar una aprobación de token?"
+    answer: "Sí. Una revocación es una transacción on-chain, así que pagas el gas de la red donde está la aprobación. Mantén en la wallet un poco del token de gas de esa red, o la transacción no se podrá enviar."
+  - question: "¿Cada cuánto debo revisar mis aprobaciones?"
+    answer: "Cada pocos meses es un hábito práctico. También conviene revisar justo después de probar una app que no piensas volver a usar, o cuando te enteres de que un protocolo que aprobaste fue explotado."
+  - question: "¿Debo revisar las redes donde mi saldo es cero?"
+    answer: "Para las delegaciones EIP-7702, sí. Revisa todas las redes que usas, incluso las que hoy no muestran fondos."
   - question: "¿Blockchains.Click revoca aprobaciones por mí?"
-    answer: "No directamente — eso es una acción a nivel de wallet/cadena que haces con tu propio firmante, no algo que una plataforma de swap ejecute en tu nombre. Lo que sí ofrece esta plataforma es Burner Shield, que revisa el riesgo real de un contrato antes de que lo apruebes, para que otorgues menos aprobaciones riesgosas desde el inicio."
+    answer: "No. Revocar es una acción que haces con tu propia wallet. Lo que ofrece la plataforma es Burner Shield, una revisión de riesgo de contratos que puedes usar antes de dar una nueva aprobación."
 ---
 
-La mayoría de los usuarios de cripto revisan sus saldos de tokens con regularidad. Casi nadie revisa sus **aprobaciones** — la lista de contratos a los que les dieron permiso de gastar tokens específicos en su nombre. Esa lista solo crece, y nada te recuerda limpiarla.
+<QuickFacts items='["Una aprobación de token permite que un contrato gaste un token específico de tu wallet", "Una aprobación ERC-20 clásica sigue activa hasta que la revocas", "Permit2 tiene dos capas que revisar: la aprobación del token y sus sub-aprobaciones", "Una delegación EIP-7702 es distinta de las aprobaciones y se elimina desde tu wallet", "Revisa cada red que uses, una por una"]' />
 
-## Qué es realmente una aprobación de token
+Quizá revisas tus saldos seguido y nunca miras tus permisos. Al revocar aprobaciones de tokens, retiras los derechos de gasto que diste a contratos, incluidos los que ya olvidaste. Esta guía cubre Ethereum y otras redes EVM: aprobaciones ERC-20 clásicas, Permit2 y delegaciones EIP-7702.
 
-En cadenas EVM, antes de que un contrato (un DEX, un protocolo de staking, un marketplace de NFT) pueda mover un token fuera de tu wallet, tienes que aprobarlo explícitamente primero — una transacción firmada separada del swap o stake mismo. La mayoría de las interfaces piden por default una aprobación **ilimitada**, no solo la cantidad de esa transacción, porque te ahorra tener que volver a aprobar cada vez que uses esa app de nuevo.
+## Qué significa revocar aprobaciones de tokens
 
-Esa comodidad también es el riesgo: la aprobación no expira cuando termina la transacción. Se queda ahí, activa, indefinidamente, hasta que la revocas manualmente.
+Revocar una aprobación de token cancela el permiso que deja a un contrato gastar un token específico de tu wallet. Se hace con una transacción firmada por tu propia wallet. Cuando se confirma, ese contrato ya no puede mover ese token con la autorización anterior. Cada combinación de token y contrato es un permiso aparte.
 
-## Por qué una aprobación vieja que olvidaste es un riesgo real
+En las redes EVM, un DEX, un protocolo de staking o un marketplace de NFT necesita tu aprobación antes de poder sacar un token de tu wallet. La aprobación es un paso propio, separado del swap o stake que sigue. Muchas apps piden un monto **ilimitado**, para que no tengas que aprobar otra vez en tu próxima visita.
 
-Digamos que probaste un protocolo DeFi nuevo hace un año, hiciste swap una vez, y nunca volviste. Si ese contrato del protocolo es explotado después —o resulta que era un rug lento desde el principio— tu aprobación todavía activa significa que el contrato del atacante puede sacar ese token directamente de tu wallet, sin necesidad de una nueva firma de tu parte. No tienes que estar usando la app cuando ocurre el exploit. Solo tienes que tener una aprobación ahí desde la última vez que la usaste.
+Ese atajo tiene un costo. Una aprobación ERC-20 clásica no termina cuando termina tu swap. Queda on-chain hasta que la cambias. El dato que hay que mirar es la **autorización** (allowance), es decir, cuánto tiene permitido gastar el contrato:
 
-Este es un patrón de ataque genuinamente común: no te está haciendo phishing directamente, está explotando un permiso que ya le diste y olvidaste.
+- **Autorización ilimitada:** el permiso no tiene un tope práctico de monto.
+- **Autorización limitada:** el permiso llega hasta la cifra que aprobaste.
+- **Revocada:** el permiso está cancelado y la app tiene que pedírtelo otra vez.
 
-## Cómo revisar y limpiar esto realmente
+Que te lo vuelva a pedir no es un error. Es el resultado normal de una limpieza y te da una nueva oportunidad de decidir cuánto acceso debe tener esa app.
 
-- **El Token Approval Checker de Etherscan** (y los exploradores de bloque equivalentes de otras cadenas EVM) lista cada aprobación activa ligada a tu dirección, qué contrato la tiene, y te deja revocar cada una con una transacción firmada — sin costo más allá del gas.
-- **Gestores de aprobaciones nativos de la wallet** — MetaMask y varias otras wallets ahora muestran esto directamente en su configuración, sin necesitar un sitio de terceros.
-- **Un hábito práctico**: revisa esto cada pocos meses, no solo después de una noticia de hackeo. Revoca todo lo ligado a una app que ya no usas, especialmente aprobaciones ilimitadas en tokens donde tienes valor real.
+## Por qué una aprobación vieja sigue siendo un riesgo
 
-## Dónde entra la prevención
+Una aprobación que olvidaste todavía se puede usar. Si el contrato aprobado es explotado después, o era malicioso desde el principio, el permiso activo le permite tomar ese token de tu wallet sin una nueva firma tuya. No importa que hayas dejado de usar la app hace meses.
 
-Revocar limpia permisos que ya otorgaste. El movimiento complementario es otorgar menos permisos riesgosos desde el principio — [Burner Shield](/burner-shield) revisa el perfil de riesgo real de un contrato (comportamiento de honeypot, direcciones maliciosas marcadas, riesgo de mint/impuesto) antes de que apruebes nada, usando datos públicos de GoPlus Security. Prevención y limpieza son dos pasos distintos; ninguno reemplaza al otro.
+Imagina esto: pruebas un protocolo DeFi nuevo, haces un swap y no vuelves. Un año después explotan su contrato. Ese día no hiciste nada, pero el permiso que dejaste sigue ahí. El token expuesto es el que aprobaste, así que una aprobación sobre un token donde tienes valor real merece atención primero.
 
-[Revisa un contrato antes de aprobarlo](/burner-shield) — y si ha pasado tiempo, ve a revisar qué sigue aprobado en tu wallet también.
+Eso te da un orden sencillo para la limpieza:
+
+1. Aprobaciones ilimitadas en los tokens que concentran la mayor parte de tu valor.
+2. Aprobaciones de apps que ya no usas.
+3. Aprobaciones de contratos que no reconoces.
+4. Cualquier otro permiso que podrías volver a dar fácilmente cuando lo necesites.
+
+Si cuesta identificar una fila, no supongas que es segura porque es vieja. Revocarla te cuesta una transacción, y una app real que todavía uses puede volver a pedir el permiso.
+
+## Cómo revocar aprobaciones de tokens paso a paso
+
+Abre un revisor de aprobaciones para la red que usas, conecta o escribe la dirección de tu wallet y lee la lista de contratos con autorización activa. Elige las que ya no necesitas, revoca cada una con una transacción firmada y espera la confirmación. Después repite en todas las demás redes que usas.
+
+1. **Llega a la herramienta por tu cuenta.** Escribe la dirección o usa tu propio marcador. No sigas un enlace de un mensaje directo, una respuesta o un airdrop sorpresa.
+2. **Revisa la red seleccionada.** Una aprobación vive en la red donde la diste, así que una lista limpia en Ethereum no dice nada sobre Base o Arbitrum.
+3. **Lee tres datos en cada fila.** Mira el token, el spender (el contrato autorizado a gastarlo) y el monto de la autorización.
+4. **Lee la solicitud de la wallet antes de firmar.** Debe coincidir con el token y el spender que elegiste. Si pide enviar fondos o aprobar algo nuevo, recházala.
+5. **Recarga la lista.** Cuando la transacción se confirme, asegúrate de que la entrada revocada ya no aparezca o no muestre autorización restante.
+
+Tómate tu tiempo en el cuarto paso. Una limpieza implica varias firmas seguidas, y es fácil aceptar justo la solicitud que merecía una segunda mirada. Si algo no cuadra, cierra la página y empieza de nuevo desde tu marcador.
+
+## Las aprobaciones Permit2 tienen dos capas
+
+Permit2 requiere dos revisiones. La primera capa es la aprobación de tu token al contrato Permit2, que es ilimitada. La segunda son las sub-aprobaciones que Permit2 concede a otros contratos, y esas se pueden autorizar con una firma off-chain. Revisa ambas capas, porque mirar solo una deja parte del panorama oculto.
+
+Una firma off-chain es un mensaje que firmas en tu wallet sin enviar tú una transacción. Puede parecer inofensiva porque en ese momento no pagas gas, pero a través de Permit2 puede dar a un contrato permiso sobre tus tokens.
+
+Las sub-aprobaciones tienen **fecha de expiración**. Si encuentras una con una fecha muy lejana, puedes revocarla o actualizarla a mano en lugar de esperar a que venza.
+
+Permit2 también permite aprobar varios tokens a la vez, lo que hace más difícil ver qué estás firmando. Los sitios de phishing pueden aprovecharlo. Ve más despacio cuando una solicitud incluya más tokens que la acción que querías hacer.
+
+## Las delegaciones EIP-7702 se revisan aparte
+
+Una delegación EIP-7702 no es una aprobación de token, así que revocar aprobaciones no la elimina, y eliminarla no revoca tus aprobaciones. Revisa ambas cosas. Para buscar una delegación, escribe tu dirección en un explorador de bloques como Etherscan o Blockscout y mira si muestra una dirección delegada o EIP-7702.
+
+Repite esa búsqueda en cada red. Si encuentras una delegación que no quieres, elimínala desde tu propia wallet, lo que cuesta una pequeña comisión de red. Trata como estafa cualquier sitio web que te pida una firma para quitar una delegación. Revoke.cash puede listar tus delegaciones, pero no puede eliminarlas.
+
+## Lleva un registro para tu próxima limpieza
+
+Un registro corto convierte la siguiente revisión en una comparación rápida. Anota cada red que has usado, la fecha en que la revisaste, los permisos que conservaste y por qué. La próxima vez, todo lo que no esté en tu lista saltará a la vista y podrás decidir si lo revocas.
+
+Basta con un archivo de texto o una libreta. Para cada permiso que conserves, apunta:
+
+- La red.
+- El tipo: aprobación ERC-20, sub-aprobación Permit2 o delegación EIP-7702.
+- El token y el spender o la dirección delegada.
+- La fecha de expiración, si tiene.
+- La razón por la que todavía lo necesitas.
+
+La última línea es la más importante. Si no puedes escribir la razón en una frase, ese permiso es buen candidato para eliminarse. Nunca pongas tu frase semilla ni tus llaves privadas en este registro. Solo necesita direcciones públicas.
+
+## Da menos aprobaciones riesgosas desde el inicio
+
+La limpieza se ocupa del pasado, mientras que la prevención ocurre antes de firmar. [Burner Shield](/burner-shield) revisa en un contrato comportamiento de honeypot, direcciones maliciosas marcadas y riesgo de mint o impuesto, con datos públicos de GoPlus Security. Úsalo antes de aprobar un contrato desconocido y toma un resultado limpio como un dato más, no como garantía.
+
+Algunos hábitos también ayudan:
+
+- Antes de aprobar, di para ti qué app es y qué acción haces. Si no puedes, detente.
+- Cuando tu wallet permita editar la autorización, ajústala a lo que la acción necesita.
+- Usa una wallet aparte con fondos limitados para probar apps nuevas.
+
+Para profundizar, lee sobre la [revisión de riesgo de contratos](/blog/burner-shield-contract-risk-check), repasa estas [bases de seguridad en swaps](/blog/swap-security-101) o visita nuestra [página de seguridad](/security).
+
+<Callout href="/burner-shield" cta="Revisar un contrato">
+  ¿Vas a aprobar algo nuevo? Revisa primero el riesgo del contrato con Burner Shield.
+</Callout>
+
+## Sources
+
+Estas dos referencias respaldan los puntos técnicos de esta guía sobre delegaciones y Permit2. La página de ethereum.org explica cómo revisar y eliminar una delegación EIP-7702, y el artículo de Revoke.cash explica qué es Permit2. Ábrelas si quieres leer más antes de empezar tu propia limpieza. Ambas están en inglés.
+
+- [ethereum.org: How to check and remove an EIP-7702 delegation](https://ethereum.org/guides/how-to-check-and-remove-eip-7702-delegation/)
+- [Revoke.cash: What is Permit2](https://revoke.cash/learn/approvals/what-is-permit2)

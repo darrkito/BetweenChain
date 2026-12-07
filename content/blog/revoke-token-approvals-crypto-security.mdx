@@ -1,43 +1,116 @@
 ---
-title: "Revoke Token Approvals: The Cleanup Step Most Wallets Never Prompt You For"
-metaTitle: "Revoke Token Approvals: A Security Cleanup Step"
-description: "Every token approval you've ever granted stays active until you cancel it — including ones from contracts you forgot existed. Here's what that risk actually is and how to check."
+title: "Revoke Token Approvals: A Wallet Cleanup Guide"
+metaTitle: "Revoke Token Approvals: Wallet Cleanup"
+description: "Revoke token approvals you no longer need: check ERC-20 allowances, both Permit2 layers and EIP-7702 delegations on each network you use."
 date: "2026-08-25"
+updatedDate: "2026-12-07"
 category: "Guides"
 mentions: ["Burner Shield"]
 faq:
-  - question: "What does revoking a token approval actually do?"
-    answer: "It cancels the permission you previously granted a contract to spend a specific token from your wallet — usually an \"unlimited\" allowance by default, not just the amount you used at the time. The contract can no longer move that token from your wallet after you revoke it, even if the contract itself later turns out to be compromised."
-  - question: "Why would an old, unused approval be dangerous?"
-    answer: "If the contract you approved is later exploited or was malicious from the start, an active approval lets it drain that token from every wallet that ever approved it — including yours, even if you haven't touched that app in months. The approval doesn't expire on its own."
-  - question: "How do I check what approvals my wallet has active?"
-    answer: "EVM chains have public approval-checking tools (Etherscan's Token Approval Checker, or wallet-native approval managers in MetaMask and others) that list every contract with an active allowance on your address, and let you revoke each one directly on-chain."
+  - question: "Does it cost anything to revoke a token approval?"
+    answer: "Yes. A revocation is an on-chain transaction, so you pay the gas fee of the network where the approval lives. Keep a little of that network's gas token in the wallet, or the transaction cannot be sent."
+  - question: "How often should I review my approvals?"
+    answer: "Every few months is a practical habit. It also makes sense to check right after you try an app you do not plan to use again, or when you hear that a protocol you approved has been exploited."
+  - question: "Should I check networks where my balance is zero?"
+    answer: "For EIP-7702 delegations, yes. Look at every network you use, including the ones that currently show no funds."
   - question: "Does Blockchains.Click revoke approvals for me?"
-    answer: "Not directly — that's a wallet/chain-level action you take with your own signer, not something a swap platform executes on your behalf. What this platform does offer is Burner Shield, which checks a contract's real risk before you approve it in the first place, so you're granting fewer risky approvals to begin with."
+    answer: "No. Revoking is an action you take with your own wallet. What the platform offers is Burner Shield, a contract risk check you can run before granting a new approval."
 ---
 
-Most crypto users check their token balances regularly. Almost nobody checks their **approvals** — the list of contracts they've given permission to spend specific tokens on their behalf. That list only grows, and nothing prompts you to clean it up.
+<QuickFacts items='["A token approval lets a contract spend a specific token from your wallet", "A classic ERC-20 approval stays active until you revoke it", "Permit2 has two layers to review: the token approval and its sub-approvals", "An EIP-7702 delegation is separate from approvals and is removed from your wallet", "Check each network you use, one at a time"]' />
 
-## What a token approval actually is
+You may check your balances often and never look at your permissions. When you revoke token approvals, you take back spending rights you gave to contracts, including ones you have since forgotten. This guide covers Ethereum and other EVM networks: classic ERC-20 approvals, Permit2 and EIP-7702 delegations.
 
-On EVM chains, before a contract (a DEX, a staking protocol, an NFT marketplace) can move a token out of your wallet, you have to explicitly approve it first — a separate signed transaction from the swap or stake itself. Most interfaces default to requesting an **unlimited** approval, not just the amount for that one transaction, because it saves you from re-approving every time you use that app again.
+## What it means to revoke token approvals
 
-That convenience is also the risk: the approval doesn't expire when the transaction finishes. It sits there, active, indefinitely, until you manually revoke it.
+Revoking a token approval cancels the permission that lets a contract spend a specific token from your wallet. You do it with a transaction signed by your own wallet. Once it confirms, that contract can no longer move that token under the old allowance. Each token and contract pair is a separate permission.
 
-## Why an old approval you forgot about is a real risk
+On EVM networks, a DEX, a staking protocol or an NFT marketplace needs your approval before it can pull a token from your wallet. The approval is its own step, separate from the swap or stake that follows. Many apps ask for an **unlimited** amount, so you do not have to approve again the next time you visit.
 
-Say you tried a new DeFi protocol a year ago, swapped once, and never went back. If that protocol's contract is exploited later — or turns out to have been a slow-rug from the start — your still-active approval means the attacker's contract can pull that token straight out of your wallet, with no new signature required from you. You don't have to be using the app when the exploit happens. You just have to have an approval sitting there from when you last did.
+That shortcut has a cost. A classic ERC-20 approval does not end when your swap ends. It stays on-chain until you change it. The figure to look at is the **allowance**, which is how much the contract is permitted to spend:
 
-This is a genuinely common attack pattern: it's not phishing you directly, it's exploiting permission you already granted and forgot about.
+- **Unlimited allowance:** the permission has no practical cap on the amount.
+- **Limited allowance:** the permission is capped at the figure you approved.
+- **Revoked:** the permission is cancelled, and the app has to ask you again.
 
-## How to actually check and clean this up
+Being asked again is not an error. It is the normal result of a cleanup, and it gives you a fresh chance to decide how much access that app should have.
 
-- **Etherscan's Token Approval Checker** (and the equivalent block explorers for other EVM chains) lists every active approval tied to your address, which contract holds it, and lets you revoke each one with a signed transaction — no cost beyond gas.
-- **Wallet-native approval managers** — MetaMask and several other wallets now surface this directly in their settings, without needing a third-party site.
-- **A practical habit**: review this every few months, not just after a hack headline. Revoke anything tied to an app you no longer use, especially unlimited approvals on tokens you hold meaningful value in.
+## Why an old approval is still a risk
 
-## Where prevention fits in
+An approval you forgot about can still be used. If the approved contract is later exploited, or was malicious from the start, the active permission lets it take that token from your wallet without a new signature from you. It does not matter that you stopped using the app months ago.
 
-Revoking cleans up permissions you've already granted. The complementary move is granting fewer risky ones in the first place — [Burner Shield](/burner-shield) checks a contract's real risk profile (honeypot behavior, malicious-address flags, mint/tax risk) before you approve anything, using GoPlus Security's public data. Prevention and cleanup are two different steps; neither replaces the other.
+Picture this: you try a new DeFi protocol, swap once and never return. A year later its contract is exploited. You did nothing that day, yet the permission you left behind is still there. The token exposed is the one you approved, so an approval on a token where you hold real value deserves attention first.
 
-[Check a contract before you approve it](/burner-shield) — and if it's been a while, go check what's still approved on your wallet too.
+That gives you a simple order for the cleanup:
+
+1. Unlimited approvals on the tokens that hold most of your value.
+2. Approvals for apps you no longer use.
+3. Approvals for contracts you do not recognize.
+4. Any other permission you could easily grant again when you need it.
+
+If a row is hard to identify, do not assume it is safe because it is old. Revoking it costs you one transaction, and a real app you still use can request the permission again.
+
+## How to revoke token approvals step by step
+
+Open an approval checker for the network you use, connect or enter your wallet address, and read the list of contracts with an active allowance. Pick the ones you no longer need, revoke each with a signed transaction, and wait for confirmation. Then repeat on every other network you use.
+
+1. **Reach the tool yourself.** Type the address or use your own bookmark. Do not follow a link from a direct message, a reply or a surprise airdrop.
+2. **Check the selected network.** An approval lives on the network where you granted it, so a clean list on Ethereum says nothing about Base or Arbitrum.
+3. **Read three fields on every row.** Look at the token, the spender (the contract allowed to spend it) and the allowance amount.
+4. **Read the wallet prompt before signing.** It should match the token and the spender you picked. If the prompt asks to send funds or to approve something new, reject it.
+5. **Reload the list.** After the transaction confirms, make sure the entry you revoked is gone or shows no remaining allowance.
+
+Take your time with the fourth step. A cleanup session involves several signatures in a row, which makes it easy to click through the one prompt that deserved a second look. If something does not add up, close the page and start again from your bookmark.
+
+## Permit2 approvals have two layers
+
+Permit2 needs two checks. The first layer is your token approval to the Permit2 contract, which is unlimited. The second layer is the set of sub-approvals that Permit2 grants to other contracts, and those can be authorized with an off-chain signature. Review both layers, because looking at only one leaves part of the picture hidden.
+
+An off-chain signature is a message you sign in your wallet without sending a transaction yourself. It can feel harmless because you pay no gas at that moment, but through Permit2 it can still give a contract permission over your tokens.
+
+Sub-approvals carry an **expiration date**. If you find one set far in the future, you can revoke it or update it by hand instead of waiting for it to run out.
+
+Permit2 also lets you approve several tokens at once, which makes it harder to see what you are signing. Phishing sites can take advantage of that. Slow down when a request lists more tokens than the action you meant to take.
+
+## EIP-7702 delegations need a separate check
+
+An EIP-7702 delegation is not a token approval, so revoking approvals does not remove it, and removing it does not revoke your approvals. Check both. To look for a delegation, search your address on a block explorer such as Etherscan or Blockscout and see whether it shows a delegated address or EIP-7702.
+
+Repeat that search on each network. If you find a delegation you do not want, remove it from your wallet itself, which costs a small network fee. Treat any website that asks for a signature to remove a delegation as a scam. Revoke.cash can list your delegations, but it cannot remove them.
+
+## Keep a log for your next approval cleanup
+
+A short log turns the next review into a quick comparison. Note each network you have used, the date you checked it, the permissions you kept and why you kept them. Next time, anything that is not on your list stands out at once, and you can decide whether to revoke it.
+
+A plain text file or a notebook is enough. For each permission you keep, record:
+
+- The network.
+- The type: ERC-20 approval, Permit2 sub-approval or EIP-7702 delegation.
+- The token and the spender or delegated address.
+- The expiration date, if it has one.
+- The reason you still need it.
+
+The last line matters most. If you cannot write a reason in one sentence, that permission is a good candidate for removal. Never put your seed phrase or private keys in this log. Public addresses are all it needs.
+
+## Grant fewer risky approvals from the start
+
+Cleanup deals with the past, while prevention happens before you sign. [Burner Shield](/burner-shield) checks a contract for honeypot behavior, malicious-address flags and mint or tax risk using public data from GoPlus Security. Run it before approving an unfamiliar contract, and treat a clean result as one input, not a guarantee.
+
+A few habits help too:
+
+- Name the app and the action to yourself before you approve. If you cannot, stop.
+- When your wallet lets you edit the allowance, set it to what the action needs.
+- Use a separate wallet with limited funds to try new apps.
+
+To go further, read about the [contract risk check](/blog/burner-shield-contract-risk-check), review these [swap security basics](/blog/swap-security-101) or visit our [security page](/security).
+
+<Callout href="/burner-shield" cta="Check a contract">
+  About to approve something new? Run a contract risk check with Burner Shield first.
+</Callout>
+
+## Sources
+
+These two references support the technical points in this guide about delegations and Permit2. The ethereum.org page explains how to check and remove an EIP-7702 delegation, and the Revoke.cash article explains what Permit2 is. Open them directly if you want to read more before you start your own cleanup.
+
+- [ethereum.org: How to check and remove an EIP-7702 delegation](https://ethereum.org/guides/how-to-check-and-remove-eip-7702-delegation/)
+- [Revoke.cash: What is Permit2](https://revoke.cash/learn/approvals/what-is-permit2)
