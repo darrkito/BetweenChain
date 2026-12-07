@@ -1,38 +1,139 @@
 ---
-title: "Blockchains.Click vs. Jumper vs. deBridge: Comparing Cross-Chain Swap Fees"
-metaTitle: "Blockchains.Click vs. Jumper vs. deBridge"
-description: "How Blockchains.Click's flat 0.25%-per-leg fee actually compares to Jumper's route-dependent aggregator cost and deBridge's flat-fee-plus-solver-spread model."
+title: "Jumper Bridge Fees vs. deBridge vs. Blockchains.Click"
+metaTitle: "Jumper Bridge Fees vs. deBridge Compared"
+description: "Jumper bridge fees explained: how its costs compare with deBridge and Blockchains.Click, and how to read the net amount you will receive."
 date: "2026-08-11"
+updatedDate: "2026-12-07"
 category: "Guides"
 faq:
-  - question: "Does Jumper charge a platform fee?"
-    answer: "Not directly — Jumper (built on LI.FI's routing infrastructure) doesn't add its own fee on top. Your total cost is the sum of whichever underlying bridge and DEX fees the selected route uses, typically in the 0.5–1% range, plus gas on both chains."
-  - question: "How does deBridge's fee work?"
-    answer: "deBridge charges a small flat protocol fee (around $0.50 per transfer) plus a 4 bps variable fee, and a market-based solver spread that's baked into the destination amount you're quoted rather than shown as a separate line item."
-  - question: "What does Blockchains.Click charge?"
-    answer: "A flat 0.25% per leg. A same-chain swap or a direct SOL-to-destination-chain swap is one leg (0.25% total); a swap starting from an SPL token that first needs converting to SOL is two legs (0.5% total). The rate is fixed and shown before you sign — it never depends on which route gets picked."
+  - question: "Do I need the native coin to pay bridge costs?"
+    answer: "Plan on it. Gas is normally paid in the native coin of the chain you send from, and some bridge fees are charged that way too. If your whole balance is in a token such as USDC, check that you also hold enough of the native coin before you start."
+  - question: "Do I get the deBridge fee back if my order is cancelled?"
+    answer: "According to deBridge's fee documentation, the fee is refunded in full when an order is cancelled. Check the current terms on that page before you rely on it, since deBridge also notes that its protocol fees can change."
+  - question: "Does Blockchains.Click charge 0.25% on Bitcoin and Sui swaps?"
+    answer: "No. Bitcoin and Sui pairs run through ChangeNOW, a custodial exchange where you send funds to a deposit address. There is no separate Blockchains.Click platform fee on them. You pay ChangeNOW's live exchange rate plus network fees, and a minimum amount applies."
 mentions:
   - "Jumper Exchange"
   - "LI.FI"
   - "deBridge"
 ---
 
-If you've priced a cross-chain swap on more than one platform, you've probably noticed the numbers don't compare cleanly — one tool shows "0% fee," another shows a total that moves every time you requote. That's because Jumper, deBridge, and Blockchains.Click each price a swap through a genuinely different mechanism, not just a different percentage.
+Comparing a Jumper bridge quote with deBridge or Blockchains.Click is harder than lining up three percentages. Each cost can sit in a different place: a fee line, a native coin charge, gas, or the final amount. This guide shows what is published, what we could not verify, and how to compare fairly.
 
-<QuickFacts items='["Blockchains.Click: flat 0.25% per leg, shown before you sign", "Jumper: no platform fee, but the underlying route fee varies (typically 0.5–1%)", "deBridge: flat ~$0.50 fee + 4 bps + a solver spread baked into the quote", "Figures below reflect official documentation as of August 2026 — confirm current rates directly before relying on them"]' />
+<QuickFacts items='["Blockchains.Click: 0.25% platform fee per leg on Jupiter and Relay swaps, plus gas", "deBridge: 0.04% variable fee plus a fixed fee in the native coin of the source chain", "Jumper: no verified fee figure quoted here, so read your live quote", "LI.FI: 0.25% service fee on its own fee page, which does not mention Jumper", "Third-party rates can change, so confirm them before you sign"]' />
 
-## Jumper Exchange: no platform fee, but the total isn't fixed
+## What does a Jumper bridge transfer cost?
 
-Jumper is the consumer-facing app built on top of [LI.FI](https://li.fi)'s routing infrastructure — it aggregates dozens of bridges and DEXs across 60+ chains and picks a route for you. Jumper itself doesn't charge a platform fee on top of that route. The catch is that "no platform fee" isn't the same as "no fee": the total cost is whatever the selected bridge protocol and DEX(s) along that route charge, which published fee ranges put at roughly 0.5–1% of the transfer amount, plus gas on both chains. Two swaps of the same size can land at different total costs depending purely on which route Jumper's aggregator selects that moment — the quote screen shows the net output, but the fee itself isn't a fixed number you can quote from memory.
+To price a Jumper bridge transfer, look past any single percentage. Your real cost can come from four layers: any fee charged by the app, fees from the bridge or exchange on the route, network gas, and the gap between the amount quoted and the amount that lands in your wallet.
 
-## deBridge: a flat fee plus a spread, not a percentage
+The same four layers are a useful checklist for any cross-chain tool:
 
-deBridge's own fee documentation describes a different shape entirely: a small flat protocol fee (published around $0.50 per transfer, paid to deBridge's validator network) plus a 4 basis-point variable fee taken from the input token. On top of that, deBridge's DLN model works via solvers who bid to fulfill your order — the solver's margin (their "spread") is implicit in the destination amount you're quoted, not broken out as a separate fee line. In practice this can be very cheap on larger transfers (a $1,000 transfer quoted around $0.86 all-in in one published example) but the *rate* isn't something you can express as a clean percentage the way a flat-bps fee can, since the flat component matters proportionally more on small transfers and the spread moves with market conditions.
+1. **App or platform fee.** This is what the website or interface keeps for building and showing the route. It is often written as a percentage of your amount.
+2. **Bridge, protocol or exchange fee.** This pays the services that move or convert your tokens. It can be a percentage, a fixed amount, or both.
+3. **Network gas.** This pays the blockchain itself to process your transaction. It depends on the chain and on network conditions, not on which logo is on the page.
+4. **Quoted versus received.** The number you saw first and the number that arrives are worth writing down separately. A conversion between two different tokens has an exchange rate inside it, even when no line calls it a fee.
 
-## Blockchains.Click: one flat rate, quoted up front
+A quote that looks cheap on layer one can still deliver less than a quote with a visible fee. That is why the destination amount matters so much. Be careful not to count a cost twice, though. If a fee is already taken out of the amount you will receive, do not subtract it again.
 
-Blockchains.Click charges a flat 0.25% per leg — no route-dependent variance, no separate spread to account for. A same-chain swap, or a cross-chain swap starting from native SOL, is a single leg (0.25% total). A cross-chain swap starting from an SPL token that needs converting to SOL first is two legs (0.5% total, one per leg). Whichever case applies, the fee is fixed and shown in the review step before you confirm — see [how cross-chain swaps actually work](/blog/how-cross-chain-swaps-work) for the full mechanics of the two-leg model. The tradeoff for that predictability is scope: Blockchains.Click routes through Jupiter (Solana) and Relay (cross-chain), not a 60-plus-chain aggregator — if your swap is EVM-to-EVM outside Relay's supported chains, or you need a chain neither engine reaches, a broader aggregator like Jumper will cover more ground.
+If the terms source chain, destination chain and leg are new to you, start with [how cross-chain swaps work](/blog/how-cross-chain-swaps-work).
 
-## Choosing between them
+## What can you verify about Jumper and LI.FI fees?
 
-If you want to compare a fixed, published rate against what you'd actually pay elsewhere: Blockchains.Click's 0.25%-per-leg is simplest to reason about ahead of time, since it doesn't move with route selection or market conditions. Jumper is the better fit if you need its wider chain coverage and are comfortable with a total cost that varies by route. deBridge tends to be cheapest on larger transfers specifically because its fee has a flat-dollar component rather than a pure percentage. None of these numbers are fixed forever — protocol fees change, and the figures above reflect each project's own current public documentation, not a live quote — so confirm the real number on whichever platform you're about to use.
+We do not quote a Jumper fee figure here, because we did not verify one on an official Jumper page. LI.FI does publish its own: a 0.25% service fee per transaction, with volume-based commercial discounts. That page does not mention Jumper, so do not read it as Jumper's price.
+
+Do not assume that a Jumper transfer is free either. Open the cost details on your quote and check Jumper's current documentation before you sign.
+
+LI.FI's fee page is still helpful for understanding how a routed quote can be built:
+
+- Apps that integrate LI.FI can add their own fee, taken from the asset you send.
+- Bridge and exchange fees differ by provider. Some are percentages and some are fixed. LI.FI lists them in a field called `feeCosts`.
+- Some bridge fees are paid in the native asset of the chain, not in the token you are moving.
+- Gas is paid separately in the native asset and is listed under `gasCosts`.
+
+The practical lesson is that one headline rate rarely describes the whole transaction. Two routes for the same amount can use different providers, so look at the cost lines of the route you actually picked. If you change the route, read them again.
+
+## How does deBridge charge for a transfer?
+
+deBridge publishes two protocol charges: a variable fee of 4 basis points (0.04%) taken in the input token, and a fixed fee paid in the native gas coin of the source chain. Both apply together, so the effective percentage you pay depends on how much you send, not only on the headline 0.04% rate.
+
+The published fixed fee depends on where the transfer starts:
+
+- Ethereum, Base and Arbitrum: 0.001 ETH
+- Solana: 0.015 SOL
+- BNB Chain: 0.005 BNB
+- Polygon: 0.5 MATIC, using the token name shown in the deBridge documentation
+
+deBridge warns that protocol fees can change and says the fixed fee should be checked on its DLN contract. Treat the list above as a reference for planning, then confirm the live figure. Network gas is another cost to check in your wallet before you approve anything.
+
+The unit matters too. The variable part comes out of the token you send, while the fixed part is counted in the chain's native coin. If you are sending a stablecoin, you are looking at two different assets, so convert both to the same currency before adding them up.
+
+## What does Blockchains.Click charge per swap?
+
+Blockchains.Click charges a 0.25% platform fee per leg on swaps that run through Jupiter and Relay. A native coin swap between Solana and a supported EVM chain, such as SOL to ETH, is one leg. Starting from another Solana token adds a conversion leg first, for 0.5% in total, plus network gas.
+
+Jupiter handles the conversion on Solana and Relay handles the delivery between chains. The review step lists the fee legs that apply to your swap, with each rate and an approximate dollar amount based on the value arriving at the destination. You can preview a live quote without connecting a wallet.
+
+For example, an [Ethereum to Solana swap](/swap/ethereum-to-solana) from ETH into SOL is a single leg. A swap that starts with a Solana token other than SOL and ends on Ethereum has two. Checking which token you start from is the quickest way to know which rate to expect.
+
+## How do bridge fees change with transfer size?
+
+Transfer size changes the comparison. The examples below use only the published platform or protocol fees, sent from Base in ETH, and leave out gas and price differences. They show that a percentage fee scales with your amount, while a fixed coin fee takes a bigger bite from a small transfer.
+
+**Sending 0.1 ETH**
+
+- Blockchains.Click, one leg: about 0.00025 ETH (0.25%)
+- deBridge: 0.00104 ETH (about 1.04%)
+
+**Sending 1 ETH**
+
+- Blockchains.Click, one leg: about 0.0025 ETH (0.25%)
+- deBridge: 0.0014 ETH (about 0.14%)
+
+**Sending 10 ETH**
+
+- Blockchains.Click, one leg: about 0.025 ETH (0.25%)
+- deBridge: 0.005 ETH (about 0.05%)
+
+This is arithmetic on published rates, not a live quote and not a ranking. Jumper is left out because we have no verified figure for it. Other costs in each route can change which option delivers more, especially when the two amounts are close.
+
+The takeaway is simple. Run the numbers for the size you really plan to send. A small test transfer is a sensible way to check that a route works, but its percentage cost may not match what a larger transfer would pay.
+
+## How do you compare three quotes fairly?
+
+Request a quote from all three tools at the same time, for the same token pair, amount, source chain and destination chain. Then compare the net amount you would receive and the gas you would pay, not the fee percentage alone. A quote taken minutes apart, or for another route, is not comparable.
+
+Use this short routine:
+
+1. Write down the exact token you send, the exact token you want, both chains and the amount.
+2. Open the three quotes side by side and record the destination amount from each.
+3. Record gas and any native coin charge that is paid on top of the amount you send.
+4. Check whether each fee is already inside the destination amount or added to your cost.
+5. Subtract the extra costs from the value you receive, using the same price for every quote.
+6. Refresh all three if one of them expires or the market moves while you are reading.
+
+Before you confirm, check the destination address and the token contract. Make sure the website address is the one you meant to visit. A few cents saved on fees will not help if the funds go to the wrong place, and our [swap security basics](/blog/swap-security-101) cover the checks worth making.
+
+After the transfer, compare what arrived with what was quoted. Keeping that note gives you your own record for the routes you use most, which is more useful than a general claim about which bridge is cheap.
+
+## Which cross-chain tool should you check first?
+
+We do not name a universal winner. Start with a tool that supports your exact chains and tokens, then confirm the price with at least one other quote. The right choice for a small SOL transfer may differ from the right choice for a large one from Ethereum.
+
+These starting points can save time:
+
+- Moving between Solana and Base: preview a [Base to Solana swap](/swap/base-to-solana) and set it against your other quotes.
+- Moving USDC and keeping it as USDC: read our guide to the [cheapest USDC route](/blog/usdc-cross-chain-swap-cheapest-route), since a plain transfer is a different job from a swap.
+- Swapping into Bitcoin: look at the [Solana to Bitcoin swap](/swap/solana-to-bitcoin), and note that its custody model differs from a wallet-signed bridge.
+
+Whichever you choose, decide with the quote in front of you. Fee pages explain how a price is built, while the quote shows what your particular transfer is expected to deliver.
+
+<Callout href="/swap" cta="Get a live quote">
+  Preview your cross-chain swap and its fee legs before connecting a wallet.
+</Callout>
+
+## Sources
+
+These two official pages support the third-party fee details in this guide. LI.FI's page explains its own service fee and how routed quotes list costs. deBridge's page covers its variable and fixed protocol fees. Rates can change, so open both pages and your live quote before you sign any transfer.
+
+- [LI.FI documentation: fees and monetization](https://docs.li.fi/faqs/fees-monetization)
+- [deBridge documentation: fees and supported chains](https://docs.debridge.com/dln-details/overview/fees-supported-chains)
