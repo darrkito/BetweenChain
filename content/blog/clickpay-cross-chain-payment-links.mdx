@@ -1,8 +1,9 @@
 ---
-title: "ClickPay: Get Paid in Exactly What You Want, From Whatever the Payer Holds"
+title: "ClickPay Cross-Chain Payment Links: How They Work"
 metaTitle: "ClickPay: Cross-Chain Payment Links"
-description: "Cross-chain payment links — request an exact token and chain, and the payer sends whatever native currency they hold on any supported chain. How exact-output quoting makes this possible."
+description: "Cross-chain payment links with ClickPay: ask for a token and chain, the payer sends native currency from Solana or an EVM chain. Setup and safety checks."
 date: "2026-08-08"
+updatedDate: "2026-12-07"
 category: "Guides"
 chains:
   - "solana"
@@ -17,34 +18,113 @@ howTo:
     - "A payer wallet, on Solana or any supported EVM chain"
   steps:
     - name: "Create a Link"
-      text: "Open /pay/create, pick the exact token and chain you want to receive, an amount (or leave it open for any amount), and an optional label. Get a shareable /pay/[id] URL."
+      text: "Open /pay/create, pick the token and chain you want to receive, an amount (or leave it open), and an optional label. Get a shareable /pay/[id] URL."
     - name: "Share the Link"
-      text: "Send the link to whoever's paying you. They don't need to hold your requested token or be on the same chain — that's the point."
+      text: "Send the link to the person paying you. They do not need to hold your requested token or be on the same chain."
     - name: "Payer Picks Their Source and Pays"
-      text: "The payer connects whatever wallet they have (Solana or EVM), and Blockchains.Click quotes the exact amount of their native currency needed to deliver your exact request. One signature, and it's delivered."
+      text: "The payer connects a Solana or EVM wallet, reviews how much native currency the quote asks for, and signs."
 faq:
-  - question: "What can a payer pay with?"
-    answer: "Their chain's native currency — SOL on Solana, or native ETH/AVAX/MATIC/etc. on any connected EVM chain. Paying with an arbitrary SPL or ERC-20 token isn't supported yet — that needs a second quoting hop this app doesn't have wired up."
-  - question: "Can the invoice terms change after I create the link?"
-    answer: "No — the destination chain, token, and address are locked in at creation and never re-derived from anything the payer sends. That's the same MITM-prevention rule every swap on this app follows."
-  - question: "Does the payer need an account?"
-    answer: "No signup for either side — creating a link requires being signed in (so it's tied to you for management), but paying one is fully public, no account needed."
-  - question: "What if I don't specify an amount?"
-    answer: "The link becomes an open \"donation\" link — the payer picks how much to send you, still in the exact token/chain you specified."
+  - question: "Does the payer need an account to use a ClickPay link?"
+    answer: "No. Paying a link is public and needs no signup. Creating a link does require being signed in, so the link is tied to you for management."
+  - question: "What if I do not set an amount?"
+    answer: "The link works as an open donation link. The payer picks how much to send, and the destination token and chain stay the ones you chose."
+  - question: "Does ClickPay offer webhooks or custom short links?"
+    answer: "Not yet. Neither webhooks nor custom payment handles are built in the current version."
+  - question: "Can I edit a payment link after creating it?"
+    answer: "You cannot change its destination chain, token or address. If one of them is wrong, create a new link and send that one instead."
 ---
 
-Payment links usually assume the payer already holds the currency you're asking for. ClickPay drops that assumption: you request an exact token on an exact chain, and the payer sends whatever they actually hold — Blockchains.Click solves the rest.
+<QuickFacts items='["Request a token and chain, with a fixed or open amount", "Payers use native currency on Solana or a supported EVM chain", "Check the full address, chain, token and amount before sharing or paying", "Relay refunds, when they happen, are paid on the origin chain"]' />
 
-<QuickFacts items='["Request an exact token/chain/amount, or leave the amount open", "Payer pays with their native currency on Solana or any connected EVM chain — you receive exactly what you asked for", "Destination address is locked in at link creation, never re-derived from anything the payer sends", "No signup required to pay a link — only to create one"]' />
+You want to be paid in one token, and the person paying you holds another on a different chain. ClickPay is the Blockchains.Click tool for that gap. This guide shows how to set up a link, what to check first, and what can go wrong.
 
-## Why this needed no new swap engine
+## What are cross-chain payment links?
 
-The hard part of a payment link like this is "exact output" quoting — instead of "swap this much SOL," it's "figure out how much SOL delivers exactly $100 of USDC." Both engines this app already uses for cross-chain swaps happen to support this directly: Jupiter's `swapMode=ExactOut` for a same-chain Solana leg, and Relay's exact-output quote mode (`tradeType: EXACT_OUTPUT`) — already built into this app for a different feature (OpenSea NFT purchases, where the exact listing price has to be matched) — for everything else, cross-chain or same-chain EVM.
+Cross-chain payment links are shareable URLs that separate what you receive from what the payer holds. You choose the destination token, chain and address. The payer opens the link, connects a wallet on Solana or a supported EVM chain, and pays with that chain's native currency.
 
-That meant ClickPay didn't need a new execution pipeline at all. A ClickPay quote is just a normal swap quote whose destination terms come from the invoice instead of being typed by the payer — from there it runs through the exact same sign → confirm → bridge flow every swap on this app already uses.
+Picture a freelancer who wants USDC on Base while the client only has SOL. With a plain wallet address, the client would have to swap and bridge first, then send. With ClickPay, the freelancer sends a link and the conversion is quoted inside the payment itself. If bridging is new to you, read [how cross-chain swaps work](/blog/how-cross-chain-swaps-work) first.
 
-## What v1 covers
+The main difference from a normal swap is who sets the destination. In a [cross-chain swap](/swap), you choose what you want to get. In a ClickPay payment, the link already carries that choice, so the payer only decides which supported wallet and chain to pay from.
 
-Payment sources are scoped to each chain's native currency for now — native SOL, or native ETH/AVAX/MATIC/etc. on any of the EVM chains this app supports. Paying with a random SPL or ERC-20 token isn't supported yet: it would need a second exact-output hop chained backward from the first (solve how much of an arbitrary token gets you the exact SOL/ETH amount Relay needs), which isn't built yet. Webhooks and custom payment handles (like a memorable short link) aren't built either — real, scoped follow-ups, not silently dropped.
+## How to create a ClickPay link
 
-[Create your first ClickPay link](/pay/create) — it takes under a minute, and there's nothing to configure beyond the token, chain, and address you want paid to.
+Sign in, open the link builder, and choose the token and chain you want to receive. Add your receiving address, set an amount or leave it open, and include a label if it helps. You then get a link under /pay/ that you can send to anyone.
+
+1. Open the page to [create a payment link](/pay/create).
+2. Choose the destination chain and token.
+3. Enter the address that should be paid.
+4. Set the amount, or leave it open.
+5. Add an optional label, such as an invoice number or the name of the job.
+6. Copy your new link and send it.
+
+Treat the link like an invoice that could be forwarded. Send it to the person you expect to pay, over a channel you both already trust, and tell them what amount and token to expect. That gives them something to compare against when the page opens.
+
+## What to check before you share or pay a link
+
+Check four things: the full destination address, the chain, the token and the amount. Look at the middle characters of the address, not only the first and last ones, and never copy an address from your transaction history. A scammer may have planted a lookalike there.
+
+This trick is called address poisoning. As [MetaMask's support guide](https://support.metamask.com/stay-safe/protect-yourself/wallet-and-hardware/address-poisoning-scams/) explains, the scammer creates an address that matches the start and end of one you know, then sends a zero or tiny value transfer so it shows up in your history.
+
+- **If you are getting paid:** copy the address from your wallet's receive screen, then compare it in full after pasting.
+- **If you are getting paid:** confirm that the chain is the one where you want the funds to land.
+- **If you are paying:** compare the chain, token and amount with what you agreed. For a large sum, confirm the address through a second channel.
+- **If you are paying:** read how much your wallet is about to send before you sign.
+
+ClickPay locks the destination chain, token and address when the link is created and does not rebuild them from anything the payer sends. That keeps them from changing between creation and payment. It does not tell you they were right in the first place, so do not treat a link as a filter for poisoned addresses. For more habits like these, see our [swap security basics](/blog/swap-security-101).
+
+## What the payer can send from their wallet
+
+The payer sends the native currency of the chain they pay from: SOL on Solana, or the native coin such as ETH, AVAX or MATIC on a supported EVM chain. Paying with an SPL or ERC-20 token, including a stablecoin, is not supported yet.
+
+The limit comes from the quoting step. Starting from any token would need a second exact-output calculation chained backward from the first, to work out how much of that token produces the SOL or ETH the route needs. That second step is not built.
+
+If your funds sit in a token, one option is to convert some of it into the native coin with a regular swap, then return to the payment link. Remember that the network also charges gas, so do not plan to spend your balance down to the last unit.
+
+## How exact-output quoting works
+
+A normal quote starts from what you spend and tells you what arrives. An exact-output quote runs the other way: it starts from the amount requested and calculates how much the payer needs to send. ClickPay uses this so a fixed invoice does not depend on mental math.
+
+The question changes from "what do I get for this much SOL?" to "how much SOL delivers $100 of USDC?". For a same-chain Solana leg, ClickPay uses Jupiter's `swapMode=ExactOut`. For cross-chain payments and same-chain EVM payments, it uses Relay's exact-output mode, `tradeType: EXACT_OUTPUT`.
+
+There is no separate payment pipeline behind this. A ClickPay quote is a swap quote whose destination terms come from the invoice, and it follows the same sign, confirm and bridge flow as other swaps on the site. A link does not mean every token pair has a route, so test an unusual request before a deadline depends on it.
+
+## What a cross-chain payment costs
+
+Blockchains.Click's default platform fee is 0.25% for a Jupiter leg on Solana and 0.25% for a Relay leg, with network gas on top. A ClickPay quote runs on these same engines, so look closely at the amount the payment page asks you to send.
+
+Rates move, so the native currency needed for the same request can differ from one moment to the next. Ask the payer to rely on the live quote at the time of payment instead of a number either of you worked out earlier.
+
+## What happens if a cross-chain payment fails
+
+When a Relay swap or bridge does not complete, Relay's refund is paid on the origin chain, not the destination. It goes to the refundTo address set in the quote, or to the user address if none was set. Do not treat a refunded attempt as a paid invoice.
+
+[Relay's refund documentation](https://docs.relay.link/references/api/api_core_concepts/refunds) lists failure causes that include:
+
+- A reverted transaction.
+- A deposit from a different wallet than the one that received the quote.
+- A deposit smaller than the requested amount.
+- An outage on the destination chain.
+- High slippage after the quote is regenerated.
+
+Relay tries to return the currency that was sent. If a swap already happened on the origin chain, the refund is the amount the deposit received after that swap, which may not be the original token.
+
+Gas for the refund is taken out of the returned amount, and if the balance cannot cover that gas, nothing is sent. An invalid refund address, a failed screening check or other execution errors can also stop an automatic refund. On refunded requests, Relay does not keep platform or app fees.
+
+These rules cover Relay routes only, not a same-chain Solana swap through Jupiter. If a payment looks stuck, check its [real bridge status](/blog/stall-transparency-real-bridge-status) and the transaction itself before anyone pays a second time.
+
+## When a payment link is the right tool
+
+Use a payment link when you know what you want to receive and do not want the payer to plan the route. Freelance invoices, shared costs between friends and open donations are natural examples. If you are only moving your own funds, a regular swap is simpler.
+
+Moving your own ETH to Solana, for example, needs no invoice: go straight to [Ethereum to Solana](/swap/ethereum-to-solana). A link is also the wrong fit if the payer can only send a token, or only has a wallet outside Solana and the supported EVM chains.
+
+<Callout href="/pay/create" cta="Create a payment link">
+  Pick your token, chain and address, then send one link to the person paying you.
+</Callout>
+
+## Sources
+
+The ClickPay behavior described above comes from the product itself. The two external references below cover things outside it: how Relay handles refunds on its routes, and how address poisoning works. Open them for the current wording, since third-party documentation can change after this guide was last updated.
+
+- [Relay: Refunds](https://docs.relay.link/references/api/api_core_concepts/refunds)
+- [MetaMask Support: Address poisoning scams](https://support.metamask.com/stay-safe/protect-yourself/wallet-and-hardware/address-poisoning-scams/)
