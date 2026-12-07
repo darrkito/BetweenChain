@@ -1,29 +1,95 @@
 ---
-title: "Route Auditor: See Real Price Impact and ETA Before You Sign"
-metaTitle: "Route Auditor: Real Price Impact and ETA"
-description: "Expand 'Route details' on any quote to see the real price impact, estimated time, and which DEX actually filled your swap — no synthetic score, just the real numbers both engines already return."
+title: "Swap Quotes: Check Price Impact and ETA Before You Sign"
+metaTitle: "Swap Quotes: Price Impact and ETA Check"
+description: "Read swap quotes before you sign: how Route Auditor shows price impact, estimated time and the DEX filling your trade, plus what slippage means."
 date: "2026-08-09"
+updatedDate: "2026-12-07"
 category: "Guides"
 mentions: ["Route Auditor"]
 faq:
-  - question: "Is this a new backend integration?"
-    answer: "No — Relay and Jupiter's quote responses (already fetched for every swap preview on this app) already include this data. It was previously fetched and discarded; Route Auditor just surfaces it."
-  - question: "What's the confidence score based on?"
-    answer: "There isn't one. A single fabricated score would imply more certainty than any real data supports. This shows the real price impact percentage and real estimated time directly instead."
-  - question: "Which DEXs does this cover?"
-    answer: "Whichever ones actually filled your specific quote — shown by name (e.g. \"kyberswap\", \"HumidiFi\"), not a fixed list. It changes per quote based on what the routing engines actually picked."
+  - question: "Do I need to connect a wallet to see a swap quote?"
+    answer: "No. You can preview a live quote without connecting anything. A wallet on the source chain comes into play when you decide to sign the swap."
+  - question: "Does Route Auditor give a confidence score?"
+    answer: "No. A single score such as 99.4% would suggest more certainty than the underlying data supports, so you get the numbers themselves and make the judgment."
+  - question: "Can I change the destination address after getting a quote?"
+    answer: "No. The destination address is locked in at quote time. If you spot a mistake, do not sign. Start again and request a new quote with the correct address."
+  - question: "Where does the Route Auditor data come from?"
+    answer: "It comes from the Jupiter and Relay quote responses already fetched for your swap preview. Route Auditor surfaces those details so you can read them."
 ---
 
-Most cross-chain swap interfaces show you a single number and ask you to trust it. Route Auditor shows the real numbers behind it.
+Swap quotes are easy to skim. You see the amount on the other side and reach for the button. Route Auditor adds the context underneath. Open "Route details" on a swap preview and you can read the price impact, the estimated time and the venue filling your trade before your wallet asks for a signature. This guide explains how to use each one.
 
-<QuickFacts items='["Real price impact percentage, pulled directly from the same quote already fetched for every swap preview", "Real estimated time to completion, in seconds — not a guess", "Shows which specific DEX/pool actually filled the trade, by name", "No fabricated confidence score — real numbers only"]' />
+<QuickFacts items='["Price impact percentage from the quote behind your swap preview", "Estimated time to completion, shown in seconds", "The name of the DEX or pool filling each leg", "Platform fee of 0.25% per leg, listed in the review step", "No made-up confidence score"]' />
 
-## What it shows
+## What Route details shows on swap quotes
 
-Click "Route details" on any swap preview and see exactly what both routing engines already know about your specific trade: the real price impact percentage (broken out by Relay and Jupiter's own impact calculations), a real estimated time to completion in seconds, and which actual DEX or liquidity pool is filling each leg of the route — not a generic "via DEX aggregator" label, the real name.
+Route details shows three things about your specific trade: the price impact percentage, broken out by Relay and Jupiter's own impact calculations, an estimated time to completion in seconds, and the name of the DEX or liquidity pool filling each leg. Click it on a swap preview to open the panel.
 
-## Why no confidence score
+On Blockchains.Click, Jupiter handles swaps on Solana and Relay handles movement between chains. A leg is one step of that route, so a trade can have one leg or more than one. A swap that starts with native SOL and ends with the native token of another chain is a single Relay leg. Starting with a different Solana token adds a Jupiter conversion first.
 
-A single number like "99.4% confidence" sounds precise, but neither Relay nor Jupiter's public APIs expose anything resembling a calculated confidence metric — inventing one would just be marketing dressed up as data. The real, honest version of this feature is simpler: show the actual price impact and actual time estimate, and let you judge for yourself.
+The venue label is the actual name, such as kyberswap or HumidiFi, instead of a generic "via aggregator" note. It is not a fixed list. It changes from quote to quote with what the routing engines pick, so a name you saw yesterday may not be the one filling your trade today.
 
-[Try a cross-chain swap](/swap) and expand "Route details" on the quote.
+Bitcoin and Sui pairs, such as [Solana to Bitcoin](/swap/solana-to-bitcoin), work differently. They run through ChangeNOW, an exchange where you send funds to a deposit address that ChangeNOW controls. The Jupiter and Relay details in this guide do not describe that flow.
+
+## Price impact vs slippage in swap quotes
+
+Price impact is a figure the quote already reports for your trade. Slippage tolerance is something else: a protective limit on how far the final result may fall below the estimate. Read price impact as information about this particular route, and slippage tolerance as the boundary around what you will accept.
+
+Slippage tolerance is usually written in basis points. One hundred basis points equal 1%, so 50 basis points equal 0.5%. Jupiter's Metis quote API documents a `slippageBps` setting with 50 as its default. Jupiter also says this API is no longer actively maintained and that Swap V2 replaces it, so treat that default as a detail of one API version, not a rule for every swap.
+
+Relay's quote API has a matching setting called `slippageTolerance`, also in basis points. If an app leaves it out, Relay calculates a value automatically. Relay's documentation says this is meant to avoid front-running, which is when someone else trades ahead of you to profit from your order.
+
+In practice, look at price impact first. If the percentage is larger than you expected, try a different amount or token, request a new quote and compare the two. Compare the percentages as well as the outputs, because outputs from different trade sizes do not tell you much side by side. There is no single safe number that fits every trade, and the decision to accept a quote is yours.
+
+## Estimated output and the minimum you accept
+
+A quote's output amount is an estimate, and the minimum accepted amount is the floor after slippage tolerance. In Jupiter's Metis quote API these are called `outAmount` and `otherAmountThreshold`. The first already subtracts AMM and platform fees but ignores slippage. The second applies the tolerance to it.
+
+Here is a simple example with made-up round numbers. Say a quote estimates 100 tokens out and the tolerance is 50 basis points. The floor is 99.5 tokens. The estimate tells you what the route expects to deliver. The floor tells you the lowest result that still counts as acceptable under that setting.
+
+If your wallet or swap screen shows a "minimum received" figure, read it next to the estimate. Ask yourself whether you would still be happy with the lower number. This matters most when you need a precise amount on the other side, for example to cover a payment. In that case, plan around the floor and not the headline figure.
+
+## What the ETA on a quote means
+
+The ETA is an estimate of time to completion, shown in seconds in Route details. It is not a guarantee. Timing depends on network conditions on both chains, and Blockchains.Click does not promise a fixed delivery time. Use it to set expectations and to notice when a swap is running longer than expected.
+
+Seconds are quick to convert: 90 seconds is a minute and a half. If you are swapping ahead of a deadline, such as an NFT mint or a bill, leave yourself a margin instead of counting on the estimate to the second.
+
+For pairs such as [Solana to Ethereum](/swap/solana-to-ethereum) or [Ethereum to Solana](/swap/ethereum-to-solana), you do not have to start a separate bridging step by hand. Once you sign, delivery happens automatically. For the bigger picture, read [how cross-chain swaps work](/blog/how-cross-chain-swaps-work).
+
+## If the price moves or a route stalls
+
+In Jupiter's quote API, an ExactIn swap on Solana fails if the output would drop below the minimum threshold. For cross-chain requests, Relay's quote API supports a time limit: if a request with that limit is not completed in time, the documentation says it is refunded instead of executed.
+
+ExactIn means you fix the amount going in, while the amount coming out can vary. A failed transaction in this case is the slippage limit doing its job. Before trying again, request a fresh quote and read the new numbers instead of reusing the old ones in your head.
+
+Relay calls its time limit `ttl`, counted in seconds from the moment the quote is generated. It is an option in Relay's API, so do not assume every request carries one. Also do not assume that a refund covers every kind of problem or that it arrives instantly.
+
+If a swap looks stuck, check its status before you send a second one. Our post on [real bridge status](/blog/stall-transparency-real-bridge-status) covers that side of the process.
+
+## Fees to check on the review step
+
+The platform fee is 0.25% per leg, and the review step lists the fee legs that apply to your swap. A native token swap such as SOL to ETH is one leg. Selling a different Solana token adds a conversion leg before bridging. Network gas is separate.
+
+When both legs carry the fee, the platform total is 0.5%. Do not read the price impact percentage as the platform fee. They are different numbers that answer different questions: one describes the route, the other is what the platform charges.
+
+ChangeNOW pairs follow their own model. There is no separate Blockchains.Click platform fee on them. You pay ChangeNOW's live exchange rate, shown in the quote before you send anything, plus each network's transaction fee.
+
+## Safety checks for your swap quote
+
+Numbers are only half the check. Before signing, confirm that both tokens and both chains are the ones you meant, compare the destination address with the one you intend to use, and read what your wallet is asking you to approve. If anything looks unfamiliar, stop and start over.
+
+Compare the whole address, not only the first and last few characters. On Jupiter and Relay routes, the destination can be your own wallet or another address you type in, and it does not need to be connected. That flexibility is useful, and it also means a wrong paste deserves a second look.
+
+For more habits worth keeping, see [swap security basics](/blog/swap-security-101). If a token or contract is new to you, the [Burner Shield risk check](/burner-shield) is another place to look before you approve anything. When your checks are done, open the [cross-chain swap page](/swap), pick your pair and expand "Route details".
+
+<Callout href="/swap" cta="Get a swap quote">
+  Preview your pair and read the route before you decide whether to sign.
+</Callout>
+
+## Sources
+
+These primary sources back the third-party details in this guide about Jupiter and Relay quote fields. Open them if you want the exact field names and current wording, since provider documentation can change over time. Statements about what Blockchains.Click shows or charges come from the product itself, not from these two pages.
+
+- [Jupiter Developers: Swap quote API reference](https://developers.jup.ag/docs/api-reference/swap/quote)
+- [Relay Docs: Get Quote API reference](https://docs.relay.link/references/api/get-quote-v2)
