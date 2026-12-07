@@ -1,42 +1,128 @@
 ---
-title: "Trigger Orders: Órdenes Límite y DCA en Solana Que se Ejecutan Aunque Estés Desconectado"
-metaTitle: "Trigger Orders: Límite y DCA en Solana"
-description: "Define un precio objetivo o un calendario de compras recurrentes y olvídate — el propio programa on-chain de Jupiter y su red de keepers ejecutan la orden, sin custodia, incluso si nunca vuelves a conectarte."
+title: "Órdenes límite en Solana y DCA que corren sin conexión"
+metaTitle: "Órdenes límite en Solana y DCA: cómo funcionan"
+description: "Órdenes límite en Solana y DCA: define un precio o un calendario, qué pasa sin conexión, dónde quedan tus fondos y cómo cancelar."
 date: "2026-08-25"
+updatedDate: "2026-12-07"
 category: "Guías"
 chains:
   - "solana"
 mentions: ["Trigger Orders", "Jupiter"]
+howTo:
+  summary: "Crea una orden límite en Solana o un calendario DCA recurrente."
+  tools:
+    - "Una wallet de Solana conectada"
+  steps:
+    - name: "Elige Limit Order o DCA"
+      text: "Abre /orders y elige entre una orden límite activada por precio o un calendario DCA recurrente."
+    - name: "Define tus condiciones"
+      text: "Para una orden límite: la cantidad a vender y tu precio de activación. Para DCA: tu presupuesto total, cuántos ciclos y cada cuánto. Si quieres, agrega un destino cross-chain."
+    - name: "Revisa y firma"
+      text: "Revisa las condiciones y confirma la transacción en tu wallet para depositar los tokens de la orden."
 faq:
-  - question: "¿Quién ejecuta la orden — necesito dejar esta pestaña abierta?"
-    answer: "No. El propio programa on-chain de Jupiter y su red de keepers vigilan el mercado y ejecutan la orden en cuanto se cumple tu condición — completamente independiente de si estás conectado o no, igual que dejar una orden límite en un exchange centralizado."
-  - question: "¿Esto es custodial — Blockchains.Click o Jupiter tienen mis fondos?"
-    answer: "No. Tus tokens quedan en una cuenta de depósito (una PDA) propiedad del programa de Jupiter desde el momento en que firmas hasta que la orden se ejecuta o la cancelas — ni esta app ni el equipo de Jupiter pueden moverlos de forma arbitraria."
-  - question: "¿Cuál es el mínimo para una orden DCA?"
-    answer: "Cada ciclo individual debe valer al menos $50 — un mínimo real impuesto por la propia API de Jupiter, no un límite de Blockchains.Click."
-  - question: "¿Esto puede entregar a una wallet en otra cadena de forma automática?"
-    answer: "Todavía no de forma totalmente automática. Las Trigger Orders se ejecutan hacia un token de Solana; si defines un destino cross-chain, Blockchains.Click muestra un paso de \"Entregar ahora\" de un solo clic una vez que la orden se ejecuta — real y sin custodia, solo un clic extra en lugar de ser completamente desatendido, ya que un bridging automático sin nadie presente para firmar requeriría que esta app guardara una llave de firma delegada."
-  - question: "¿Puedo cancelar una orden antes de que se ejecute?"
-    answer: "Sí, en cualquier momento — cancelar también solo necesita una firma de wallet, sin comisión más allá del gas de la red."
+  - question: "¿Cuál es el mínimo para una orden límite o DCA en Jupiter?"
+    answer: "La documentación de Trigger V2 de Jupiter indica un mínimo equivalente a 10 USD para órdenes de precio y, para DCA, al menos 10 USD por ronda con 2 o más rondas. Otras versiones de la API pueden tener reglas distintas, así que cuenta el límite que se aplique al crear tu orden."
+  - question: "¿Puedo crear estas órdenes solo con una wallet EVM?"
+    answer: "No. Para crear la orden necesitas una wallet de Solana conectada. Si tus fondos están en otra cadena, muévelos primero a Solana y después crea la orden."
+  - question: "¿Un calendario DCA reduce el riesgo o mejora el rendimiento?"
+    answer: "No cuentes con ninguna de las dos cosas. Un calendario solo automatiza cuándo se compra. El token puede subir o bajar, y esta guía no es asesoría de inversión."
 ---
 
-Vigilar una gráfica de precio para agarrar un objetivo, o comprar manualmente la misma cantidad cada semana, no escala. Las Trigger Orders te dejan definir la condición una vez y olvidarte — la orden se ejecuta estés o no presente para verla.
+Vigilar una gráfica para atrapar un precio, o comprar a mano la misma cantidad cada semana, exige una atención que quizá no tienes. Esta guía explica cómo funcionan las órdenes límite y las órdenes DCA recurrentes en Blockchains.Click, qué sigue funcionando cuando cierras la pestaña y qué revisar antes de que tus tokens salgan de tu wallet.
 
-- Dos tipos de orden: órdenes de precio/límite y calendarios DCA recurrentes.
-- Construido sobre las propias APIs reales de Trigger y Recurring de Jupiter — sin custodia, ejecutadas por la propia red de keepers de Jupiter.
-- Esta app no corre ningún bot ni servidor vigilando precios en tu nombre — el programa on-chain de Jupiter hace eso por completo.
-- El mínimo de DCA es $50 por ciclo individual, un piso real impuesto por la propia API de Jupiter.
+- Dos tipos de orden: órdenes límite activadas por precio y calendarios DCA recurrentes.
+- Construidas sobre las APIs de órdenes de Jupiter y creadas con una wallet de Solana.
+- La entrega en otra cadena es un paso aparte que tú firmas.
 
-## Por qué esto puede ser completamente desatendido
+## ¿Qué son las órdenes límite en Solana y el DCA?
 
-La parte más difícil de cualquier orden de "configúralo y olvídalo" es quién vigila el mercado y jala el gatillo cuando no estás presente. Las Trigger Orders no necesitan que Blockchains.Click corra esa infraestructura: crear una orden deposita tus tokens en una cuenta de depósito real, on-chain, propiedad del propio programa de órdenes límite/DCA de Jupiter, y la propia red de keepers de Jupiter es la que realmente ejecuta la orden en cuanto se cumple tu condición de precio o calendario. Tus fondos nunca están en una wallet que esta app o el equipo de Jupiter controle directamente — se quedan en esa cuenta del programa desde el momento en que firmas hasta que se ejecuta o la cancelas.
+Las órdenes límite en Solana son swaps que esperan el precio que tú eliges. Las órdenes DCA dividen un presupuesto total en compras más pequeñas según un calendario. Ambas se crean una vez con tu wallet y Jupiter las gestiona sin que estés frente a la pantalla. En Blockchains.Click se configuran en la [página de órdenes](/orders).
 
-## Órdenes límite vs. DCA
+La diferencia está en el disparador. Una **orden límite** reacciona al precio: indicas la cantidad a vender y el nivel que debe iniciar el swap. Si el mercado nunca llega ahí, la condición no se cumple.
 
-Una **orden límite** vende una cantidad fija de un token por al menos una cantidad objetivo de otro — el equivalente real, on-chain, de una orden límite en un exchange centralizado, que se ejecuta en cuanto el mercado llega a tu precio. Una **orden DCA** divide un presupuesto total en compras iguales espaciadas en el tiempo (por ejemplo, $500 divididos en 10 compras, una cada 24 horas) — útil para promediar tu entrada a una posición sin tratar de acertar el momento exacto del mercado en cada compra individual. Jupiter impone un mínimo real de $50 por ciclo en las órdenes DCA.
+Una **orden DCA** (dollar-cost averaging, o compra promediada) reacciona al tiempo: indicas un presupuesto total, el número de ciclos y el intervalo entre ellos. Por ejemplo, un presupuesto de 500 dólares dividido en 10 ciclos significa 50 dólares por compra, una cada 24 horas si ese es el intervalo que eliges.
 
-## Entregar en otra cadena
+Una orden límite es una sola decisión sobre un nivel. Un calendario DCA es una rutina. Ninguna te dice si vale la pena comprar o vender un token.
 
-Las Trigger Orders se ejecutan hacia un token nativo de Solana — ahí es donde vive el programa de Jupiter. Si quieres el resultado en otro lugar (digamos, ETH en Base), define un destino de entrega al crear la orden: una vez que se ejecuta, `/orders` muestra una tarjeta de "Entregar ahora" de un solo clic que corre el flujo normal de swap cross-chain contra tu saldo real y actual después de la ejecución. No es totalmente automático — completar ese último paso con cero clics requeriría que esta app guardara una llave de firma en tu nombre mientras no estás presente, algo que deliberadamente no hace.
+## ¿Cómo se crea una orden límite o DCA en Solana?
 
-[Configura tu primera orden](/orders) — conecta una wallet de Solana y elige un precio objetivo o un calendario recurrente.
+Abre la página de órdenes, conecta una wallet de Solana y elige Limit Order o DCA. Define las condiciones: cantidad y precio de activación para la orden límite, o presupuesto total, número de ciclos y frecuencia para DCA. Si quieres, agrega un destino cross-chain, revisa todo y firma la transacción.
+
+1. **Elige el tipo de orden.** Decide si tu instrucción depende de un precio o de un calendario.
+2. **Elige los tokens.** Selecciona qué vas a gastar y qué quieres recibir.
+3. **Escribe las condiciones.** El precio de activación, o el presupuesto y el calendario.
+4. **Define la entrega si la necesitas.** Déjala vacía para conservar el resultado en Solana.
+5. **Firma.** Aprueba la transacción solo cuando el resumen coincida con tu plan.
+
+Lee los números con calma antes de confirmar. Un dígito mal puesto en el precio de activación describe una orden muy distinta, y la orden actuará según lo que escribiste, no según lo que querías decir.
+
+## ¿Qué sigue funcionando cuando no tienes conexión?
+
+Jupiter vigila tu condición y ejecuta el swap, así que puedes cerrar la pestaña, apagar la computadora o guardar el teléfono. Blockchains.Click no corre un bot propio que vigile precios para tu orden. Sin conexión significa que tu dispositivo no necesita estar conectado para que Jupiter actúe.
+
+Compáralo con un recordatorio en tu calendario. El recordatorio todavía necesita que estés atento, abras la wallet y hagas el swap. Aquí la orden se queda con Jupiter después de crearla, y su red de keepers, un conjunto de ejecutores automáticos, realiza la operación cuando se cumple la condición.
+
+Que funcione sin ti no significa que el resultado sea seguro. Una orden puede esperar mucho tiempo o no alcanzar nunca su condición. Revísala de vez en cuando, para que un nivel de precio antiguo no siga activo cuando tu plan ya cambió.
+
+## ¿Dónde están tus fondos con una orden abierta?
+
+Ya no puedes gastarlos desde tu wallet. Al crear una orden, los tokens comprometidos se depositan en el sistema de órdenes de Jupiter y se quedan ahí hasta una ejecución o una cancelación. Considera que confías esos tokens a Jupiter mientras la orden exista y compromete solo lo que aceptes dejar ahí.
+
+El diseño exacto de la custodia depende de la versión de la API de Jupiter que procese la orden. La documentación para desarrolladores de Trigger V2 describe una bóveda custodial gestionada por Privy. Hay una bóveda por wallet, compartida entre las órdenes de esa wallet.
+
+Por eso, no des por hecho que una orden abierta es sin custodia. Lee lo que muestra tu wallet antes de aprobar, incluidos los tokens que se mueven. Si la custodia es decisiva para ti, lee la documentación vigente de Jupiter antes de crear la orden.
+
+## ¿Qué precio activa la orden y cuánto recibes?
+
+Tu precio de activación es la condición que inicia el swap, no la garantía de un resultado exacto. El mercado se mueve entre el momento en que se alcanza el nivel y el momento en que se completa el swap, y la liquidez puede ser escasa. La cantidad recibida puede variar.
+
+La documentación de Trigger V2 de Jupiter es precisa en este punto. El disparo se evalúa sobre el precio del token en dólares estadounidenses, no sobre la tasa de cambio del par que operas. Cuando se cumple la condición, el swap ocurre a la tasa de mercado disponible en ese momento. Puede haber ejecuciones parciales y la cantidad que recibes no está garantizada.
+
+Esto importa cuando vendes un token volátil por otro. El token que vigilas puede tocar su nivel en dólares mientras el token que compras también se movió, así que el resultado en unidades quizá no coincida con lo que imaginabas. Para más contexto, consulta nuestra guía sobre [cómo leer cotizaciones](/blog/route-auditor-transparent-swap-quotes) (en inglés).
+
+## ¿Qué pasa si una orden falla, vence o se cancela?
+
+Depende del tipo de orden, pero una regla es simple: cancelar solo afecta lo que todavía no se ha ejecutado. Una compra o venta ya realizada no se deshace. Puedes cancelar una orden abierta, cuenta con aprobar ese paso en tu wallet y revisa tus saldos después.
+
+En DCA, la página de ayuda de órdenes recurrentes de Jupiter indica que una compra que falla, por ejemplo por liquidez, congestión de la red o un precio fuera del límite de slippage, se vuelve a intentar en el siguiente intervalo. No puedes pausar un calendario. Lo cancelas y creas uno nuevo, y los fondos restantes vuelven a tu wallet.
+
+En las órdenes de precio, la documentación de Trigger V2 señala que los tokens restantes regresan a tu wallet cuando la orden vence. Retirar fondos de una orden abierta requiere tres acciones: iniciar el retiro, firmarlo y confirmarlo. Completa las tres y verifica que los tokens llegaron.
+
+## Orden límite o DCA: ¿cuál sirve para tu tarea?
+
+Elige una orden límite cuando tu instrucción dependa de un nivel de precio, y una orden DCA cuando dependa de un calendario. Se trata de cómo quieres que corra un swap, no de qué método gana más. Ningún tipo de orden predice hacia dónde irá un token.
+
+- **Tienes un nivel en mente.** Solo quieres vender si el token llega al precio que elegiste. Eso apunta a una orden límite.
+- **Quieres una compra repetida.** Quieres la misma cantidad a intervalos fijos durante un número definido de ciclos. Eso apunta a DCA.
+- **Quieres hacer el swap ahora.** Ninguna sirve. Usa un [swap de tokens](/swap) normal y revisa la cotización en vivo.
+
+Un hábito práctico para ambas: anota por qué creaste la orden y cuándo volverás a mirarla.
+
+## ¿Se pueden entregar los tokens en otra cadena?
+
+Sí, con un paso extra. Las órdenes se ejecutan hacia un token de Solana. Si defines un destino de entrega al crear la orden, la página de órdenes muestra una tarjeta Entregar ahora tras la ejecución. Al hacer clic inicia el swap cross-chain normal, que tú firmas.
+
+Supón que quieres el resultado como ETH en Base. La entrega usa tu saldo actual después de la ejecución y funciona como un [swap de Solana a Base](/swap/solana-to-base): recibes una cotización y la dirección de destino queda fijada en ese momento. Completar esto sin ningún clic exigiría que la app guardara una llave de firma por ti mientras no estás, algo que no hace.
+
+La entrega es un swap aparte con sus propios costos. La comisión de plataforma configurada por defecto en este sitio es 0.25% por tramo de swap, más el gas de la red. Usa el paso de revisión para ver qué tramos de comisión aplican. Si no conoces los puentes entre cadenas, lee [qué es un swap cross-chain](/es/blog/que-es-un-swap-cross-chain) antes de definir un destino.
+
+## ¿Qué debes revisar antes de firmar una orden?
+
+Revisa el tipo de orden, los tokens, las cantidades, el precio de activación o el calendario y el destino de entrega, si hay uno. Luego lee la solicitud de tu wallet. Confirma que puedes dejar esos tokens comprometidos, guarda algo de SOL para comisiones de red y decide cuándo revisarás la orden.
+
+- Confirma que estás en la dirección real de Blockchains.Click antes de conectar.
+- Compara la dirección del token con la fuente oficial del proyecto, no solo su nombre o logotipo.
+- Revisa otra vez el punto decimal de tu precio de activación.
+- En DCA, multiplica la cantidad por ciclo por el número de ciclos y compárala con tu presupuesto.
+- Si entregas en una cadena EVM, acostúmbrate a [revisar las aprobaciones de tokens](/es/blog/revocar-aprobaciones-tokens-seguridad-crypto) en esa wallet.
+
+<Callout href="/orders" cta="Configura tu primera orden">
+  Conecta una wallet de Solana y elige un precio objetivo o un calendario recurrente.
+</Callout>
+
+## Fuentes
+
+Estas son las dos páginas de Jupiter que respaldan los detalles de las órdenes en esta guía. La documentación para desarrolladores trata las órdenes de precio Trigger y la de usuario trata las órdenes recurrentes. Consulta la versión vigente de cada una antes de comprometer fondos, porque las reglas pueden cambiar.
+
+- [Documentación para desarrolladores de Jupiter: Trigger](https://developers.jup.ag/docs/trigger)
+- [Documentación de usuario de Jupiter: órdenes recurrentes](https://docs.jup.ag/user-docs/trade/spot/recurring-orders)

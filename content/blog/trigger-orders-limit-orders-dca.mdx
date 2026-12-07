@@ -1,51 +1,126 @@
 ---
-title: "Trigger Orders: Solana Limit Orders and DCA That Fill While You're Offline"
-metaTitle: "Trigger Orders: Solana Limit Orders and DCA"
-description: "Set a price target or a recurring buy schedule and walk away — Jupiter's own on-chain program and keeper network execute the fill, non-custodially, even if you never come back."
+title: "Solana Limit Orders and DCA That Run While You're Offline"
+metaTitle: "Solana Limit Orders and DCA: How They Work"
+description: "Solana limit orders and DCA explained: set a price or a schedule, what happens while you are offline, where funds sit, and how to cancel."
 date: "2026-08-08"
+updatedDate: "2026-12-07"
 category: "Guides"
 chains:
   - "solana"
 mentions: ["Trigger Orders", "Jupiter"]
 howTo:
-  summary: "Set a Solana limit order or a recurring DCA schedule in under a minute."
-  totalTime: "PT2M"
+  summary: "Set a Solana limit order or a recurring DCA schedule."
   tools:
     - "A connected Solana wallet"
   steps:
     - name: "Pick Limit Order or DCA"
-      text: "Open /orders and choose between a one-time price-triggered limit order or a recurring DCA schedule."
+      text: "Open /orders and choose between a price-triggered limit order or a recurring DCA schedule."
     - name: "Set Your Terms"
-      text: "For a limit order: the amount to sell and your trigger price. For DCA: your total budget, how many cycles, and how often. Optionally add a one-click cross-chain delivery target."
-    - name: "Sign Once"
-      text: "Confirm the transaction in your wallet — this deposits your tokens into Jupiter's own on-chain escrow. From here, no further action is needed until it fills or you cancel."
+      text: "For a limit order: the amount to sell and your trigger price. For DCA: your total budget, how many cycles, and how often. Optionally add a cross-chain delivery target."
+    - name: "Review and Sign"
+      text: "Check the terms, then confirm the transaction in your wallet to deposit the tokens for the order."
 faq:
-  - question: "Who executes the order — do I need to keep this tab open?"
-    answer: "No. Jupiter's own on-chain program and its own keeper network watch the market and execute the fill whenever your condition is met — completely independent of whether you're online, same as leaving a limit order on a centralized exchange."
-  - question: "Is this custodial — does Blockchains.Click or Jupiter hold my funds?"
-    answer: "No. Your tokens sit in a Jupiter-program-owned escrow account (a PDA) from the moment you sign until the order fills or you cancel — neither this app nor Jupiter's team can move them arbitrarily."
-  - question: "What's the minimum for a DCA order?"
-    answer: "Each individual cycle must be worth at least $50 — a real floor enforced by Jupiter's own API, not a Blockchains.Click limit."
-  - question: "Can this deliver to a wallet on a different chain automatically?"
-    answer: "Not fully automatically yet. Trigger Orders fill into a Solana token; if you set a cross-chain delivery target, Blockchains.Click shows a one-click \"Deliver now\" step once the order fills — real and non-custodial, just one extra click rather than fully unattended, since automatic bridging with nobody present to sign would require this app to hold a delegated signing key."
-  - question: "Can I cancel an order before it fills?"
-    answer: "Yes, any time — cancelling also just needs one wallet signature, no fee beyond network gas."
+  - question: "What is the minimum for a limit order or DCA on Jupiter?"
+    answer: "Jupiter's Trigger V2 docs list a minimum worth 10 USD for price orders, and for DCA at least 10 USD per round with 2 or more rounds. Other API versions can have different rules, so the limit applied when you create your order is the one that counts."
+  - question: "Can I create these orders with only an EVM wallet?"
+    answer: "No. The order setup needs a connected Solana wallet. If your funds sit on another chain, move them to Solana first, then create the order."
+  - question: "Does a DCA schedule reduce risk or improve returns?"
+    answer: "Do not count on either. A schedule only automates when buys happen. The token can still rise or fall, and this guide is not investment advice."
 ---
 
-Watching a price chart to catch a target, or manually buying the same amount every week, doesn't scale. Trigger Orders let you set the condition once and walk away — the fill happens whether or not you're around to see it.
+Watching a chart to catch one price, or buying the same amount by hand every week, takes attention you may not have. This guide explains how limit orders and recurring DCA orders work on Blockchains.Click, what keeps running after you close the tab, and what to check before your tokens leave your wallet.
 
-<QuickFacts items='["Two order types: price/limit orders and recurring DCA schedules", "Built on Jupiter’s own real Trigger and Recurring APIs — non-custodial, executed by Jupiter’s own keeper network", "This app runs no bot or server watching prices on your behalf — Jupiter’s on-chain program does that entirely", "DCA minimum is $50 per individual cycle, a real floor enforced by Jupiter’s own API"]' />
+<QuickFacts items='["Two order types: price-triggered limit orders and recurring DCA schedules", "Built on Jupiter order APIs and created with a Solana wallet", "Delivery to another chain is a separate step that you sign"]' />
 
-## Why this can be fully unattended
+## What are Solana limit orders and DCA orders?
 
-The hardest part of any "set it and forget it" order is who watches the market and pulls the trigger when you're not around. Trigger Orders don't need Blockchains.Click to run that infrastructure: creating an order deposits your tokens into a real, on-chain escrow account owned by Jupiter's own limit-order/DCA program, and Jupiter's own keeper network is what actually executes the fill once your price or schedule condition is met. Your funds are never in a wallet this app or Jupiter's team controls directly — they sit in that program-owned account from the moment you sign until it fills or you cancel.
+Solana limit orders are swaps that wait for a price you choose. DCA orders split a total budget into smaller buys that run on a schedule. Both are created once with your wallet, then handled by Jupiter without you sitting at the screen. On Blockchains.Click, you set up either one on the [Solana orders page](/orders).
 
-## Limit orders vs. DCA
+The difference is the trigger. A **limit order** reacts to price: you name the amount to sell and the level that should start the swap. If the market never gets there, the condition is not met.
 
-A **limit order** sells a fixed amount of one token for at least a target amount of another — a real, on-chain equivalent of a limit order on a centralized exchange, filled whenever the market reaches your price. A **DCA order** splits a total budget into equal buys spaced out over time (e.g. $500 split into 10 buys, one every 24 hours) — useful for averaging into a position without timing the market on every individual buy. Jupiter enforces a real $50-per-cycle minimum on DCA orders.
+A **DCA order**, short for dollar-cost averaging, reacts to time: you name a total budget, the number of cycles, and the gap between them. For example, a 500 dollar budget split into 10 cycles means 50 dollars per buy, one every 24 hours if that is the interval you pick.
 
-## Delivering to another chain
+One limit order is a single decision about a level. A DCA schedule is a routine. Neither one tells you whether a token is worth buying or selling.
 
-Trigger Orders fill into a Solana-native token — that's where Jupiter's program lives. If you want the result somewhere else (say, ETH on Base), set a delivery target when creating the order: once it fills, `/orders` shows a one-click "Deliver now" card that runs the normal cross-chain swap flow against your real, live post-fill balance. It's not fully automatic — completing that last hop with zero clicks would require this app to hold a signing key on your behalf while you're away, which it deliberately doesn't do.
+## How do you set a Solana limit order or DCA?
 
-[Set your first order](/orders) — connect a Solana wallet and pick a price target or a recurring schedule.
+Open the orders page, connect a Solana wallet, and pick Limit Order or DCA. Enter the terms: amount and trigger price for a limit order, or total budget, cycle count, and frequency for DCA. Add a cross-chain delivery target if you want one, review everything, and sign the transaction in your wallet.
+
+1. **Choose the order type.** Decide whether your instruction depends on a price or on a calendar.
+2. **Pick the tokens.** Select what you are spending and what you want to receive.
+3. **Enter the terms.** Type the trigger price, or the budget and schedule.
+4. **Set delivery if needed.** Leave it empty to keep the result on Solana.
+5. **Sign.** Approve the transaction only after the summary matches your plan.
+
+Read the numbers slowly before confirming. A misplaced digit in a trigger price describes a very different order, and the order will act on what you typed, not on what you meant.
+
+## What keeps running while you are offline?
+
+Jupiter watches your condition and executes the swap, so you can close the tab, shut down your computer, or put your phone away. Blockchains.Click does not run its own bot to watch prices for your order. Offline here means your device does not need to stay connected for Jupiter to act.
+
+Compare that with a reminder on your calendar. A reminder still needs you to wake up, open a wallet, and make the swap. Here the order stays with Jupiter after you create it, and its keeper network, a set of automated executors, performs the fill when the condition is met.
+
+Running unattended does not mean a result is certain. An order can wait a long time or never reach its condition. Check back now and then, so an old price level does not stay live after your plan has changed.
+
+## Where are your funds while an order is open?
+
+They are no longer spendable from your wallet. Creating an order deposits the committed tokens with Jupiter's order system, where they stay until a fill or a cancellation. Treat this as trusting Jupiter with those tokens for the whole life of the order, and commit only what you accept leaving there.
+
+The exact custody design depends on which version of Jupiter's API handles an order. Jupiter's developer docs for Trigger V2 describe a custodial vault managed by Privy. There is one vault per wallet, shared between the orders of that wallet.
+
+So do not assume that an open order is non-custodial. Read what your wallet shows before approving, including which tokens move. If custody is a deciding factor for you, read Jupiter's current documentation before you create the order.
+
+## What price triggers a limit order, and what do you receive?
+
+Your trigger price is the condition that starts the swap, not a guarantee of an exact result. Markets move between the moment a level is reached and the moment a swap lands, and liquidity can be thin. Plan for the amount received to differ from a simple price times quantity calculation.
+
+Jupiter's Trigger V2 docs are specific here. The trigger is checked against the token price in US dollars, not against the exchange rate of the pair you are trading. Once the condition is met, the swap happens at the market rate available at that time. Partial fills are possible, and the amount you receive is not guaranteed.
+
+This matters when you sell one volatile token for another. The token you watch can hit its dollar level while the token you are buying has also moved, so the result in units may not match what you pictured. For more context, see our guide to [reading swap quotes](/blog/route-auditor-transparent-swap-quotes).
+
+## What if an order fails, expires, or is cancelled?
+
+It depends on the order type, but one rule is simple: cancelling only affects what has not executed yet. Any buy or sale that already happened stays done. You can cancel an open order, you should expect to approve that step with your wallet, and you should check balances afterward.
+
+For DCA, Jupiter's recurring orders help page says that a buy which fails, for example because of liquidity, network congestion, or a price outside the slippage limit, is tried again at the next interval. You cannot pause a schedule. You cancel it and create a new one, and the remaining funds return to your wallet.
+
+For price orders, Jupiter's Trigger V2 docs say the remaining tokens go back to your wallet when an order expires. Withdrawing funds from an open order takes three actions: start the withdrawal, sign it, and confirm it. Finish all three and verify that the tokens arrived.
+
+## Limit order or DCA: which one fits your task?
+
+Choose a limit order when your instruction depends on a price level, and a DCA order when it depends on a calendar. This is a question about how you want a swap to run, not about which approach earns more. Neither order type predicts where a token will go next.
+
+- **You have a level in mind.** You only want to sell if the token reaches a price you chose. That points to a limit order.
+- **You want a repeated purchase.** You want the same amount at a fixed interval for a set number of cycles. That points to DCA.
+- **You want to swap now.** Neither fits. Use a regular [token swap](/swap) and review the live quote.
+
+A practical habit for both: write down why you created the order and when you will look at it again.
+
+## Can filled tokens be delivered to another chain?
+
+Yes, with one extra step. Orders fill into a Solana token. If you set a delivery target when creating the order, the orders page shows a Deliver now card after the fill. Clicking it starts the regular cross-chain swap, which you sign yourself, so funds do not move to the other chain unattended.
+
+Say you want the result as ETH on Base. The delivery step uses your live balance after the fill and works like a [Solana to Base swap](/swap/solana-to-base): you get a quote, and the destination address is locked in at quote time. Completing this with no click at all would require the app to hold a signing key for you while you are away, which it does not do.
+
+Delivery is a separate swap with its own costs. The default platform fee configured on this site is 0.25% per swap leg, plus network gas. Use the review step to check which fee legs apply. If bridging is new to you, read [how cross-chain swaps work](/blog/how-cross-chain-swaps-work) before you set a target.
+
+## What should you check before you sign an order?
+
+Check the order type, the tokens, the amounts, the trigger price or schedule, and any delivery target. Then read the wallet prompt itself. Make sure you can leave those tokens committed for a while, keep some SOL for later network fees, and decide in advance when you will review the order.
+
+- Confirm you are on the real Blockchains.Click address before connecting.
+- Compare the token address with the official source of the project, not only its name or logo.
+- Recheck the decimal point in your trigger price.
+- For DCA, multiply the amount per cycle by the number of cycles and compare it with your budget.
+- If you deliver to an EVM chain, make a habit of [reviewing token approvals](/blog/revoke-token-approvals-crypto-security) on that wallet.
+
+<Callout href="/orders" cta="Set your first order">
+  Connect a Solana wallet and choose a price target or a recurring schedule.
+</Callout>
+
+## Sources
+
+These are the two Jupiter pages behind the order details in this guide. The developer documentation covers Trigger price orders, and the user documentation covers recurring orders. Check the current version of each before you commit funds, because order rules can differ between versions of the API and may change.
+
+- [Jupiter developer docs: Trigger](https://developers.jup.ag/docs/trigger)
+- [Jupiter user docs: Recurring orders](https://docs.jup.ag/user-docs/trade/spot/recurring-orders)
