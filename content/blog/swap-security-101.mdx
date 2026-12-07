@@ -1,25 +1,96 @@
 ---
-title: "Swap Security 101: Why Your Destination Address Can't Be Changed Mid-Swap"
-metaTitle: "Swap Security 101: Destination Address Locking"
-description: "The specific address-substitution attack this protects against, and how every swap is re-verified against the real on-chain result."
+title: "Swap Security: Check Your Destination Address"
+metaTitle: "Swap Security: Check Your Destination Address"
+description: "Swap security starts before you sign: check the full destination address, spot clipboard hijacking, and see where Relay sends refunds."
 date: "2026-08-01"
+updatedDate: "2026-12-07"
 category: "Security"
+faq:
+  - question: "Does the destination wallet need to be connected?"
+    answer: "On Solana and EVM pairs, no. You need a wallet on the sending chain to sign, while the destination can be your own wallet or any address you specify. On Bitcoin and Sui pairs, you can also enter a destination wallet that is not connected."
+  - question: "Does a clean antivirus scan mean my clipboard is safe?"
+    answer: "No scan result is a guarantee. If a pasted address differs from the one you copied, trust the mismatch over the scan and do not continue with that transaction."
+  - question: "Is there a minimum amount for Bitcoin and Sui swaps?"
+    answer: "Yes. ChangeNOW enforces a minimum that moves with live rates. If you type an amount below it, the quote shows you the current minimum."
+  - question: "How long does a cross-chain swap take?"
+    answer: "On Solana and EVM pairs it depends on conditions on both chains, and no fixed time is guaranteed. On Bitcoin and Sui pairs, delivery usually takes a few minutes after your deposit confirms."
 ---
 
-Cross-chain swaps move value between systems that can't directly see each other (see [how a cross-chain swap actually works](/blog/how-cross-chain-swaps-work) if you're new to the mechanism) — which is exactly the kind of gap an attacker looks for. One of the most common real-world exploits in bridging/swapping tools is address substitution: something in the pipeline (a compromised frontend, a man-in-the-middle on the request, a race condition in a backend) swaps out the destination address between the moment you approve a swap and the moment it actually executes.
+A destination address that cannot change only helps if it was right in the first place. This guide shows what the address lock covers, what it leaves to you, and what to check before you confirm. If the mechanics are new to you, start with [how cross-chain swaps work](/blog/how-cross-chain-swaps-work).
 
-## How Blockchains.Click closes that gap
+## What swap security means for your destination address
 
-The destination address you provide is locked in at the moment you get a quote — baked into the quote itself, not passed around as a separate mutable field later in the flow. It cannot be altered afterward on either the frontend or the backend. There's no code path, intentional or accidental, that lets a later step in the pipeline substitute a different address than the one you approved.
+On Blockchains.Click swap pairs, your destination address is locked in when you get the quote and cannot be changed afterward. That rules out a later change of recipient on that quote. It does not tell you whether the address you entered is yours, so checking it remains your job.
 
-## Verification doesn't stop at "the transaction was sent"
+Think of it as two separate questions. Can the address change after the quote? Was the correct address in the quote to begin with? The lock answers the first one. Only you can answer the second, because an address that belongs to someone else can look just as normal on screen as your own.
 
-A lot of swap tools consider their job done once a transaction hash comes back from the client. That's not enough — a client can lie, or a transaction can partially fail in a way that still returns a hash. Every buy transaction on Blockchains.Click is independently re-verified against the real, on-chain result before it's ever marked complete. If what actually landed on-chain doesn't match what was quoted, it isn't silently accepted as a success.
+The address you enter is the one on the receiving chain. For a [Solana to Ethereum swap](/swap/solana-to-ethereum), that means an Ethereum address. For the reverse direction, it means a Solana address. Read the chain name next to the field and make sure the wallet you copy from is showing that same network.
 
-## What this means for you practically
+## Clipboard hijacking can change an address before you confirm
 
-You don't need to do anything differently — this protection is structural, not a setting you opt into. The one thing worth double-checking yourself: make sure the destination wallet address *you* enter is correct before confirming, since that's the one part of the flow that's genuinely under your control and can't be verified by the system on your behalf.
+Clipboard hijacking is malware that watches what you copy and replaces a crypto address with an attacker's address. The change happens before you sign anything. A locked quote then keeps the wrong address just as firmly as the right one, so always read what actually appeared in the field.
 
-## Read more
+MetaMask warns that this kind of script can stay dormant until an address is pasted into a wallet or a dapp. That means nothing may look unusual while you browse. The moment that matters is right after the paste.
 
-Curious about the fee structure, or how points and referrals work? Check [our FAQ](/faq) — every answer there is grounded in how the app actually behaves today, not aspirational copy.
+To lower the risk, MetaMask recommends keeping anti-malware software and your operating system up to date, and reviewing the address before every transaction. Treat those as two layers. Updates and scanning target the malware. Reading the address gives you a chance to catch a bad paste, whatever caused it.
+
+If a pasted address is different from the one you copied, stop. Avoid sending from that device until you have dealt with the cause.
+
+## How to check a destination address before you confirm
+
+Compare the whole address in the swap field against the address shown in the receiving wallet, character by character. Open that wallet and read it there, not from a chat, an old note or your history. Check the receiving network too. Do this after pasting and again right before you confirm.
+
+A simple routine helps you do it the same way every time:
+
+1. Copy the address from the receive screen of the destination wallet.
+2. Paste it into the destination field.
+3. Read the full string in small groups of characters.
+4. Confirm that the chain matches the token you expect to receive.
+5. Confirm that you control the wallet, or that the recipient gave you the address directly.
+
+Checking only the first and last few characters is a weak test. Two different addresses can share both ends and differ in the middle. A full comparison takes a little longer, but it covers the whole string.
+
+For a large transfer to a new address, you can also send a small amount first and confirm that it arrives. This means paying network fees twice, and some pairs have a minimum amount, so weigh that before you decide.
+
+## What to do if you spot a wrong address
+
+Before you confirm, stop and get a new quote with the correct address, because the old quote keeps the old one. After you sign or send, you cannot edit the destination on that swap. Do not assume the funds can be recovered, and be careful with anyone who promises to reverse it.
+
+If you already signed or sent, write down the facts while they are fresh:
+
+- The transaction hash
+- The sending and receiving chains
+- The amount and token
+- The address you meant to use
+- The address that was actually used
+
+Look up the transaction on a block explorer for the sending chain so you know what happened. You can [contact us](/contact) with those details, although reporting the problem does not mean the transfer can be undone. Never share a seed phrase or private key with anyone, including someone who claims to be support.
+
+## Bitcoin and Sui pairs add a deposit address to check
+
+Bitcoin and Sui pairs run through ChangeNOW, a custodial deposit-address exchange. You handle two addresses: the destination that receives your coins, and the deposit address you send to. Clipboard malware can target a copied address, so read both in full before sending the exact quoted amount from your own wallet.
+
+The flow differs from a wallet-signed swap. On a [Solana to Bitcoin swap](/swap/solana-to-bitcoin), you enter where the Bitcoin should go, review the live quote, and then send SOL to the deposit address shown.
+
+The deposit address is easy to overlook because you did not choose it. After pasting it into your wallet's send screen, compare it with the one on the swap page. Custodial also means that ChangeNOW controls that deposit address and sends the other asset to you afterward, so decide whether that model suits you before sending.
+
+## Where the money goes if a Relay swap fails
+
+Relay pays refunds on the origin chain, the one you sent from, to the refundTo address set in the quote. If that field is not set, the refund goes to the user address. So a failed Relay swap is not refunded on the destination chain by default, and your destination address is a different thing.
+
+Relay tries to refund in the currency you sent, although this can vary by route. Gas is taken out of the refund. If the amount is too small to cover that gas, the request is marked as failed and no refund is sent. Do not treat a refund as a guaranteed safety net.
+
+These rules describe Relay, which handles the cross-chain leg between Solana and EVM chains. They are not rules for same-chain Solana swaps through Jupiter, and they do not describe the ChangeNOW deposit pairs. If you are waiting on a swap, first work out which type of route you used.
+
+Address checks also do not cover token permissions. For that, read our guide to [revoking token approvals](/blog/revoke-token-approvals-crypto-security).
+
+<Callout href="/swap" cta="Get a live quote">
+  Have your receiving wallet open, paste the address, and read it in full before you confirm your swap.
+</Callout>
+
+## Sources
+
+These pages back the third-party facts about clipboard malware and Relay refunds in this guide. Statements about how Blockchains.Click pairs work describe the product itself. Wallet and protocol documentation can change, so open the original pages when a decision depends on the details, especially before moving a large amount between chains.
+
+- [MetaMask Support: Clipboard hacking](https://support.metamask.com/stay-safe/protect-yourself/wallet-and-hardware/clipboard-hacking/)
+- [Relay Docs: Refunds](https://docs.relay.link/references/api/api_core_concepts/refunds.md)
