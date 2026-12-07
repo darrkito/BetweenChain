@@ -1,8 +1,9 @@
 ---
 title: "Portfolio Rebalancer: Set Target Allocations, Swap Into Place"
 metaTitle: "Portfolio Rebalancer: Set Target Allocations"
-description: "Scan your wallet, set target percentages across what you hold, and rebalance with real USD-value deltas — a guided sequence of ordinary swaps, no relayer, no custody."
+description: "Portfolio rebalancer for Solana and EVM wallets: set target percentages, see the USD amounts to sell and buy, and sign each swap yourself."
 date: "2026-08-09"
+updatedDate: "2026-12-07"
 category: "Guides"
 chains:
   - "solana"
@@ -10,28 +11,124 @@ chains:
   - "base"
 mentions: ["Portfolio Rebalancer"]
 faq:
-  - question: "Does this move my funds without me signing anything?"
-    answer: "No. Every leg of the rebalance is an ordinary swap you sign yourself, one at a time — the same guided-swap-sequence model as Dust Sweeper and Evac Engine. Nothing moves without your signature."
-  - question: "Is this one atomic transaction?"
-    answer: "No — and this app won't claim that. Selling across chains and DEXs in one atomic on-chain transaction isn't achievable with the infrastructure this app uses. Each sell-to-buy leg is its own real swap, executed in sequence."
-  - question: "What if my target percentages don't add up to 100%?"
-    answer: "The Execute button stays disabled until they do. This app won't guess a rebalance plan from an ambiguous allocation."
-  - question: "Does this work with Sui?"
-    answer: "Not yet — there's no Sui swap execution path in this app yet. v1 covers Solana and EVM chains only."
+  - question: "Does the Rebalancer move funds without my signature?"
+    answer: "No. Each swap waits for your approval in your own wallet before anything moves."
+  - question: "What if my target percentages do not add up to 100%?"
+    answer: "The Execute button stays disabled until they do, so no plan runs from an incomplete or oversized allocation."
+  - question: "Does the Rebalancer work with Sui?"
+    answer: "Not yet. The first version of the Rebalancer covers Solana and EVM chains only."
+  - question: "Is moving tokens between my own wallets taxable in the United States?"
+    answer: "The IRS says a transfer between wallets or accounts you own is generally not a taxable event. The exception is any digital asset used or withheld to pay for the transfer service."
 ---
 
-Your portfolio drifts. SOL pumps, your USDC allocation shrinks as a percentage, and suddenly you're holding 80% one asset when you meant to hold 50%. Portfolio Rebalancer scans what you actually hold, lets you set real target percentages, and computes the exact dollar amounts to sell and buy to get back there.
+<QuickFacts items='["Scans Solana and EVM balances with live USD pricing", "Targets start at your current weights, and you can add new tokens", "Tokens above target are sold, and the money is split by each shortfall", "0.25% platform fee per fee leg, plus network gas"]' />
 
-<QuickFacts items='["Scans real Solana + EVM balances with live USD pricing, not estimates", "Set target percentages across what you hold — or add a new buy target", "Computes exact USD deltas, then splits sells across buy targets proportional to their deficit", "Executes as a guided sequence of ordinary swaps — one signature per leg, not one atomic transaction"]' />
+Your portfolio drifts. When one token's price moves more than the others, its share of your wallet changes even though you never traded. A portfolio rebalancer compares what you hold now with the percentages you want, then turns the gap into swaps. This guide shows how the one on Blockchains.Click works, what it costs, and what to check.
 
-## How it works
+## What a portfolio rebalancer does
 
-Connect a wallet and scan — this pulls your real Solana SPL holdings and EVM token balances, priced with live market data. Set a target percentage next to each holding (defaulting to your current weight, so an untouched scan starts already "balanced"). Add a new asset you want to buy into via the token picker if it's not something you already hold.
+A portfolio rebalancer reads your current holdings, compares each one with a target percentage you choose, and lists what to sell and what to buy. On Blockchains.Click, the Rebalancer scans Solana and EVM balances, prices them with live market data, and turns the difference into ordinary swaps.
 
-Once your targets sum to 100%, the plan appears: which assets are over-allocated (sell) and which are under-allocated (buy), each with a real dollar amount. Hit Execute, and it runs each leg as its own swap — over-allocated holdings get split proportionally across your under-allocated buy targets, using the same exact-sum BigInt math this app already uses for Portfolio Baskets.
+The idea is plain arithmetic. Take the total dollar value of the holdings in your plan and multiply it by a target percentage. The result is how many dollars that token should represent. Then compare it with what the token is worth now. Too much means sell. Too little means buy.
 
-## Why this isn't "one click, one signature"
+This guide does not suggest a mix of tokens, a schedule, or a drift limit. The math applies to whatever targets you type in, so those choices stay with you.
 
-Selling three assets and buying two others across Solana and EVM chains genuinely can't happen in a single atomic on-chain transaction — there's no mechanism that lets independent DEXs and bridges settle together like that. What Portfolio Rebalancer gives you instead is honest: a real, computed plan, executed as a sequence of ordinary swaps you sign one at a time, with live status on each leg as it runs.
+That also makes a rebalance different from a single swap. With a swap, you pick one token to sell and one to receive. With a rebalance, you describe where you want to end up, and the plan works out the trades that get you there.
 
-[Try the Rebalancer](/rebalance) on a connected wallet.
+## How to set target allocations in your wallet
+
+Open the Rebalancer, connect a wallet, and run a scan. Each holding appears with a target field that starts at its current weight. Change the percentages you want to move, add any new token through the token picker, and check that the targets total 100% so the plan can appear.
+
+Here is the order to follow:
+
+1. Open the [portfolio rebalancer](/rebalance) and connect your wallet.
+2. Run the scan to pull your Solana SPL tokens and your EVM token balances.
+3. Read the current weights. This is your starting point.
+4. Type a new target next to each holding you want to change.
+5. Use the token picker to add a token you do not hold yet.
+6. Adjust the numbers until the total is exactly 100%.
+
+Because every field starts at the current weight, an untouched scan is already balanced and has nothing to trade. Raising one target means lowering at least one other. A token with a target below its current weight becomes a sell. A token with a target above its current weight becomes a buy.
+
+If you add a new token, confirm its contract or mint address from a source you trust before you plan to buy it. Running a [contract risk check](/burner-shield) is another step you can take.
+
+## Which swaps the plan runs: a worked example
+
+The plan sells what sits above target and buys what sits below it. When several tokens need buying, each sale is split between them in proportion to how far short they are. The numbers below are made up to show the arithmetic. They are not a suggested allocation for anyone.
+
+Say a wallet holds $1,000 across three tokens:
+
+- **Token A** is worth $700 (70%) with a target of 50% ($500). The plan sells $200.
+- **Token B** is worth $200 (20%) with a target of 35% ($350). The plan buys $150.
+- **Token C** is worth $100 (10%) with a target of 15% ($150). The plan buys $50.
+
+Token B is short $150 and Token C is short $50, so the $200 sale of Token A is split three to one. That gives two swaps: about $150 of Token A into Token B, and about $50 of Token A into Token C.
+
+The split uses the same exact-sum integer math as [Portfolio Baskets](/blog/portfolio-baskets-explained), so the pieces of a sale add up to the amount being sold. More tokens on either side can mean more swaps and more signatures.
+
+On paper, the amount sold matches the amount bought. In practice, costs and the rate you get on each swap mean the final weights may not land exactly on your targets. Scan again afterwards to see where you ended up.
+
+## What rebalancing swaps cost
+
+Each rebalance leg is an ordinary swap, so it carries the Blockchains.Click platform fee of 0.25% per fee leg, plus the network gas for that transaction. Some routes use two fee legs, such as selling a non-native Solana token across chains. More swaps mean more costs to add up.
+
+The two fee legs come from two steps. The token is first converted on Solana through Jupiter, then delivered to the other chain through Relay. The platform fee applies to each step, for about 0.5% on that swap.
+
+Back to the example. If both swaps have a single fee leg, 0.25% of $150 is about $0.38 and 0.25% of $50 is about $0.13. That is roughly $0.50 in platform fees, with network gas on top.
+
+Two habits help you judge the cost. First, count the swaps in the plan before you execute. Second, look closely at the small ones, because gas on a tiny trade can be large compared with the amount moved. If a change is not worth its cost to you, edit the targets and review the new plan.
+
+To learn how a route is put together, read about [transparent swap quotes](/blog/route-auditor-transparent-swap-quotes).
+
+## What to check before you sign each swap
+
+Treat every signature request as its own decision. Check the token you are selling, the token you will receive, the amount, the chain, and the network fee your wallet shows. If anything differs from the plan you reviewed, reject the request, scan again, and look over the new numbers first.
+
+A short checklist helps when there are several requests in a row:
+
+- **Sell side:** the token and amount match the plan.
+- **Buy side:** the token is the one you meant, especially for a newly added target.
+- **Gas:** you have enough of the chain's native token for the swaps still to come. Look twice if the plan sells that token.
+- **Timing:** if the page has been open for a while, scan again so you work from current balances and prices.
+
+Token permissions deserve care too. Our guide to [revoking token approvals](/blog/revoke-token-approvals-crypto-security) covers how to deal with permissions you no longer want.
+
+## Why a rebalance is not one atomic transaction
+
+Selling several tokens and buying others across Solana and EVM chains cannot settle as one atomic transaction with the infrastructure this app uses. The Rebalancer runs each leg as a separate swap, in sequence, with one signature per leg and a live status for each, so you can follow its progress.
+
+This matters if something stops halfway. Swaps that already completed stay completed, even if a later one fails or you decline to sign it. Your wallet can end up between the old mix and the new one.
+
+If that happens, do not repeat the old plan from memory. Scan the wallet again, confirm which swaps went through, and read the fresh list of sells and buys. [Dust Sweeper](/dust-sweeper) and [Evac Engine](/evac) use the same kind of guided swap sequence.
+
+## Rebalancing and taxes in the United States
+
+In the United States, the IRS says exchanging one digital asset for another produces a gain or loss, even when nothing is sold for dollars. A rebalance made of swaps can therefore have tax effects. This covers only US rules, so check what applies where you live. This is not tax advice.
+
+According to the IRS, the gain or loss comes from comparing your adjusted basis in the asset you give up with the amount you realize, and it is reported in US dollars. The IRS also treats payments for services that carry out a purchase, sale, or disposition as digital asset transaction costs. Its examples include network fees, transfer taxes, and commissions.
+
+That makes record keeping part of the job. For each swap, save:
+
+- The date and time
+- The token and amount you gave up, and your basis in it
+- The token and amount you received, with its US dollar value
+- The network fee and any platform fee
+- The transaction hash
+
+## Other tools that pair with the Rebalancer
+
+A rebalance changes the mix of your wallet, but it is not the only way to move tokens here. You can make a single swap, buy a basket, or set up a trigger order or DCA. Start from the job you have, whether that is reshaping a wallet or making one specific trade.
+
+- Use [token swaps](/swap) when you already know the one token to sell and the one to receive.
+- Use [portfolio baskets](/basket) when you want to buy a group of tokens.
+- Use [trigger orders and DCA](/orders) when you want a trade tied to a condition or a schedule.
+
+<Callout href="/rebalance" cta="Open the Rebalancer">
+  Scan your wallet, set your own target percentages, and review the sells and buys before you sign anything.
+</Callout>
+
+## Sources
+
+The tax points in this article come from the IRS page of frequently asked questions on digital asset transactions, questions 53, 66, and 81. It covers United States tax rules only. Read the original for the full wording, because what you see here is a short summary.
+
+- [IRS: Frequently asked questions on digital asset transactions](https://www.irs.gov/individuals/international-taxpayers/frequently-asked-questions-on-digital-asset-transactions)
