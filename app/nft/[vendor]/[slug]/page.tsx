@@ -6,6 +6,7 @@ import { CRYPTOPUNKS_SLUG } from "@/lib/nft/cryptopunksShared";
 import { getTradeportListings } from "@/lib/nft/tradeport";
 import { NFT_VENDOR_CLIENTS } from "@/lib/nft/vendorClients";
 import { applyNftImageOverride } from "@/lib/nft/imageOverrides";
+import { isIndexableCollection } from "@/lib/nft/indexable";
 import { collectionFallbackMetadata } from "@/lib/nft/metadataFallback";
 import { getSolUsdPrice, getEthUsdPrice } from "@/lib/pricing";
 import { CollectionPageClient } from "./CollectionPageClient";
@@ -84,7 +85,8 @@ export async function generateMetadata({ params }: { params: Promise<{ vendor: s
     rawCollection = await client?.getCollection(slug).catch(() => undefined);
   }
   const collection = rawCollection ? applyNftImageOverride(vendor, slug, rawCollection) : undefined;
-  if (!collection) return collectionFallbackMetadata(vendor, slug);
+  const robots = isIndexableCollection(vendor, slug) ? undefined : { index: false, follow: true };
+  if (!collection) return { ...collectionFallbackMetadata(vendor, slug), ...(robots && { robots }) };
   const vendorLabels: Record<string, string> = { magiceden: "Magic Eden", opensea: "OpenSea", tradeport: "Tradeport" };
   const title = `${collection.name} (${vendorLabels[vendor] ?? vendor})`;
   const description = collection.description?.trim()
@@ -93,6 +95,7 @@ export async function generateMetadata({ params }: { params: Promise<{ vendor: s
   return {
     title,
     description,
+    ...(robots && { robots }),
     alternates: { canonical: `/nft/${vendor}/${encodeURIComponent(slug)}` },
     openGraph: collection.imageUrl ? { images: [collection.imageUrl] } : undefined,
     twitter: collection.imageUrl ? { images: [collection.imageUrl] } : undefined,

@@ -101,7 +101,7 @@ export default function SecurityPage() {
             <p className="max-w-[65ch]">
               See <Link href="/privacy" className="text-accent hover:underline">Privacy</Link> for what data we
               collect, and <Link href="/terms" className="text-accent hover:underline">Terms</Link> for the full
-              terms of use.
+              terms of use. Learn more <Link href="/about" className="text-accent hover:underline">about Blockchains.Click</Link> or <Link href="/contact" className="text-accent hover:underline">contact us</Link> with a security question.
             </p>
           </section>
         </div>

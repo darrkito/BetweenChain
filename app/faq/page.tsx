@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AppHeader } from "@/app/components/AppHeader";
 import { Breadcrumb } from "@/app/components/Breadcrumb";
 import { JsonLd, faqPageSchema, breadcrumbListSchema } from "@/lib/seo/jsonld";
@@ -40,7 +41,7 @@ export default function FaqPage() {
         <div className="flex flex-col gap-2">
           <h1 className="font-display text-3xl font-normal tracking-tight text-ink sm:text-4xl">Frequently asked questions</h1>
           <p className="text-base text-ink-muted">
-            Everything you need to know about swapping and buying NFTs across chains.
+            Everything you need to know about swapping and buying NFTs across chains. Learn more <Link href="/about" className="text-accent hover:underline">about Blockchains.Click</Link> or <Link href="/contact" className="text-accent hover:underline">contact us</Link> with a question.
           </p>
         </div>
 

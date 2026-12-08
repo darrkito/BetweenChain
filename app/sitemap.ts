@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-import { NFT_VENDOR_CLIENTS, VENDOR_FOR_FAMILY } from "@/lib/nft/vendorClients";
-import type { NftChainFamily } from "@/lib/nft/types";
+import { INDEXABLE_COLLECTIONS } from "@/lib/nft/indexable";
 import { getAllBlogPosts, getAllBlogPostsEs } from "@/lib/content/blog";
 import { SWAP_PAIRS, SWAP_PAIRS_UPDATED } from "@/lib/content/swapPairs";
 import { getAllGames } from "@/lib/content/games";
@@ -9,30 +8,14 @@ import { EN_TO_ES_BLOG_SLUG, ES_TO_EN_BLOG_SLUG } from "@/lib/content/blogEsMap"
 
 const SITE_URL = "https://blockchains.click";
 
-// Real, indexable content per chain family — capped per family to keep this
-// bounded/fast (this calls each vendor's real browseCollections(), same
-// function the /nft browse page itself uses server-side) rather than
-// listing every collection that's ever existed. `/dashboard` deliberately
-// excluded — a personalized/wallet-specific utility page, not canonical
-// content worth indexing.
-const COLLECTIONS_PER_FAMILY = 30;
-const CHAIN_FAMILIES: NftChainFamily[] = ["solana", "evm", "move"];
-
-async function nftCollectionEntries(): Promise<MetadataRoute.Sitemap> {
-  const results = await Promise.allSettled(
-    CHAIN_FAMILIES.map((family) => NFT_VENDOR_CLIENTS[VENDOR_FOR_FAMILY[family]].browseCollections(undefined, COLLECTIONS_PER_FAMILY)),
-  );
-  const entries: MetadataRoute.Sitemap = [];
-  for (const result of results) {
-    if (result.status !== "fulfilled") continue; // a vendor being down shouldn't break the whole sitemap
-    for (const c of result.value) {
-      entries.push({
-        url: `${SITE_URL}/nft/${c.vendor}/${encodeURIComponent(c.slug)}`,
-        changeFrequency: "hourly", // floor/volume/listings move fast, see lib/nft/magiceden.ts's cache-TTL history this session
-      });
-    }
-  }
-  return entries;
+function nftCollectionEntries(): MetadataRoute.Sitemap {
+  return Array.from(INDEXABLE_COLLECTIONS, (collection) => {
+    const [vendor, slug] = collection.split("/");
+    return {
+      url: `${SITE_URL}/nft/${vendor}/${encodeURIComponent(slug)}`,
+      changeFrequency: "hourly",
+    };
+  });
 }
 
 // 2026-08-05 (SEO foundation pass) — this app had no sitemap at all before
@@ -153,6 +136,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly",
     priority: 0.6,
   }));
-  const collectionEntries = await nftCollectionEntries().catch(() => []);
+  const collectionEntries = nftCollectionEntries();
   return [...staticEntries, ...blogEntries, ...blogEsEntries, ...gameEntries, ...swapPairEntries, ...basketEntries, ...collectionEntries];
 }
