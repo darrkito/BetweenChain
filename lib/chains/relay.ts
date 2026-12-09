@@ -39,7 +39,10 @@ export const OPENSEA_CHAIN_SLUG_TO_RELAY_ID: Record<string, number> = Object.fro
 // actual transaction (execution always goes through /api/quote's
 // session-bound, address-bound flow instead). Sender and recipient must
 // differ or Relay rejects the request as a same-address "send".
-export const PREVIEW_SOLANA_PLACEHOLDER = "11111111111111111111111111111111"; // Solana System Program id
+// Solana incinerator address. Was the System Program id (1111...1111) until 2026-12-09, when Relay
+// started rejecting it as a recipient ("is a token contract and cannot receive funds"), which broke every
+// EVM->Solana preview quote.
+export const PREVIEW_SOLANA_PLACEHOLDER = "1nc1nerator11111111111111111111111111111111";
 export const PREVIEW_EVM_PLACEHOLDER = "0x000000000000000000000000000000000000dead"; // well-known burn address, used as recipient
 // Distinct from PREVIEW_EVM_PLACEHOLDER — needed as the *sender* placeholder
 // when previewing a non-Solana EVM origin, since Relay rejects a request
