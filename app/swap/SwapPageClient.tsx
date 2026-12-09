@@ -400,7 +400,7 @@ export function SwapPageClient() {
     if (!isBuyTokenAllowed(buyToken.chainId, sellToken)) {
       // Real gap fixed 2026-08-03: this used to just silently do nothing,
       // with zero feedback about why the click had no effect.
-      setMessage(`Can't flip — ${buyToken.symbol} on ${buyToken.chainDisplayName} isn't a valid Sell-side token yet.`);
+      setMessage(`Can't flip — ${sellToken.symbol} on ${sellToken.chainDisplayName} can't be received as a Buy token when selling ${buyToken.symbol} on ${buyToken.chainDisplayName}.`);
       return;
     }
     setSellToken(buyToken);
