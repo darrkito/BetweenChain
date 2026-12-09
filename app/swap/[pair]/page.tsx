@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import { AppHeader } from "@/app/components/AppHeader";
 import { Breadcrumb } from "@/app/components/Breadcrumb";
 import { QuotePreviewWidget } from "@/app/components/QuotePreviewWidget";
-import { TrustBar } from "@/app/components/TrustBar";
+import { SwapTrustRow } from "@/app/components/SwapTrustRow";
 import { JsonLd, faqPageSchema, breadcrumbListSchema } from "@/lib/seo/jsonld";
 import { SWAP_PAIRS, pairForSlug, relatedPairs, swapPairCopy } from "@/lib/content/swapPairs";
 
@@ -73,12 +74,12 @@ export default async function SwapPairPage({ params }: { params: Promise<{ pair:
         <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
           <QuotePreviewWidget initialSellChainId={from.chainId} initialBuyChainId={to.chainId} />
           <div className="flex flex-col gap-3 sm:max-w-xs">
-            <TrustBar />
+            <SwapTrustRow />
             <Link
               href={`/swap?sell=${from.slug}&buy=${to.slug}`}
-              className="rounded-xl border border-hairline bg-surface px-4 py-2.5 text-center text-sm font-semibold text-accent transition-all hover:border-accent/40"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-hairline bg-surface px-4 py-2.5 text-center text-sm font-semibold text-accent transition-all hover:border-accent/40"
             >
-              Continue to full swap →
+              Continue to full swap<ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -117,7 +118,7 @@ export default async function SwapPairPage({ params }: { params: Promise<{ pair:
                   href={`/swap/${r.slug}`}
                   className="rounded-full border border-hairline bg-surface px-3 py-1.5 text-sm text-ink-muted transition-colors hover:border-accent/40 hover:text-accent"
                 >
-                  {r.from.label} → {r.to.label}
+                  {r.from.label}<ArrowRight className="inline size-3.5 mx-1 align-[-2px]" aria-hidden="true" /><span className="sr-only"> to </span>{r.to.label}
                 </Link>
               ))}
             </div>

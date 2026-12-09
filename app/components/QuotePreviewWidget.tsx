@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { SOLANA_CHAIN_ID_CLIENT, normalizeSolanaSourceMint } from "@/lib/client/constants";
 import { toAtomicAmount } from "@/lib/client/amount";
 import type { SelectedToken } from "@/app/components/TokenSelectModal";
@@ -223,7 +224,7 @@ export function QuotePreviewWidget({
       </div>
 
       <div className="flex justify-center text-ink-faint" aria-hidden="true">
-        ↓
+        <ArrowDown className="size-4" />
       </div>
 
       <button
@@ -254,7 +255,7 @@ export function QuotePreviewWidget({
             <span className="num text-sm font-semibold text-ink">
               {Number(result.destAmountFormatted).toFixed(6)} {buyToken.symbol}
             </span>
-            {result.destAmountUsd && <span className="ml-1.5 text-xs text-ink-faint">(≈${result.destAmountUsd})</span>}
+            {result.destAmountUsd && Number.isFinite(Number(result.destAmountUsd)) && <span className="ml-1.5 text-xs text-ink-faint">≈ {Number(result.destAmountUsd).toLocaleString("en-US", { style: "currency", currency: "USD" })}</span>}
           </>
         ) : result?.error ? (
           <p className="text-xs text-danger">{result.error}</p>
@@ -274,9 +275,9 @@ export function QuotePreviewWidget({
 
       <Link
         href={swapHref(sellToken, buyToken)}
-        className="rounded-xl bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-ink transition-all hover:brightness-110"
+        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent px-4 py-3 text-center text-sm font-semibold text-accent-ink transition-all hover:brightness-110"
       >
-        Swap now →
+        Swap now<ArrowRight className="size-4" aria-hidden="true" />
       </Link>
 
       {everOpenedPicker && (

@@ -100,9 +100,15 @@ export function ConnectWalletMenu() {
   // populated-list branch on its own re-render regardless of `solanaDetecting`.
   useEffect(() => {
     if (!open || solana.wallets.length > 0) return;
-    setSolanaDetecting(true);
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (!cancelled) setSolanaDetecting(true);
+    });
     const timer = setTimeout(() => setSolanaDetecting(false), SOLANA_DETECT_GRACE_MS);
-    return () => clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [open, solana.wallets.length]);
 
   // Counts each real connect click, rather than a ref flag gated on
