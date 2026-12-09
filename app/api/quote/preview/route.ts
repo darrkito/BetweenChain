@@ -231,6 +231,14 @@ export async function GET(req: Request) {
 
     return NextResponse.json(result);
   } catch (err) {
-    return safeErrorResponse("quote/preview", err, 502);
+    // Relay returns NO_SWAP_ROUTES_FOUND for amounts below its routing minimum
+    // (~$0.25, e.g. < 0.0001 ETH) -- tell the user that instead of a generic error.
+    const tooSmall = err instanceof Error && err.message.includes("NO_SWAP_ROUTES_FOUND");
+    return safeErrorResponse(
+      "quote/preview",
+      err,
+      tooSmall ? 422 : 502,
+      tooSmall ? "Amount too small to route -- try a larger amount." : undefined,
+    );
   }
 }
