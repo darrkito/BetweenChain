@@ -43,7 +43,11 @@ export async function POST(req: Request) {
   if (!["leg1_confirmed", "leg2_pending", "leg2_failed"].includes(swap.status)) {
     return NextResponse.json({ error: `Cannot bridge from status: ${swap.status}` }, { status: 400 });
   }
-  if (swap.swap_quotes.dest_chain === "solana") {
+  // relay_route is set iff /api/quote fetched a Relay quote, i.e. iff a
+  // cross-chain leg exists. dest_chain === "solana" was wrong: an EVM-origin
+  // swap to Solana (e.g. ETH on Arbitrum -> SOL) has a Solana destination
+  // AND a Relay leg.
+  if (swap.swap_quotes.relay_route == null) {
     return NextResponse.json({ error: "This swap has no cross-chain leg" }, { status: 400 });
   }
 
