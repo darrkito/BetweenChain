@@ -9,13 +9,8 @@ import { test, expect, type Locator, type Page } from "@playwright/test";
 // token list render correctly end to end).
 async function openBuyTokenModal(page: Page): Promise<Locator> {
   await page.goto("/swap", { waitUntil: "load" });
-  // Both Sell and Buy pills can briefly read "Select token" before
-  // SwapPageClient's fetchNativeToken effect resolves the Sell side's
-  // default (native SOL) — scope to the "Buy" card specifically via its
-  // own <p>Buy</p> label's parent container (SwapPanel.tsx) rather than
-  // relying on pill order.
-  const buyCard = page.getByText("Buy", { exact: true }).locator("..");
-  await buyCard.getByRole("button", { name: "Select token" }).click();
+  const buyCard = page.getByTestId("buy-card");
+  await page.getByTestId("buy-token-pill").click();
   await expect(page.getByPlaceholder("Search chains")).toBeVisible();
   return buyCard;
 }

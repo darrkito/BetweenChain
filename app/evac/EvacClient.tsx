@@ -247,7 +247,7 @@ export function EvacClient() {
       <AppHeader />
       <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
         <div className="flex flex-col gap-1 px-1">
-          <h1 className="font-display text-2xl font-normal text-ink">🚨 Evac Engine</h1>
+          <h1 className="font-display text-2xl font-normal text-ink">Evac Engine</h1>
           <p className="text-sm text-ink-muted">
             Move everything in a connected wallet to a safe-haven address in one guided flow, and revoke a token approval you
             no longer trust.
@@ -322,7 +322,7 @@ export function EvacClient() {
                   disabled={evacuating || selectedHoldings.length === 0 || !addressValid}
                   className="self-start rounded-full bg-danger px-4 py-2 text-sm font-semibold text-white transition-all hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  {evacuating ? "Evacuating…" : "⚡ Evacuate everything selected"}
+                  {evacuating ? "Evacuating…" : "Evacuate everything selected"}
                 </button>
                 <p className="text-[11px] text-ink-faint">Each token moves in its own signature — not a single atomic transaction.</p>
               </section>

@@ -1,5 +1,6 @@
 "use client";
 
+import { X, Star } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { TokenIcon } from "@/app/components/TokenIcon";
@@ -84,6 +85,13 @@ export function TokenSelectModal({
   const [heldTokens, setHeldTokens] = useState<TokenBalance[]>([]);
   const [holdingsLoading, setHoldingsLoading] = useState(false);
   const holdingsAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
 
   useEffect(() => {
     if (!open || mode !== "multi-chain") return;
@@ -191,6 +199,7 @@ export function TokenSelectModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm" onClick={onClose}>
       <div
+        role="dialog" aria-modal="true" aria-label="Select a token" data-testid="token-select-modal"
         className="flex w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-hairline bg-surface shadow-xl md:flex-row"
         style={{ maxHeight: "85vh" }}
         onClick={(e) => e.stopPropagation()}
@@ -270,8 +279,8 @@ export function TokenSelectModal({
         <div className="flex min-h-0 flex-1 flex-col p-4">
           <div className="mb-2 flex items-center justify-between">
             <h2 className="text-lg font-semibold text-ink">Select token</h2>
-            <button onClick={onClose} className="text-ink-faint transition-colors hover:text-ink" aria-label="Close">
-              ✕
+            <button onClick={onClose} className="flex size-10 items-center justify-center rounded-lg text-ink-muted hover:bg-surface-hover hover:text-ink" aria-label="Close">
+              <X className="size-5" aria-hidden="true" />
             </button>
           </div>
           <input
@@ -361,10 +370,10 @@ function ChainRow({
       </button>
       <button
         onClick={onToggleStar}
-        className={`px-1 text-sm transition-colors ${starred ? "text-amber-400" : "text-ink-faint hover:text-ink-muted"}`}
+        className={`px-1 text-sm transition-colors ${starred ? "text-warning" : "text-ink-faint hover:text-ink-muted"}`}
         aria-label={starred ? "Unstar chain" : "Star chain"}
       >
-        ★
+        <Star className="size-4" fill={starred ? "currentColor" : "none"} aria-hidden="true" />
       </button>
     </div>
   );

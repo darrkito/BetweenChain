@@ -1,5 +1,7 @@
 "use client";
 
+import { Clock, X } from "lucide-react";
+
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { readRecentPairsFromStorage, type RecentPair } from "@/lib/client/useRecentPairs";
@@ -57,7 +59,7 @@ export function ActivityDrawer() {
         aria-label="Recent activity"
         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-hairline bg-surface text-ink-muted transition-all hover:border-accent/40 hover:text-accent active:scale-90"
       >
-        <span aria-hidden="true">⏱</span>
+        <Clock className="size-4" aria-hidden="true" />
       </button>
 
       <AnimatePresence>
@@ -85,7 +87,7 @@ export function ActivityDrawer() {
                   aria-label="Close"
                   className="flex h-8 w-8 items-center justify-center rounded-full text-ink-faint transition-colors hover:text-ink"
                 >
-                  ✕
+                  <X className="size-4" aria-hidden="true" />
                 </button>
               </div>
 

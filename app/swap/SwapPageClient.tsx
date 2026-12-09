@@ -20,11 +20,10 @@ import { useConnectWalletModal } from "@/lib/client/ConnectWalletModalProvider";
 import { isPlausibleEvmAddress, isPlausibleBtcAddress, isPlausibleSuiAddress } from "@/lib/validation";
 import { resolveChangeNowFromNetwork } from "@/lib/chains/changenowEvmNetworks";
 import { AppHeader } from "@/app/components/AppHeader";
-import { TrendingBar } from "@/app/components/TrendingBar";
+import { SlidersHorizontal, Wallet, Loader2, ArrowRight, X } from "lucide-react";
+import { SwapTrustRow } from "@/app/components/SwapTrustRow";
 import { SwapPanel, isBuyTokenAllowed } from "@/app/components/SwapPanel";
 import { SlippageControl } from "@/app/components/SlippageControl";
-import { TrustBar } from "@/app/components/TrustBar";
-import { PointsSummaryCard } from "@/app/components/PointsSummaryCard";
 import { SwapSuccessRewards } from "@/app/components/SwapSuccessRewards";
 import type { SwapStep } from "@/app/components/SwapStepper";
 import { SwapProgressDrawer } from "@/app/components/SwapProgressDrawer";
@@ -92,7 +91,10 @@ export function SwapPageClient() {
   // well-formed dot-decimal source of truth.
   const handleSellAmountChange = useCallback((v: string) => {
     const normalized = v.replace(",", ".");
-    setSellAmount(normalized.startsWith(".") ? `0${normalized}` : normalized);
+    const withLeadingZero = normalized.startsWith(".") ? `0${normalized}` : normalized;
+    // Ignore keystrokes that would make the amount non-numeric ("abc", "1.2.3", "-1") — the field keeps its last valid value.
+    if (!/^\d*\.?\d*$/.test(withLeadingZero)) return;
+    setSellAmount(withLeadingZero);
   }, []);
   const [destAddress, setDestAddress] = useState("");
   // Multi-wallet auto-fill (2026-08-07, Relay's own app does this): when the
@@ -108,6 +110,13 @@ export function SwapPageClient() {
   const [autoRefuel, setAutoRefuel] = useState(false); // Just-In-Time Gas (2026-08-07), default off — see SwapPanel.tsx's toggle doc
   const [mevShield, setMevShield] = useState(false); // MEV Shield (2026-08-09), default off — Solana-origin only, see lib/client/jito.ts
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  useEffect(() => {
+    if (!reviewOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setReviewOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [reviewOpen]);
   // Mirrored up from SwapPanel's own live quote preview (see its
   // onPreviewChange doc) — used below for the Review modal's rate/
   // minimum-received summary, 2026-08-06 swap revamp.
@@ -960,47 +969,20 @@ export function SwapPageClient() {
   }
 
   return (
-    // AppHeader lives in this wider (`max-w-5xl`) outer container, matching
-    // the NFT page's width — before this it shared the narrow `max-w-lg`
-    // swap-widget column below, which made the same header component read
-    // visibly smaller/more cramped here than on /nft. The swap widget itself
-    // stays intentionally narrow (single-column DEX-style card), just
-    // centered inside the wider row now instead of constraining the header
-    // too.
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-6">
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-4 sm:p-6">
       <AppHeader />
-
-      {/* Points/referral side-card (2026-08-06 visual pass) — the outer
-          `<main>` was already `max-w-5xl` with all of that width unused
-          beyond the narrow swap column; a real 2-col grid at `lg:` puts it
-          to use instead of adding a new width constraint. Single column
-          (side-card stacks below) under `lg:`, unchanged from before. */}
-      <div className="grid w-full gap-6 lg:grid-cols-[1fr_320px] lg:items-start">
-      {/* Plain div, not <Reveal> (2026-09-01, PSI audit) — this is the page's
-          primary above-the-fold content (H1, subtext, the swap widget
-          itself), visible immediately on load, not something a visitor
-          scrolls to. Lighthouse's LCP breakdown identified the subtext <p>
-          right below as the LCP element with 4585ms of "element render
-          delay" -- almost entirely the IntersectionObserver+opacity fade-in
-          this wrapper added to content that was never actually below the
-          fold. Reveal is still the right tool for genuinely scrolled-to
-          content (see the MORE_TOOLS section below, unchanged). */}
-      <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
-        {/* 2026-08-06 (frontend audit, Impeccable detector: "flat-type-hierarchy")
-            — same gap as /nft: no page-level heading at all, straight into
-            the widget, so text sizes clustered with nothing bigger to anchor
-            a real scale. */}
-        <h1 className="font-display px-1 text-2xl font-normal text-ink">Swap</h1>
-        {/* Real gap fixed 2026-08-11 (site-wide audit) — a visitor landing
-            directly on /swap (a bookmark, a shared link, an ad) got zero
-            context: no subtext, no trust signal, unlike the homepage which
-            now has both. This is the actual page a real signature happens
-            on, so it needs this more than the homepage does, not less. */}
-        <p className="px-1 text-sm text-ink-muted">
-          Cross-chain and same-chain swaps across Solana, Ethereum, and more — no bridging, no manual steps.
-        </p>
-        <TrendingBar chainId={SOLANA_CHAIN_ID_CLIENT} />
-
+      <div className="mx-auto flex w-full min-w-0 max-w-[480px] flex-col gap-4 pt-2 sm:pt-6">
+        <div className="flex items-end justify-between gap-3 px-1">
+          <div className="min-w-0">
+            <h1 className="font-display text-2xl text-ink">Swap</h1>
+            <p className="mt-1 text-sm text-ink-muted">Any token across Solana, Ethereum, Base, Arbitrum and 40+ more chains.</p>
+          </div>
+          <button type="button" data-testid="settings-toggle" aria-expanded={settingsOpen} aria-controls="swap-settings" onClick={() => setSettingsOpen((v) => !v)} className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-hover hover:text-ink">
+            <SlidersHorizontal className="size-4" aria-hidden="true" /><span className="num">{slippageBps / 100}%</span><span className="sr-only">Slippage settings</span>
+          </button>
+        </div>
+        {settingsOpen && (<div id="swap-settings"><SlippageControl bps={slippageBps} onChange={setSlippageBps} /></div>)}
+        <section aria-label="Swap" className="rounded-2xl border border-hairline bg-surface p-2 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_32px_-16px_rgba(16,24,40,0.18)]">
         <SwapPanel
           sellToken={sellToken}
           buyToken={buyToken}
@@ -1023,35 +1005,13 @@ export function SwapPageClient() {
           mevShield={mevShield}
           onMevShieldChange={setMevShield}
         />
-
-        <SlippageControl bps={slippageBps} onChange={setSlippageBps} />
-        <TrustBar />
-        {/* Same real security trust line as the homepage (2026-08-11 site-
-            wide audit) — right before the real signature/CTA, where trust
-            signals do the most work. Same true claim, same link, reused
-            verbatim for consistency rather than re-worded per page. */}
-        <p className="px-1 text-xs text-ink-faint">
-          🔒 Destination address locked at quote time, re-verified on-chain before every swap completes.{" "}
-          <Link href="/blog/swap-security-101" className="font-medium text-accent hover:underline">
-            How it works →
-          </Link>
-        </p>
-
         <button
           onClick={handleMainButtonClick}
-          // 2026-08-06 (screenshot-verified real bug): !sellWalletReady used
-          // to be part of this disabled condition too, which combined with
-          // disabled:opacity-40 below made the PRIMARY call-to-action on
-          // this page render nearly unreadable — a washed-out, ~40%-opacity
-          // accent purple, exactly when a first-time visitor most needs a
-          // clear "do this next" signal. Not disabled in that state anymore
-          // (handleMainButtonClick now does something useful there instead
-          // of nothing) — stays fully solid/legible; the other two
-          // conditions (mid-flow, or ready-but-invalid-input) still
-          // genuinely can't proceed and keep the disabled treatment.
+          data-testid="swap-cta"
           disabled={sellWalletReady && (busy || (!canOpenReview && step === "idle"))}
-          className="rounded-2xl bg-accent px-4 py-3.5 text-[15px] font-semibold text-accent-ink shadow-sm transition-all hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+          className="mt-2 flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 text-base font-semibold text-accent-ink transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:bg-surface-hover disabled:text-ink-faint"
         >
+          {!sellWalletReady ? <Wallet className="size-5" aria-hidden="true" /> : busy ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : null}
           {!sellWalletReady
             ? sellToken && !sellIsSolana
               ? `Connect wallet to sell from ${sellToken.chainDisplayName}`
@@ -1064,25 +1024,20 @@ export function SwapPageClient() {
                   ? "Swap again"
                   : "Review swap"}
         </button>
-
-        {/* Real step detail now lives in the slide-out progress drawer
-            (2026-08-07) instead of inline in the card — see
-            SwapProgressDrawer below. This link is the reopen affordance for
-            when a user closes the drawer mid-swap; it's never the only way
-            to see progress since the drawer auto-opens at the start of
-            every run. */}
+        </section>
         {busy && !progressDrawerOpen && (
           <button
             onClick={() => setProgressDrawerOpen(true)}
-            className="self-start text-sm font-medium text-accent transition-opacity hover:opacity-80"
+            className="flex items-center gap-1 self-start text-sm font-medium text-accent hover:underline"
           >
-            View progress →
+            View progress <ArrowRight className="size-4" aria-hidden="true" />
           </button>
         )}
 
         {message && (
           <p
-            className={`rounded-xl px-3 py-2 text-sm ${
+            data-testid="swap-message"
+            className={`rounded-lg px-3 py-2 text-sm ${
               isError
                 ? "border border-danger-soft bg-danger-soft text-danger"
                 : isDone
@@ -1100,56 +1055,15 @@ export function SwapPageClient() {
             feedback. Only renders once step reaches "done". */}
         <SwapSuccessRewards isActive={busy} isDone={isDone} swapId={swapId} />
 
-        <Link
-          href="/dashboard"
-          className="flex items-center gap-1.5 self-start text-sm font-medium text-ink-muted transition-colors hover:text-accent"
-        >
-          View points &amp; referrals
-          <span aria-hidden="true">→</span>
-        </Link>
-        {/* Real internal link (2026-08-11, SEO pass) — this page had zero
-            outbound links to the one blog post that explains what a
-            cross-chain swap actually does under the hood; a first-time
-            visitor unsure what "swap" even means here had no path to that
-            explainer short of finding /blog on their own. */}
-        <Link
-          href="/blog/how-cross-chain-swaps-work"
-          className="flex items-center gap-1.5 self-start text-sm font-medium text-ink-muted transition-colors hover:text-accent"
-        >
-          How does a cross-chain swap actually work?
-          <span aria-hidden="true">→</span>
-        </Link>
+        <SwapTrustRow />
       </div>
-
-      <div className="mx-auto w-full max-w-lg lg:sticky lg:top-6 lg:mx-0">
-        <PointsSummaryCard refreshKey={isDone ? swapId : null} />
-      </div>
-      </div>
-
-      {/* Consolidated (2026-08-11 site-wide audit) — this used to be 4 big
-          full-width cards, each with its own big accent CTA pill, the exact
-          same "competing CTAs" anti-pattern found and fixed on the
-          homepage. A first-time visitor's one real goal on THIS page is
-          connecting a wallet and swapping — these are real, useful
-          secondary tools, but they shouldn't visually compete with that.
-          Reuses the same shared MORE_TOOLS list + compact tile pattern the
-          homepage now uses, for real cross-page consistency. */}
-      <div className="mx-auto flex w-full max-w-lg flex-col gap-3">
-        <h2 className="px-1 text-sm font-semibold text-ink-muted">More tools</h2>
-        {/* 2026-08-12 (de-generic-ify pass, item 5) — same gap-px
-            structural-grid treatment as the homepage's identical MORE_TOOLS
-            tile row (app/page.tsx) — see PLAN.md's "de-AI-ify" entry. */}
-        <div className="grid grid-cols-3 gap-px border border-hairline bg-hairline sm:grid-cols-5">
+      <div className="mx-auto flex w-full min-w-0 max-w-[480px] flex-col gap-3 pt-4">
+        <h2 className="px-1 text-sm font-semibold text-ink">More tools</h2>
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
           {MORE_TOOLS.map((tool) => (
-            <Link
-              key={tool.href}
-              href={tool.href}
-              className="flex flex-col items-center gap-2 bg-surface px-2 py-4 text-center transition-colors duration-100 hover:bg-surface-hover"
-            >
-              <span aria-hidden="true" className="text-xl">
-                {tool.icon}
-              </span>
-              <span className="text-[11px] font-medium text-ink-muted">{tool.label}</span>
+            <Link key={tool.href} href={tool.href} className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl border border-hairline bg-surface px-2 py-3 text-center transition-colors hover:bg-surface-hover">
+              <tool.icon className="size-5 text-ink-muted" aria-hidden="true" />
+              <span className="text-xs font-medium text-ink-muted">{tool.label}</span>
             </Link>
           ))}
         </div>
@@ -1167,13 +1081,14 @@ export function SwapPageClient() {
       {reviewOpen && sellToken && buyToken && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm" onClick={() => setReviewOpen(false)}>
           <div
-            className="flex w-full max-w-sm flex-col gap-3 rounded-2xl border border-hairline bg-surface p-5 shadow-xl"
+            role="dialog" aria-modal="true" aria-labelledby="review-swap-title"
+            className="flex w-full max-w-md flex-col gap-3 rounded-2xl border border-hairline bg-surface p-5 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-ink">Review swap</h2>
-              <button onClick={() => setReviewOpen(false)} className="text-ink-faint hover:text-ink" aria-label="Close">
-                ✕
+              <h2 id="review-swap-title" className="text-base font-semibold text-ink">Review swap</h2>
+              <button onClick={() => setReviewOpen(false)} aria-label="Close" className="flex size-9 items-center justify-center rounded-lg text-ink-muted hover:bg-surface-hover hover:text-ink">
+                <X className="size-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -1287,7 +1202,7 @@ export function SwapPageClient() {
                 if (isBtcPair) runBtcSwap();
                 else runSwap();
               }}
-              className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink transition-all hover:brightness-110 active:scale-[0.98]"
+              className="flex h-12 items-center justify-center rounded-xl bg-accent px-4 text-base font-semibold text-accent-ink transition-colors hover:bg-accent/90"
             >
               Confirm swap
             </button>

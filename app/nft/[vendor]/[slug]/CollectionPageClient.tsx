@@ -1,5 +1,7 @@
 "use client";
 
+import { X } from "lucide-react";
+
 // 2026-08-05 (SSR conversion, real user request) — split out of page.tsx,
 // which is now a Server Component fetching the header + first listings page
 // directly (same pattern app/nft/page.tsx already used for browse, and the
@@ -739,7 +741,7 @@ export function CollectionPageClient({
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold text-ink">Filters</h2>
               <button onClick={() => setMobileFiltersOpen(false)} className="text-ink-faint hover:text-ink" aria-label="Close">
-                ✕
+                <X className="size-4" aria-hidden="true" />
               </button>
             </div>
             <NftTraitFilters listings={listings} selection={traitSelection} onChange={setTraitSelection} />

@@ -1,5 +1,7 @@
 "use client";
 
+import { Check } from "lucide-react";
+
 import { useCallback, useMemo, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { PublicKey, Transaction, VersionedTransaction } from "@solana/web3.js";
@@ -333,7 +335,7 @@ export function DustSweeperClient() {
       <AppHeader />
       <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
         <div className="flex flex-col gap-1 px-1">
-          <h1 className="font-display text-2xl font-normal text-ink">🧹 Dust Sweeper</h1>
+          <h1 className="font-display text-2xl font-normal text-ink">Dust Sweeper</h1>
           <p className="text-sm text-ink-muted">
             Find small stranded token balances on Solana and EVM chains, and consolidate them into one token in a
             guided flow. Also reclaims real rent SOL from empty Solana token accounts.
@@ -433,13 +435,13 @@ export function DustSweeperClient() {
                 disabled={sweeping || (selectedHoldings.length === 0 && zeroAccounts.length === 0)}
                 className="self-start rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink transition-all hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
               >
-                {sweeping ? "Sweeping…" : "⚡ Sweep all dust"}
+                {sweeping ? "Sweeping…" : "Sweep all dust"}
               </button>
 
               {selectedSolanaDust.length > 0 && (
                 <div className="mt-3 flex flex-col gap-1.5 border-t border-hairline pt-3">
                   <p className="text-xs text-ink-faint">
-                    🌀 Or vacuum {selectedSolanaDust.length} Solana token{selectedSolanaDust.length === 1 ? "" : "s"} with ONE
+                    Or vacuum {selectedSolanaDust.length} Solana token{selectedSolanaDust.length === 1 ? "" : "s"} with ONE
                     signature — a relayer sweeps + converts to SOL and sends it back to this wallet automatically (up to once
                     daily).
                   </p>
@@ -448,7 +450,7 @@ export function DustSweeperClient() {
                     disabled={vacuuming}
                     className="self-start rounded-full border border-accent px-4 py-1.5 text-xs font-semibold text-accent transition-all hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    {vacuuming ? "Authorizing…" : "🌀 Vacuum with 1 signature"}
+                    {vacuuming ? "Authorizing…" : "Vacuum with 1 signature"}
                   </button>
                   {vacuumMessage && <p className="text-xs text-ink-muted">{vacuumMessage}</p>}
                 </div>
@@ -462,10 +464,10 @@ export function DustSweeperClient() {
                     <span className="text-ink">{r.label}</span>
                     <span
                       className={
-                        r.status === "done" ? "text-emerald-500" : r.status === "failed" ? "text-red-500" : "text-ink-faint"
+                        r.status === "done" ? "text-success" : r.status === "failed" ? "text-danger" : "text-ink-faint"
                       }
                     >
-                      {r.status === "pending" ? "Waiting…" : r.status === "running" ? r.message ?? "Working…" : r.status === "done" ? "Swept ✓" : r.message ?? "Failed"}
+                      {r.status === "pending" ? "Waiting…" : r.status === "running" ? r.message ?? "Working…" : r.status === "done" ? <span className="inline-flex items-center gap-1">Swept<Check className="size-3.5" aria-hidden="true" /></span> : r.message ?? "Failed"}
                     </span>
                   </div>
                 ))}

@@ -6,7 +6,7 @@ import { TokenSelectModal, type SelectedToken } from "@/app/components/TokenSele
 import { toAtomicAmount } from "@/lib/client/amount";
 import { normalizeSolanaSourceMint } from "@/lib/client/constants";
 import type { TokenListItem } from "@/lib/chains/types";
-import { chainBrandColor } from "@/lib/chainBrandColors";
+import { ChevronDown, ArrowDownUp, CircleAlert, Check, KeyRound, ShieldCheck, Fuel } from "lucide-react";
 import { RoutePathVisualizer } from "@/app/components/RoutePathVisualizer";
 import { BTC_CHAIN_ID, SUI_CHAIN_ID, btcFlowCurrency } from "@/lib/chains/swapChains";
 import { generateFreshSolanaWallet, generateFreshEvmWallet, type FreshWallet } from "@/lib/client/generateFreshWallet";
@@ -20,7 +20,7 @@ function shortenAddress(address: string): string {
   return `${address.slice(0, 4)}…${address.slice(-4)}`;
 }
 
-function TokenPill({ token, onClick }: { token: SelectedToken | null; onClick: () => void }) {
+function TokenPill({ token, onClick, testId }: { token: SelectedToken | null; onClick: () => void; testId?: string }) {
   // min-h-11 on both branches (2026-09-01, PSI/CLS audit) -- Lighthouse's
   // cls-culprits-insight identified this exact button as the dominant
   // layout-shift source on /swap: the Sell side starts with no token
@@ -35,25 +35,25 @@ function TokenPill({ token, onClick }: { token: SelectedToken | null; onClick: (
     return (
       <button
         onClick={onClick}
-        className="flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink transition-all hover:brightness-110 active:scale-[0.96]"
+        data-testid={testId}
+        className="flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent/90"
       >
-        Select token <span aria-hidden="true">›</span>
+        Select token <ChevronDown className="size-4" aria-hidden="true" />
       </button>
     );
   }
   return (
     <button
       onClick={onClick}
-      className="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-hairline bg-surface-hover px-3 py-1.5 transition-all hover:border-accent/40 active:scale-[0.96]"
+      data-testid={testId}
+      className="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-hairline bg-surface py-1 pl-1 pr-2.5 shadow-sm transition-colors hover:bg-canvas"
     >
-      <TokenIcon logoURI={token.logoURI} symbol={token.symbol} chainIconUrl={token.chainIconUrl} size={32} />
+      <TokenIcon logoURI={token.logoURI} symbol={token.symbol} chainIconUrl={token.chainIconUrl} size={28} />
       <span className="text-left">
-        <span className="block text-sm font-semibold leading-tight text-ink">{token.symbol}</span>
+        <span className="block text-[15px] font-semibold leading-tight text-ink">{token.symbol}</span>
         <span className="block text-xs leading-tight text-ink-faint">{token.chainDisplayName}</span>
       </span>
-      <span className="text-ink-faint" aria-hidden="true">
-        ›
-      </span>
+      <ChevronDown className="size-4 shrink-0 text-ink-faint" aria-hidden="true" />
     </button>
   );
 }
@@ -374,17 +374,21 @@ export function SwapPanel({
       {/* focus-within glow (2026-08-06 visual pass) — the amount input itself
           has no border of its own (bg-transparent, outline-none by design),
           so the halo goes on the card that visually contains it instead. */}
-      <div className="rounded-2xl border border-hairline bg-surface p-4 shadow-sm transition-shadow focus-within:shadow-[0_0_0_3px_var(--accent-soft)]">
-        <p className="mb-2 text-sm text-ink-faint">Sell</p>
-        <div className="flex items-center justify-between gap-2">
+      <div data-testid="sell-card" className="rounded-xl bg-surface-hover p-4 transition-shadow focus-within:ring-2 focus-within:ring-accent/30">
+        <div className="mb-1 flex min-h-6 items-center justify-between gap-2 text-sm"><span className="font-medium text-ink-muted">Sell</span>
+          {sellBalance != null && <div className="flex items-center gap-1.5"><span className="num text-xs text-ink-faint">{sellBalanceLoading ? "…" : `Balance ${sellBalance.toLocaleString(undefined, { maximumFractionDigits: 6 })}`}</span><button onClick={handleMax} className="rounded-md px-1.5 py-0.5 text-xs font-semibold text-accent hover:bg-accent-soft">Max</button></div>}
+        </div>
+        <div className="flex items-center justify-between gap-3">
           <input
-            className="num w-1/2 min-w-0 bg-transparent text-3xl font-semibold text-ink outline-none placeholder:text-ink-faint"
+            className="num min-h-11 w-full min-w-0 bg-transparent text-[32px] font-semibold leading-tight text-ink outline-none focus-visible:outline-none placeholder:text-ink-faint"
             placeholder="0"
+            data-testid="sell-amount"
+            aria-label="Sell amount"
             inputMode="decimal"
             value={sellAmount}
             onChange={(e) => onSellAmountChange(e.target.value)}
           />
-          <TokenPill token={sellToken} onClick={() => setSellModalOpen(true)} />
+          <TokenPill testId="sell-token-pill" token={sellToken} onClick={() => setSellModalOpen(true)} />
         </div>
         {/* Sell-side USD, 2026-08-18: Solana and EVM sell tokens price
             themselves client-side (sellAmountUsd, above, via
@@ -394,63 +398,38 @@ export function SwapPanel({
         {sellToken &&
           (sellToken.chainId === BTC_CHAIN_ID || sellToken.chainId === SUI_CHAIN_ID ? (
             isBtcPair && (
-              <p className="num mt-2 text-sm text-ink-faint">
+              <p className="num mt-1 text-sm text-ink-faint">
                 {hasValidInput && preview?.sourceAmountUsd ? `$${preview.sourceAmountUsd}` : "$0.00"}
               </p>
             )
           ) : (
-            <p className="num mt-2 text-sm text-ink-faint">{sellAmountUsd ? `$${sellAmountUsd}` : "$0.00"}</p>
+            <p className="num mt-1 text-sm text-ink-faint">{sellAmountUsd ? `$${sellAmountUsd}` : "$0.00"}</p>
           ))}
-        {/* Real gap fixed 2026-08-03: no balance shown for the Sell token at
-            all before this, and no "Max" shortcut — Solana-only for now,
-            see the sellBalance prop's doc comment above. */}
-        {sellBalance != null && (
-          <div className="mt-2 flex items-center justify-end gap-1.5 text-xs text-ink-faint">
-            <span className="num">{sellBalanceLoading ? "…" : `Balance: ${sellBalance.toLocaleString(undefined, { maximumFractionDigits: 6 })}`}</span>
-            <button onClick={handleMax} className="font-semibold text-accent transition-opacity hover:opacity-80">
-              Max
-            </button>
-          </div>
-        )}
+      </div>
+      <div className="relative z-10 -my-3.5 flex justify-center">
+        <button onClick={onFlip} data-testid="flip-button" aria-label="Flip sell/buy" className="flex size-11 items-center justify-center rounded-xl border-4 border-surface bg-surface-hover text-ink-muted transition-colors hover:text-ink"><ArrowDownUp className="size-4" aria-hidden="true" /></button>
       </div>
 
-      {/* Gradient ring encodes the sell→buy chain pair (2026-08-06 visual
-          pass) — real per-chain brand colors (lib/chainBrandColors.ts), not
-          decorative-only; falls back to the accent color when a chain isn't
-          in the registry, so it never renders a wrong/fabricated color. */}
-      <div className="relative z-10 flex justify-center" style={{ marginTop: -18, marginBottom: -18 }}>
-        <div
-          className="rounded-xl p-[1.5px] shadow-sm transition-all"
-          style={{
-            background: `linear-gradient(135deg, ${chainBrandColor(sellToken?.chainId)}, ${chainBrandColor(buyToken?.chainId)})`,
-          }}
-        >
-          <button
-            onClick={onFlip}
-            className="group flex h-10 w-10 items-center justify-center rounded-[10px] border border-hairline bg-surface text-ink-muted transition-all hover:text-accent active:scale-90"
-            aria-label="Flip sell/buy"
-          >
-            <span className="inline-block transition-transform duration-200 group-hover:rotate-180">↓</span>
-          </button>
-        </div>
-      </div>
-
-      <div className="rounded-2xl border border-hairline bg-surface p-4 pt-6 shadow-sm">
-        <p className="mb-2 text-sm text-ink-faint">Buy</p>
-        <div className="flex items-center justify-between gap-2">
+      <div data-testid="buy-card" className="rounded-xl bg-surface-hover p-4 transition-shadow focus-within:ring-2 focus-within:ring-accent/30">
+        <div className="mb-1 flex min-h-6 items-center justify-between gap-2 text-sm"><span className="font-medium text-ink-muted">Buy</span></div>
+        <div className="flex items-center justify-between gap-3">
           <input
-            className="num w-1/2 min-w-0 bg-transparent text-3xl font-semibold text-ink-muted outline-none placeholder:text-ink-faint"
+            className="num min-h-11 w-full min-w-0 bg-transparent text-[32px] font-semibold leading-tight text-ink outline-none focus-visible:outline-none placeholder:text-ink-faint"
             placeholder="0"
+            data-testid="buy-amount"
+            aria-label="Estimated amount received"
             value={hasValidInput ? (previewLoading ? "…" : (preview?.destAmountFormatted ?? "")) : ""}
             readOnly
           />
-          <TokenPill token={buyToken} onClick={() => setBuyModalOpen(true)} />
+          <TokenPill testId="buy-token-pill" token={buyToken} onClick={() => setBuyModalOpen(true)} />
         </div>
-        <p className="num mt-2 text-sm text-ink-faint">
+        <p className="num mt-1 text-sm text-ink-faint">
           {hasValidInput && preview?.destAmountUsd ? `$${preview.destAmountUsd}` : "$0.00"}
         </p>
+      </div>
+      <div className="flex flex-col gap-3 px-2 pb-1 pt-3 empty:hidden">
         {hasValidInput && !previewLoading && preview?.error && (
-          <p className="mt-2 rounded-xl border border-danger-soft bg-danger-soft px-3 py-2 text-xs text-danger">{preview.error}</p>
+          <p data-testid="preview-error" className="flex items-start gap-2 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger"><CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" /><span>{preview.error}</span></p>
         )}
 
         {/* Route Auditor (2026-08-09) — real fields both Relay and Jupiter
@@ -458,60 +437,32 @@ export function SwapPanel({
             (totalImpact/timeEstimate/routePlan), previously discarded. No
             synthetic "confidence score" — see lib/chains/routeAudit.ts's
             doc comment for why that would be fabricated precision. */}
-        {hasValidInput && preview?.routeAudit && (preview.routeAudit.priceImpactPct !== null || preview.routeAudit.timeEstimateSeconds !== null) && (
-          <div className="mt-2">
-            <button
-              type="button"
-              onClick={() => setRouteAuditOpen((v) => !v)}
-              className="flex items-center gap-1 text-xs font-medium text-ink-faint hover:text-ink-muted"
-            >
-              🔍 Route details
-              <span aria-hidden="true" className={`text-[9px] transition-transform ${routeAuditOpen ? "rotate-180" : ""}`}>
-                ▾
-              </span>
+        {hasValidInput && !previewLoading && preview?.destAmountFormatted && Number(sellAmount) > 0 && sellToken && buyToken && (
+          <div className="rounded-lg border border-hairline">
+            <button type="button" data-testid="route-details-toggle" aria-expanded={routeAuditOpen} onClick={() => setRouteAuditOpen((v) => !v)} className="flex min-h-11 w-full items-center justify-between gap-2 px-3 text-sm text-ink-muted hover:text-ink">
+              <span className="num truncate">1 {sellToken.symbol} ≈ {new Intl.NumberFormat("en-US", { maximumSignificantDigits: 6 }).format(Number(preview.destAmountFormatted) / Number(sellAmount))} {buyToken.symbol}</span>
+              <ChevronDown className={`size-4 shrink-0 transition-transform ${routeAuditOpen ? "rotate-180" : ""}`} aria-hidden="true" />
             </button>
-            {routeAuditOpen && (
-              <div className="mt-1.5 flex flex-col gap-1 rounded-lg border border-hairline bg-surface-hover px-2.5 py-2 text-xs text-ink-muted">
-                {preview.routeAudit.priceImpactPct !== null && (
-                  <div className="flex justify-between">
-                    <span>Price impact</span>
-                    <span
-                      className={`num ${Math.abs(preview.routeAudit.priceImpactPct) > 1 ? "text-danger" : Math.abs(preview.routeAudit.priceImpactPct) > 0.3 ? "text-amber-500" : "text-ink"}`}
-                    >
-                      {preview.routeAudit.priceImpactPct > 0 ? "+" : ""}
-                      {preview.routeAudit.priceImpactPct.toFixed(3)}%
-                    </span>
-                  </div>
-                )}
-                {preview.routeAudit.timeEstimateSeconds !== null && (
-                  <div className="flex justify-between">
-                    <span>Est. time</span>
-                    <span className="num text-ink">~{preview.routeAudit.timeEstimateSeconds}s</span>
-                  </div>
-                )}
-                {preview.routeAudit.dexLabels.length > 0 && (
-                  <div className="flex justify-between gap-2">
-                    <span>Filled via</span>
-                    <span className="text-ink">{preview.routeAudit.dexLabels.join(", ")}</span>
-                  </div>
-                )}
-                <p className="mt-0.5 text-[10px] text-ink-faint">
-                  Real data from the route providers — not a synthetic score.
-                </p>
-              </div>
-            )}
+            {routeAuditOpen && <dl className="flex flex-col gap-2 border-t border-hairline px-3 py-3 text-[13px]">
+              {preview.routeAudit?.priceImpactPct != null && <div className="flex items-center justify-between gap-3"><dt className="text-ink-muted">Price impact</dt><dd className={`num text-right ${Math.abs(preview.routeAudit.priceImpactPct) > 1 ? "text-danger" : Math.abs(preview.routeAudit.priceImpactPct) > 0.3 ? "text-warning" : "text-ink"}`}>{preview.routeAudit.priceImpactPct > 0 ? "+" : ""}{preview.routeAudit.priceImpactPct.toFixed(3)}%</dd></div>}
+              {preview.routeAudit?.timeEstimateSeconds != null && <div className="flex items-center justify-between gap-3"><dt className="text-ink-muted">Est. time</dt><dd className="num text-right text-ink">~{preview.routeAudit.timeEstimateSeconds}s</dd></div>}
+              {preview.feeBreakdown?.map((leg) => <div key={leg.label} className="flex items-center justify-between gap-3"><dt className="text-ink-muted">{leg.label}</dt><dd className="num text-right text-ink">{leg.bps / 100}%{leg.amountUsd ? ` (~$${leg.amountUsd})` : ""}</dd></div>)}
+              {!!preview.routeAudit?.dexLabels.length && <div className="flex items-center justify-between gap-3"><dt className="text-ink-muted">Filled via</dt><dd className="num text-right text-ink">{preview.routeAudit.dexLabels.join(", ")}</dd></div>}
+              {!!preview.route?.length && <div className="flex items-center justify-between gap-3"><dt className="text-ink-muted">Route</dt><dd className="num text-right text-ink"><RoutePathVisualizer sellChainId={sellToken.chainId} buyChainId={buyToken.chainId} route={preview.route} /></dd></div>}
+            </dl>}
           </div>
         )}
 
         {isCrossChain && (
-          <div className="mt-3 border-t border-hairline pt-3">
+          <div className="flex flex-col gap-1.5">
             <label className="flex flex-col gap-1 text-xs text-ink-muted">
               Destination address on {buyToken?.chainDisplayName}
               <input
-                className={`num rounded-lg border bg-surface px-2 py-1.5 text-sm text-ink outline-none transition-colors ${
+                className={`rounded-lg border bg-surface px-3 py-2.5 font-mono text-sm text-ink outline-none transition-colors ${
                   destAddressError ? "border-danger" : "border-hairline focus:border-accent"
                 }`}
-                placeholder="0x…"
+                data-testid="dest-address"
+                placeholder={buyToken?.chainId === SOLANA_CHAIN_ID ? "Solana wallet address" : buyToken?.chainId === BTC_CHAIN_ID ? "Bitcoin address (bc1…)" : buyToken?.chainId === SUI_CHAIN_ID ? "Sui address (0x…)" : "0x… wallet address"}
                 value={destAddress}
                 onChange={(e) => onDestAddressChange(e.target.value)}
               />
@@ -519,7 +470,7 @@ export function SwapPanel({
                   previously only surfaced as a generic error after clicking
                   Swap and starting the flow — now flagged inline, before
                   the user commits to anything. */}
-              {destAddressError && <span className="text-[11px] text-danger">{destAddressError}</span>}
+              {destAddressError && <span data-testid="dest-address-error" className="text-xs text-danger">{destAddressError}</span>}
             </label>
 
             {/* Multi-wallet auto-fill (2026-08-07, same idea as Relay's own
@@ -529,14 +480,14 @@ export function SwapPanel({
                 unchanged from before. */}
             {ownDestAddress &&
               (destAddress === ownDestAddress ? (
-                <p className="mt-1 flex items-center gap-1 text-[11px] text-ink-faint">
-                  <span aria-hidden="true">✓</span> Auto-filled from your connected {buyToken?.chainDisplayName} wallet
+                <p className="mt-1 flex items-center gap-1 text-xs text-ink-faint">
+                  <Check className="size-3.5" aria-hidden="true" /> Auto-filled from your connected {buyToken?.chainDisplayName} wallet
                 </p>
               ) : (
                 <button
                   type="button"
                   onClick={onUseOwnDestAddress}
-                  className="mt-1 w-fit text-[11px] font-medium text-accent hover:underline"
+                  className="mt-1 w-fit text-xs font-medium text-accent hover:underline"
                 >
                   Use my connected {buyToken?.chainDisplayName} wallet ({shortenAddress(ownDestAddress)}) instead
                 </button>
@@ -560,13 +511,13 @@ export function SwapPanel({
                   setFreshWallet(wallet);
                   setFreshWalletSaved(false);
                 }}
-                className="mt-1 w-fit text-[11px] font-medium text-accent hover:underline"
+                className="flex w-fit items-center gap-1.5 text-xs font-medium text-accent hover:underline"
               >
-                👻 Generate a fresh, unlinked wallet instead
+                <KeyRound className="size-3.5" aria-hidden="true" /> Generate a fresh, unlinked wallet instead
               </button>
             )}
             {freshWallet && (
-              <div className="mt-2 flex flex-col gap-2 rounded-lg border border-hairline bg-surface-hover p-2.5 text-[11px]">
+              <div className="mt-2 flex flex-col gap-2 rounded-lg border border-hairline bg-surface-hover p-2.5 text-xs">
                 <p className="text-ink-muted">
                   New address — breaks the direct on-chain link to your source wallet. This is not shown again; save the private
                   key now or you&apos;ll lose access to it.
@@ -591,14 +542,14 @@ export function SwapPanel({
                       onDestAddressChange(freshWallet.address);
                       setFreshWallet(null);
                     }}
-                    className="rounded-lg bg-accent px-2 py-1 font-semibold text-accent-ink disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded-lg bg-accent px-3 py-1.5 font-semibold text-accent-ink disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Use this address
                   </button>
                   <button
                     type="button"
                     onClick={() => setFreshWallet(null)}
-                    className="rounded-lg border border-hairline px-2 py-1 font-medium text-ink-muted"
+                    className="rounded-lg border border-hairline px-3 py-1.5 font-medium text-ink-muted"
                   >
                     Discard
                   </button>
@@ -615,13 +566,14 @@ export function SwapPanel({
             since probing an arbitrary destination address's balance on an
             arbitrary EVM chain isn't a capability this app has. */}
         {hasValidInput && preview?.autoRefuelAvailable && (
-          <label className="mt-3 flex items-center justify-between gap-2 border-t border-hairline pt-3 text-xs text-ink-muted">
-            <span>Add ~$2 destination gas so you can use your new tokens immediately</span>
+          <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm text-ink-muted">
+            <span className="flex items-center gap-2"><Fuel className="size-4 shrink-0 text-ink-faint" aria-hidden="true" />Add ~$2 of destination gas so you can use your tokens right away</span>
             <input
               type="checkbox"
+              data-testid="auto-refuel"
               checked={autoRefuel}
               onChange={(e) => onAutoRefuelChange(e.target.checked)}
-              className="h-4 w-4 shrink-0 accent-[var(--accent)]"
+              className="size-4 shrink-0 accent-[var(--accent)]"
             />
           </label>
         )}
@@ -632,21 +584,18 @@ export function SwapPanel({
             the EVM/Flashbots side isn't offered — standard injected
             wallets don't expose the raw-signed-tx capability it needs). */}
         {hasValidInput && sellToken?.chainId === SOLANA_CHAIN_ID && (
-          <label className="mt-3 flex items-center justify-between gap-2 border-t border-hairline pt-3 text-xs text-ink-muted">
-            <span>🛡️ Route via Jito — avoid public mempool (MEV protection)</span>
+          <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm text-ink-muted">
+            <span className="flex items-center gap-2"><ShieldCheck className="size-4 shrink-0 text-ink-faint" aria-hidden="true" />MEV protection — route via Jito, skip the public mempool</span>
             <input
               type="checkbox"
+              data-testid="mev-shield"
               checked={mevShield}
               onChange={(e) => onMevShieldChange(e.target.checked)}
-              className="h-4 w-4 shrink-0 accent-[var(--accent)]"
+              className="size-4 shrink-0 accent-[var(--accent)]"
             />
           </label>
         )}
       </div>
-
-      {hasValidInput && preview?.route && preview.route.length > 0 && sellToken && buyToken && (
-        <RoutePathVisualizer sellChainId={sellToken.chainId} buyChainId={buyToken.chainId} route={preview.route} />
-      )}
 
       <TokenSelectModal
         open={sellModalOpen}

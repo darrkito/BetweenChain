@@ -231,14 +231,28 @@ export async function GET(req: Request) {
 
     return NextResponse.json(result);
   } catch (err) {
-    // Relay returns NO_SWAP_ROUTES_FOUND for amounts below its routing minimum
-    // (~$0.25, e.g. < 0.0001 ETH) -- tell the user that instead of a generic error.
-    const tooSmall = err instanceof Error && err.message.includes("NO_SWAP_ROUTES_FOUND");
-    return safeErrorResponse(
-      "quote/preview",
-      err,
-      tooSmall ? 422 : 502,
-      tooSmall ? "Amount too small to route -- try a larger amount." : undefined,
-    );
+    const msg = err instanceof Error ? err.message : "";
+    // Relay AMOUNT_TOO_LOW: below its routing minimum; the message names it
+    // (e.g. "Amount must be greater than 0.00001615 ETH (~$0.03)").
+    if (msg.includes("AMOUNT_TOO_LOW")) {
+      const min = msg.match(/greater than ([\d.]+ [A-Za-z0-9]+)/)?.[1];
+      return safeErrorResponse(
+        "quote/preview",
+        err,
+        422,
+        min ? `Amount too small to route — minimum is ${min}.` : "Amount too small to route — try a larger amount.",
+      );
+    }
+    // Relay NO_SWAP_ROUTES_FOUND: no solver route for this pair/amount right now.
+    // Seen transiently for normal amounts — not an amount-size problem.
+    if (msg.includes("NO_SWAP_ROUTES_FOUND")) {
+      return safeErrorResponse(
+        "quote/preview",
+        err,
+        503,
+        "No route available for this pair right now. Try again in a moment or adjust the amount.",
+      );
+    }
+    return safeErrorResponse("quote/preview", err, 502);
   }
 }

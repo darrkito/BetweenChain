@@ -1,3 +1,4 @@
+import { Lock, ArrowLeftRight, ArrowRight, Image as ImageIcon, Award } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,8 +7,6 @@ import { QuotePreviewWidget } from "@/app/components/QuotePreviewWidget";
 import { QuickPairChips } from "@/app/components/QuickPairChips";
 import { RecentPairChips } from "@/app/components/RecentPairChips";
 import { Reveal } from "@/app/components/Reveal";
-import { TrustBar } from "@/app/components/TrustBar";
-import { StatsBar } from "@/app/components/StatsBar";
 import { NftImage } from "@/app/components/NftImage";
 import { JsonLd, faqPageSchema } from "@/lib/seo/jsonld";
 import { FAQ_ITEMS } from "@/lib/content/faq";
@@ -108,7 +107,7 @@ export default async function LandingPage() {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
           <div className="flex flex-col gap-5">
             <h1 className="max-w-xl font-display text-4xl font-normal tracking-tight text-ink sm:text-5xl">
-              All the blockchains, <span className="text-accent">zero manual bridging.</span>
+              All the blockchains, <span className="text-ink-muted">zero manual bridging.</span>
             </h1>
             <p className="max-w-lg text-base text-ink-muted sm:text-lg">
               Swap tokens and buy NFTs across Solana, Ethereum, and Sui — no bridging, no manual steps, ever.
@@ -117,12 +116,7 @@ export default async function LandingPage() {
                 claim is already true and already shipped (the destination-
                 address-lock + on-chain re-verification behavior this links to),
                 just previously buried in a blog post nobody reached from here. */}
-            <p className="max-w-md text-xs text-ink-faint">
-              🔒 Destination address locked at quote time, re-verified on-chain before every swap completes.{" "}
-              <Link href="/blog/swap-security-101" className="font-medium text-accent hover:underline">
-                How it works →
-              </Link>
-            </p>
+            <p className="flex max-w-md items-start gap-2 text-sm text-ink-muted"><Lock className="mt-0.5 size-4 shrink-0 text-ink-faint" aria-hidden="true" /><span>Destination address locked at quote time, re-verified on-chain before every swap completes.{" "}<Link href="/blog/swap-security-101" className="font-medium text-accent hover:underline">How it works</Link></span></p>
             {/* Real, verifiable wallet-support line, text-only (2026-08-11) —
                 deliberately NOT a logo row: this app has no static wallet-logo
                 list anywhere (Solana wallets come from live Wallet Standard
@@ -146,10 +140,6 @@ export default async function LandingPage() {
                 (2026-08-18 retention pass — see RecentPairChips.tsx). */}
             <RecentPairChips />
           </div>
-        </div>
-        <div className="flex flex-col items-center gap-4">
-          <TrustBar />
-          <StatsBar />
         </div>
       </section>
 
@@ -178,18 +168,9 @@ export default async function LandingPage() {
             href={FEATURES[0].href}
             className="group flex h-full flex-col justify-between gap-6 bg-surface p-7 transition-colors duration-100 hover:bg-surface-hover"
           >
-            {/* 2026-08-12 (de-generic-ify pass): the rounded-xl bg-accent-soft
-                icon box is gone — replaced with a monospace index tag (this
-                app's own JetBrains Mono / --ink-faint tokens, already used
-                for numeric data elsewhere via the `.num` utility) plus the
-                same glyph rendered inline instead of boxed. See PLAN.md's
-                "de-AI-ify" entry. */}
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs text-ink-faint">[01]</span>
-                <span aria-hidden="true" className="text-lg text-accent">
-                  ⇄
-                </span>
+                <ArrowLeftRight className="size-5 text-accent" aria-hidden="true" />
               </div>
               <h2 className="font-display text-2xl font-normal text-ink">{FEATURES[0].title}</h2>
               <p className="max-w-md text-sm text-ink-muted">{FEATURES[0].description}</p>
@@ -209,13 +190,11 @@ export default async function LandingPage() {
               ].map((chain, i, arr) => (
                 <div key={chain.label} className="flex items-center gap-3">
                   <div className="flex flex-col items-center gap-1.5">
-                    <Image src={chain.icon} alt="" width={36} height={36} className="rounded-full ring-4 ring-accent-soft" />
+                    <Image src={chain.icon} alt="" width={36} height={36} className="rounded-full ring-4 ring-surface-hover" />
                     <span className="text-[11px] font-medium uppercase tracking-wide text-ink-faint">{chain.label}</span>
                   </div>
                   {i < arr.length - 1 && (
-                    <span className="mb-4 text-ink-faint" aria-hidden="true">
-                      ⇢
-                    </span>
+                    <ArrowRight className="mb-4 size-4 text-ink-faint" aria-hidden="true" />
                   )}
                 </div>
               ))}
@@ -223,9 +202,7 @@ export default async function LandingPage() {
 
             <span className="text-sm font-medium text-accent">
               {FEATURES[0].cta}{" "}
-              <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">
-                →
-              </span>
+              <ArrowRight className="inline size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </span>
           </Link>
         </Reveal>
@@ -238,18 +215,13 @@ export default async function LandingPage() {
                 className="group flex h-full flex-col gap-2 bg-surface p-5 transition-colors duration-100 hover:bg-surface-hover"
               >
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs text-ink-faint">{i === 0 ? "[02]" : "[03]"}</span>
-                  <span aria-hidden="true" className="text-lg text-accent">
-                    {i === 0 ? "◆" : "✦"}
-                  </span>
+                  {i === 0 ? <ImageIcon className="size-5 text-accent" aria-hidden="true" /> : <Award className="size-5 text-accent" aria-hidden="true" />}
                 </div>
                 <h2 className="text-base font-semibold text-ink">{f.title}</h2>
                 <p className="flex-1 text-sm text-ink-muted">{f.description}</p>
                 <span className="text-sm font-medium text-accent">
                   {f.cta}{" "}
-                  <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">
-                    →
-                  </span>
+                  <ArrowRight className="inline size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </Link>
             </Reveal>
@@ -267,7 +239,7 @@ export default async function LandingPage() {
           <div className="flex items-center justify-between">
             <h2 className="font-display text-2xl font-normal text-ink">Trending NFT collections</h2>
             <Link href="/nft" className="text-sm font-medium text-accent hover:underline">
-              Browse all →
+              Browse all <ArrowRight className="inline size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </div>
           {/* 2026-08-12 (de-generic-ify pass): same gap-px structural-grid
@@ -305,7 +277,7 @@ export default async function LandingPage() {
         <div className="flex items-center justify-between">
           <h2 className="font-display text-2xl font-normal text-ink">Frequently asked questions</h2>
           <Link href="/faq" className="text-sm font-medium text-accent hover:underline">
-            See all →
+            See all <ArrowRight className="inline size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         </div>
         <div className="flex flex-col divide-y divide-hairline rounded-2xl border border-hairline bg-surface shadow-sm">
@@ -343,9 +315,7 @@ export default async function LandingPage() {
               href={tool.href}
               className="flex flex-col items-center gap-2 bg-surface px-3 py-5 text-center transition-colors duration-100 hover:bg-surface-hover"
             >
-              <span aria-hidden="true" className="text-2xl">
-                {tool.icon}
-              </span>
+              <tool.icon className="size-5 text-ink-muted" aria-hidden="true" />
               <span className="text-xs font-medium text-ink-muted">{tool.label}</span>
             </Link>
           ))}

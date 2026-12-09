@@ -1,3 +1,4 @@
+import { BrandMark, Wordmark } from "@/app/components/BrandMark";
 import Link from "next/link";
 import { SocialXLink } from "@/app/components/SocialXLink";
 import { MORE_TOOLS } from "@/lib/content/moreTools";
@@ -43,7 +44,7 @@ export function Footer() {
               href={tool.href}
               className="flex items-center gap-1 text-xs text-ink-faint transition-colors hover:text-accent"
             >
-              <span aria-hidden="true">{tool.icon}</span>
+              <tool.icon className="size-3.5" aria-hidden="true" />
               {tool.label}
             </Link>
           ))}
@@ -51,16 +52,8 @@ export function Footer() {
 
         <div className="flex flex-col items-center gap-4 pt-2 sm:flex-row sm:justify-between">
           <div className="flex items-center gap-2">
-            <svg width="20" height="20" viewBox="0 0 26 26" fill="none" aria-hidden="true" className="shrink-0">
-              <circle cx="6" cy="6" r="2.4" fill="var(--ink-faint)" />
-              <circle cx="20" cy="6" r="2.4" fill="var(--ink-faint)" />
-              <circle cx="6" cy="20" r="2.4" fill="var(--ink-faint)" />
-              <path d="M6 6 13 13M20 6 13 13M6 20 13 13" stroke="var(--ink-faint)" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
-              <circle cx="13" cy="13" r="4.2" fill="var(--accent)" />
-            </svg>
-            <span className="text-sm font-medium text-ink-muted">
-              Blockchains<span className="text-accent">.Click</span>
-            </span>
+            <BrandMark size={20} className="shrink-0" />
+            <Wordmark className="text-sm text-ink-muted" />
           </div>
 
           <div className="flex items-center gap-3">

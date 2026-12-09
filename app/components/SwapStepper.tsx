@@ -1,3 +1,5 @@
+import { X, Check } from "lucide-react";
+
 export interface SwapStep {
   key: string;
   label: string;
@@ -47,7 +49,7 @@ export function SwapStepper({
                         : "bg-surface-hover text-ink-faint"
                 }`}
               >
-                {isError ? "✕" : isDone ? "✓" : i + 1}
+                {isError ? <X className="size-3.5" aria-hidden="true" /> : isDone ? <Check className="size-3.5" aria-hidden="true" /> : i + 1}
               </div>
               <span
                 className={`whitespace-nowrap text-[11px] font-medium ${

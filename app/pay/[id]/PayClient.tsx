@@ -1,5 +1,7 @@
 "use client";
 
+import { CircleCheck } from "lucide-react";
+
 import { useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { useEvmWallet } from "@/lib/client/EvmWalletProvider";
@@ -92,7 +94,7 @@ export function PayClient({ link }: { link: PaymentLink }) {
       <AppHeader />
       <div className="mx-auto flex w-full max-w-md flex-col gap-4">
         <section className="flex flex-col gap-3 rounded-2xl border border-hairline bg-surface p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">⚡ ClickPay {link.label && `· ${link.label}`}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">ClickPay {link.label && `· ${link.label}`}</p>
           <div className="flex items-center gap-3">
             <TokenIcon logoURI={link.dest_token_logo_uri ?? ""} symbol={link.dest_token_symbol} size={36} />
             <div>
@@ -106,7 +108,7 @@ export function PayClient({ link }: { link: PaymentLink }) {
 
         {step === "done" ? (
           <section className="rounded-2xl border border-hairline bg-surface p-5 text-center shadow-sm">
-            <p className="text-2xl">✅</p>
+            <CircleCheck className="size-8 text-success" aria-hidden="true" />
             <p className="mt-2 text-sm font-semibold text-ink">Payment complete</p>
           </section>
         ) : (
@@ -159,7 +161,7 @@ export function PayClient({ link }: { link: PaymentLink }) {
               disabled={busy}
               className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink transition-all hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {!walletReady ? "Connect wallet" : busy ? "Working…" : quote ? `💳 Pay with ${sourceChain.label}` : "Get quote"}
+              {!walletReady ? "Connect wallet" : busy ? "Working…" : quote ? `Pay with ${sourceChain.label}` : "Get quote"}
             </button>
 
             <p className="text-[11px] leading-relaxed text-ink-faint">

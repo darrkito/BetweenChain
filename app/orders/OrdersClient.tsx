@@ -249,7 +249,7 @@ export function OrdersClient() {
       <AppHeader />
       <div className="mx-auto flex w-full max-w-md flex-col gap-4">
         <section className="flex flex-col gap-1">
-          <h1 className="font-display text-2xl font-normal text-ink">⏱️ Trigger Orders</h1>
+          <h1 className="font-display text-2xl font-normal text-ink">Trigger Orders</h1>
           <p className="text-sm text-ink-muted">
             Set a Solana price target or a recurring DCA schedule — filled automatically by Jupiter&apos;s own on-chain program and
             keeper network, even while you&apos;re offline. Non-custodial: your tokens stay in a Jupiter-controlled escrow, never with
@@ -396,7 +396,7 @@ export function OrdersClient() {
                   <p className="text-xs text-ink-faint">
                     {o.deliveryStatus === "pending" && `Waiting for fill — will auto-deliver to ${orderDestChain?.label ?? "destination"}.`}
                     {o.deliveryStatus === "delivering" && "Delivering automatically…"}
-                    {o.deliveryStatus === "delivered" && `Delivered automatically to ${orderDestChain?.label ?? "destination"} ✅`}
+                    {o.deliveryStatus === "delivered" && `Delivered automatically to ${orderDestChain?.label ?? "destination"}`}
                     {o.deliveryStatus === "failed" && `Automatic delivery failed: ${o.deliveryError ?? "unknown error"}`}
                   </p>
                 )}
@@ -411,7 +411,7 @@ export function OrdersClient() {
                   </button>
                 )}
                 {!filled && o.jupiterStatus.toLowerCase() !== "cancelled" && (
-                  <button onClick={() => cancelOrder(o.id)} disabled={busy} className="self-start text-xs font-medium text-red-500">
+                  <button onClick={() => cancelOrder(o.id)} disabled={busy} className="self-start text-xs font-medium text-danger">
                     Cancel
                   </button>
                 )}

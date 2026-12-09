@@ -1,5 +1,7 @@
 "use client";
 
+import { TriangleAlert, CircleCheck } from "lucide-react";
+
 import { useState } from "react";
 import { AppHeader } from "@/app/components/AppHeader";
 import { SWAP_CHAINS } from "@/lib/chains/swapChains";
@@ -71,7 +73,7 @@ export function BurnerShieldClient() {
       <AppHeader />
       <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
         <div className="flex flex-col gap-1 px-1">
-          <h1 className="font-display text-2xl font-normal text-ink">🛡️ Burner Shield</h1>
+          <h1 className="font-display text-2xl font-normal text-ink">Burner Shield</h1>
           <p className="text-sm text-ink-muted">
             Check a contract or token address for known risk flags before you sign anything — new dApp, unfamiliar token,
             an approval request you&apos;re unsure about.
@@ -114,7 +116,7 @@ export function BurnerShieldClient() {
             }`}
           >
             <p className={`text-sm font-semibold ${anyRisk ? "text-danger" : "text-accent"}`}>
-              {anyRisk ? "⚠️ Risk flags found — proceed with caution" : "✅ No known risk flags"}
+              <span className="flex items-center gap-1.5">{anyRisk ? <TriangleAlert className="size-4 text-warning" aria-hidden="true" /> : <CircleCheck className="size-4 text-success" aria-hidden="true" />}{anyRisk ? "Risk flags found — proceed with caution" : "No known risk flags"}</span>
             </p>
 
             {addressSecurity && addressSecurity.reasons.length > 0 && (

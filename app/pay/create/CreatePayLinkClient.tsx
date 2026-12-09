@@ -1,5 +1,7 @@
 "use client";
 
+import { Link2 } from "lucide-react";
+
 import { useState } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useEvmWallet } from "@/lib/client/EvmWalletProvider";
@@ -81,7 +83,7 @@ export function CreatePayLinkClient() {
       <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-6">
         <AppHeader />
         <div className="mx-auto flex w-full max-w-md flex-col items-center gap-4 py-10 text-center">
-          <p className="text-2xl">⚡</p>
+          <Link2 className="size-7 text-accent" aria-hidden="true" />
           <p className="text-sm font-semibold text-ink">Your ClickPay link is ready</p>
           <div className="flex w-full items-center gap-2 rounded-xl border border-hairline bg-surface-hover px-3 py-2">
             <span className="num flex-1 truncate text-sm text-ink">{createdUrl}</span>
@@ -105,7 +107,7 @@ export function CreatePayLinkClient() {
       <AppHeader />
       <div className="mx-auto flex w-full max-w-md flex-col gap-4">
         <div className="flex flex-col gap-1 px-1">
-          <h1 className="font-display text-2xl font-normal text-ink">⚡ Create a ClickPay link</h1>
+          <h1 className="font-display text-2xl font-normal text-ink">Create a ClickPay link</h1>
           <p className="text-sm text-ink-muted">
             Pick what you want to receive — the payer can pay from whatever they hold on any connected chain.
           </p>

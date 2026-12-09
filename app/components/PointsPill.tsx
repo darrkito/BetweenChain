@@ -1,5 +1,7 @@
 "use client";
 
+import { Award } from "lucide-react";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/client/AuthProvider";
@@ -45,10 +47,10 @@ export function PointsPill() {
   return (
     <Link
       href="/dashboard"
-      className="num hidden items-center gap-1.5 rounded-full border border-hairline bg-surface px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-accent/40 sm:flex"
+      className="num hidden items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-accent/40 sm:flex"
       title="View points & referrals"
     >
-      <span aria-hidden="true">✦</span>
+      <Award className="size-3.5" aria-hidden="true" />
       {balance.toLocaleString()}
     </Link>
   );

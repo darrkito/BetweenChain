@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { readRecentPairsFromStorage, type RecentPair } from "@/lib/client/useRecentPairs";
 import { swapChainForChainId } from "@/lib/chains/swapChains";
@@ -50,9 +51,7 @@ export function RecentPairChips() {
             >
               <Image src={sellChain.iconUrl} alt="" width={14} height={14} className="rounded-full" />
               <span>{p.sellSymbol}</span>
-              <span aria-hidden="true" className="text-ink-faint">
-                →
-              </span>
+              <ArrowRight className="size-3 text-ink-faint" aria-hidden="true" />
               <Image src={buyChain.iconUrl} alt="" width={14} height={14} className="rounded-full" />
               <span>{p.buySymbol}</span>
             </Link>

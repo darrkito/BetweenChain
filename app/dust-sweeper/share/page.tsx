@@ -41,7 +41,7 @@ export default async function DustSweeperSharePage({ searchParams }: Props) {
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-6">
       <AppHeader />
       <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-4 py-10 text-center">
-        <p className="text-sm font-semibold uppercase tracking-wide text-accent">🧹 Dust Recovered</p>
+        <p className="text-sm font-semibold uppercase tracking-wide text-accent">Dust Recovered</p>
         <p className="num font-display text-6xl font-semibold text-ink">${amountUsd}</p>
         <p className="text-sm text-ink-muted">
           unlocked from {tokenCount} stranded token{tokenCount === 1 ? "" : "s"} across chains

@@ -236,12 +236,7 @@ exists there at all). Full detail in `STATE.md`'s 2026-08-25/26 entry.
   sm:text-4xl` for marketing-weight pages like `/`, `/faq`, `/blog`) — every page
   should match this, checked during the 2026-08-11 site-wide audit after
   `/orders` was found to have drifted to a plain `text-xl font-semibold`.
-- **Explicit decision (2026-08-11)**: power-tool page `<h1>`s carry a leading emoji
-  (🧹 Dust Sweeper, 🚨 Evac Engine, 🛡️ Sentinel/Burner Shield, ⚖️ Rebalancer, ⏱️
-  Trigger Orders, 🎮 Games) while core pages don't (NFT Marketplace, Blog, FAQ,
-  Dashboard, Meme Radar). This is a deliberate "core product vs. extra tools"
-  differentiator now, not accidental drift — keep it that way; don't add or remove
-  emoji from either group without updating this note.
+- **Decision (2026-12-09, supersedes 2026-08-11):** no emoji anywhere in the UI — headings, buttons, nav, status text. Icons come from `lucide-react` only (decorative icons `aria-hidden`). Emoji read as unprofessional on a money-moving app.
 
 ## taste-skill audit (2026-09-11)
 
@@ -252,7 +247,8 @@ independently arrived at what the other three were being pushed toward:**
 - **Typography**: already resolved back on 2026-08-06 (see the top of this file) —
   Calistoga (display serif) + IBM Plex Sans (body) + JetBrains Mono (data), explicitly
   chosen after an Impeccable audit flagged Geist/Inter/Roboto/Fraunces/Plus Jakarta
-  Sans/Space Grotesk by name as overused. Nothing to change.
+  Sans/Space Grotesk by name as overused. Nothing to change. **Superseded 2026-12-09:** Calistoga + JetBrains Mono removed; IBM Plex Sans everywhere (headings semibold) + IBM Plex Mono for addresses; palette moved from lavender/indigo to neutral gray + one blue accent (see app/globals.css header).
+
 - **Gradients (Section 4.2/9.A)**: every gradient in the codebase is deliberate, not
   decorative — `.skeleton`'s shimmer (standard loading-state convention), `.step-beam`'s
   cross-chain "in-flight" progress sweep (documented reasoning, respects

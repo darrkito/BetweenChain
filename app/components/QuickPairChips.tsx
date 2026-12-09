@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { pairForSlug } from "@/lib/content/swapPairs";
 
@@ -26,9 +27,7 @@ export function QuickPairChips() {
         >
           <Image src={pair.from.iconUrl} alt="" width={14} height={14} className="rounded-full" />
           <span>{pair.from.label}</span>
-          <span aria-hidden="true" className="text-ink-faint">
-            →
-          </span>
+          <ArrowRight className="size-3 text-ink-faint" aria-hidden="true" />
           <Image src={pair.to.iconUrl} alt="" width={14} height={14} className="rounded-full" />
           <span>{pair.to.label}</span>
         </Link>

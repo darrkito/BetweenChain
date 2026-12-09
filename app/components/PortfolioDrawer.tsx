@@ -1,5 +1,7 @@
 "use client";
 
+import { Wallet, X } from "lucide-react";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
@@ -165,9 +167,9 @@ export function PortfolioDrawer() {
             <button
               onClick={() => setOpen(false)}
               aria-label="Close"
-              className="flex h-8 w-8 items-center justify-center rounded-full text-ink-faint transition-colors hover:bg-surface-hover hover:text-ink"
+              className="flex size-10 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-surface-hover hover:text-ink"
             >
-              ✕
+              <X className="size-4" aria-hidden="true" />
             </button>
           </div>
 
@@ -229,7 +231,7 @@ export function PortfolioDrawer() {
               onClick={() => setOpen(false)}
               className="rounded-xl border border-hairline bg-surface-hover px-3 py-2 text-center text-xs font-semibold text-accent transition-colors hover:border-accent/40"
             >
-              🧹 Got small stranded balances? Sweep dust →
+              Got small stranded balances? Sweep dust →
             </Link>
           )}
 
@@ -247,9 +249,9 @@ export function PortfolioDrawer() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Portfolio"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-hairline bg-surface text-ink-muted transition-all hover:border-accent/40 hover:text-accent active:scale-90"
+        className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface text-ink-muted transition-colors hover:bg-surface-hover hover:text-ink"
       >
-        <span aria-hidden="true">💼</span>
+        <Wallet className="size-4" aria-hidden="true" />
       </button>
 
       {mounted && drawer ? createPortal(drawer, document.body) : null}

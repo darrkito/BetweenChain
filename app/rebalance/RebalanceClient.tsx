@@ -258,7 +258,7 @@ export function RebalanceClient() {
       <AppHeader />
       <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
         <div className="flex flex-col gap-1 px-1">
-          <h1 className="font-display text-2xl font-normal text-ink">⚖️ Portfolio Rebalancer</h1>
+          <h1 className="font-display text-2xl font-normal text-ink">Portfolio Rebalancer</h1>
           <p className="text-sm text-ink-muted">
             Set target percentages across what you hold, and it computes the real USD deltas and swaps into place — as a
             guided sequence of ordinary swaps, not one atomic transaction.
@@ -345,7 +345,7 @@ export function RebalanceClient() {
                   disabled={executing}
                   className="self-start rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink transition-all hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  {executing ? "Rebalancing…" : "⚖️ Execute rebalance"}
+                  {executing ? "Rebalancing…" : "Execute rebalance"}
                 </button>
                 <p className="text-[11px] text-ink-faint">Each leg below is its own signature — not a single atomic transaction.</p>
               </section>

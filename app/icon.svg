@@ -1,16 +1,6 @@
-<!-- Rebrand 2026-08-04 (ChainBreak to Blockchains.Click): three chain nodes
-     converging into one accent dot, all the blockchains in one click,
-     replaces the old crossing-arrows swap motif. Mirrors the header wordmark
-     icon in app/components/AppHeader.tsx; keep both in sync if this changes.
-     Background/accent purple (#5b4fe8) kept for continuity. -->
+<!-- Blockchains.Click mark (2026-12-09): source block → destination block. -->
 <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-  <rect width="512" height="512" rx="112" fill="#5b4fe8"/>
-  <g transform="translate(256 256)">
-    <circle cx="-108" cy="-108" r="30" fill="#ffffff" opacity="0.55"/>
-    <circle cx="108" cy="-108" r="30" fill="#ffffff" opacity="0.55"/>
-    <circle cx="-108" cy="108" r="30" fill="#ffffff" opacity="0.55"/>
-    <path d="M-108 -108 0 0 M108 -108 0 0 M-108 108 0 0"
-          stroke="#ffffff" stroke-width="20" stroke-linecap="round" opacity="0.55" fill="none"/>
-    <circle cx="0" cy="0" r="72" fill="#ffffff"/>
-  </g>
+  <rect width="512" height="512" rx="128" fill="#0b5ce8"/>
+  <rect x="112" y="112" width="184" height="184" rx="48" fill="#ffffff"/>
+  <rect x="216" y="216" width="184" height="184" rx="48" fill="none" stroke="#ffffff" stroke-width="40"/>
 </svg>

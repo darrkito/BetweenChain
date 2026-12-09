@@ -63,7 +63,7 @@ export default async function GamesIndexPage({ searchParams }: { searchParams: P
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-6">
       <AppHeader />
-      <h1 className="font-display px-1 text-2xl font-normal text-ink sm:text-3xl">🎮 Community Games</h1>
+      <h1 className="font-display px-1 text-2xl font-normal text-ink sm:text-3xl">Community Games</h1>
       <p className="px-1 text-sm text-ink-muted">
         Browser games built by Web3 communities, NFT collections, and token ecosystems — play right here, no download.
       </p>

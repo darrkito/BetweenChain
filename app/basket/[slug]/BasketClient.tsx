@@ -1,5 +1,8 @@
 "use client";
 
+import { Check } from "lucide-react";
+import { BasketIcon } from "@/app/components/BasketIcon";
+
 import { useEffect, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { useEvmWallet } from "@/lib/client/EvmWalletProvider";
@@ -142,8 +145,8 @@ export function BasketClient({ basket }: { basket: BasketMeta }) {
       <AppHeader />
       <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
         <div className="flex flex-col gap-1 px-1">
-          <h1 className="font-display text-2xl font-normal text-ink">
-            {basket.icon} {basket.name}
+          <h1 className="flex items-center gap-2 font-display text-2xl font-normal text-ink">
+            <BasketIcon name={basket.icon} /> {basket.name}
           </h1>
           <p className="text-sm text-ink-muted">{basket.description}</p>
         </div>
@@ -206,7 +209,7 @@ export function BasketClient({ basket }: { basket: BasketMeta }) {
           disabled={executing || !hasValidInput}
           className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink transition-all hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {!walletsReady && hasValidInput ? "Connect wallets" : executing ? "Executing…" : "⚡ Execute basket"}
+          {!walletsReady && hasValidInput ? "Connect wallets" : executing ? "Executing…" : "Execute basket"}
         </button>
         <p className="text-[11px] leading-relaxed text-ink-faint">
           Each token in the basket is its own swap, signed one at a time — this isn&apos;t a single atomic
@@ -219,8 +222,8 @@ export function BasketClient({ basket }: { basket: BasketMeta }) {
             {results.map((r) => (
               <div key={r.key} className="flex items-center justify-between gap-2 text-sm">
                 <span className="text-ink">{r.label}</span>
-                <span className={r.status === "done" ? "text-emerald-500" : r.status === "failed" ? "text-red-500" : "text-ink-faint"}>
-                  {r.status === "pending" ? "Waiting…" : r.status === "running" ? r.message ?? "Working…" : r.status === "done" ? "Done ✓" : r.message ?? "Failed"}
+                <span className={r.status === "done" ? "text-success" : r.status === "failed" ? "text-danger" : "text-ink-faint"}>
+                  {r.status === "pending" ? "Waiting…" : r.status === "running" ? r.message ?? "Working…" : r.status === "done" ? <span className="inline-flex items-center gap-1">Done<Check className="size-3.5" aria-hidden="true" /></span> : r.message ?? "Failed"}
                 </span>
               </div>
             ))}

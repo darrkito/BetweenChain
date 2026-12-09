@@ -1,5 +1,7 @@
 "use client";
 
+import { Maximize2, X } from "lucide-react";
+
 import { useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 import type { GameMeta } from "@/lib/content/games";
@@ -99,9 +101,9 @@ export function GamePlayer({ game }: { game: GameMeta }) {
           <button
             onClick={enterFullscreen}
             aria-label="Fullscreen"
-            className="rounded-lg px-2 py-1 text-xs text-ink-muted hover:bg-surface-hover hover:text-ink"
+            className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-ink-muted hover:bg-surface-hover hover:text-ink"
           >
-            ⛶ Fullscreen
+            <Maximize2 className="size-4" aria-hidden="true" /> Fullscreen
           </button>
           <a
             href={game.playUrl}
@@ -111,8 +113,8 @@ export function GamePlayer({ game }: { game: GameMeta }) {
           >
             Open in new tab ↗
           </a>
-          <button onClick={() => setPlaying(false)} aria-label="Exit" className="rounded-lg px-2 py-1 text-xs text-ink-muted hover:bg-surface-hover hover:text-ink">
-            ✕ Exit
+          <button onClick={() => setPlaying(false)} aria-label="Exit" className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-ink-muted hover:bg-surface-hover hover:text-ink">
+            <X className="size-4" aria-hidden="true" /> Exit
           </button>
         </div>
       </div>

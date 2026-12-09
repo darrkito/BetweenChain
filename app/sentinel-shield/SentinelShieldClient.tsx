@@ -23,7 +23,7 @@ interface Snapshot {
 function statusFor(hf: number | null): { label: string; color: string } {
   if (hf === null) return { label: "No open borrows", color: "text-ink-faint" };
   if (hf < 1.05) return { label: "Critical", color: "text-danger" };
-  if (hf < 1.3) return { label: "At risk", color: "text-amber-500" };
+  if (hf < 1.3) return { label: "At risk", color: "text-warning" };
   return { label: "Healthy", color: "text-accent" };
 }
 
@@ -63,7 +63,7 @@ export function SentinelShieldClient() {
       <AppHeader />
       <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
         <div className="flex flex-col gap-1 px-1">
-          <h1 className="font-display text-2xl font-normal text-ink">🛡️ Sentinel Shield</h1>
+          <h1 className="font-display text-2xl font-normal text-ink">Sentinel Shield</h1>
           <p className="text-sm text-ink-muted">
             Live Aave health-factor monitoring across Ethereum, Arbitrum, and Base. Read-only — this never moves funds or
             repays anything automatically.

@@ -1,5 +1,8 @@
 "use client";
 
+import type { LucideIcon } from "lucide-react";
+import { ArrowLeftRight, Link2, Timer, Wallet, Eraser, ShoppingBasket, Scale, Siren, Shield, ShieldCheck, ShieldAlert, Compass, Image as ImageIcon, Radar, Gamepad2, Award, History, Menu, X, ChevronDown } from "lucide-react";
+import { BrandLink } from "@/app/components/BrandMark";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
@@ -34,7 +37,7 @@ const PointsPill = dynamic(
 interface NavItem {
   href: string;
   label: string;
-  icon: string;
+  icon: LucideIcon;
 }
 
 // 2026-08-09 (header redesign) — the flat NAV array grew to 12 items across
@@ -47,46 +50,46 @@ interface NavItem {
 // this feature solve" groupings used in PLAN_SAFETY_DISCOVERY_FEATURES.md:
 // trading, portfolio hygiene, wallet safety, and discovery are genuinely
 // different jobs a visitor comes here to do.
-const NAV_GROUPS: Array<{ label: string; icon: string; items: NavItem[] }> = [
+const NAV_GROUPS: Array<{ label: string; icon: LucideIcon; items: NavItem[] }> = [
   {
     label: "Trade",
-    icon: "⇄",
+    icon: ArrowLeftRight,
     items: [
-      { href: "/swap", label: "Token Swap", icon: "⇄" },
-      { href: "/pay/create", label: "ClickPay", icon: "⚡" },
-      { href: "/orders", label: "Trigger Orders", icon: "⏱️" },
+      { href: "/swap", label: "Token Swap", icon: ArrowLeftRight },
+      { href: "/pay/create", label: "ClickPay", icon: Link2 },
+      { href: "/orders", label: "Trigger Orders", icon: Timer },
     ],
   },
   {
     label: "Portfolio",
-    icon: "🧺",
+    icon: Wallet,
     items: [
-      { href: "/dust-sweeper", label: "Dust Sweeper", icon: "🧹" },
-      { href: "/basket", label: "Portfolio Baskets", icon: "🧺" },
-      { href: "/rebalance", label: "Rebalancer", icon: "⚖️" },
-      { href: "/evac", label: "Evac Engine", icon: "🚨" },
+      { href: "/dust-sweeper", label: "Dust Sweeper", icon: Eraser },
+      { href: "/basket", label: "Portfolio Baskets", icon: ShoppingBasket },
+      { href: "/rebalance", label: "Rebalancer", icon: Scale },
+      { href: "/evac", label: "Evac Engine", icon: Siren },
     ],
   },
   {
     label: "Safety",
-    icon: "🛡️",
+    icon: Shield,
     items: [
-      { href: "/sentinel-shield", label: "Sentinel Shield", icon: "🛡️" },
-      { href: "/burner-shield", label: "Burner Shield", icon: "🛡️" },
+      { href: "/sentinel-shield", label: "Sentinel Shield", icon: ShieldCheck },
+      { href: "/burner-shield", label: "Burner Shield", icon: ShieldAlert },
     ],
   },
   {
     label: "Discover",
-    icon: "🧭",
+    icon: Compass,
     items: [
-      { href: "/nft", label: "NFTs", icon: "🖼️" },
-      { href: "/radar", label: "Meme Radar", icon: "📡" },
-      { href: "/games", label: "Games", icon: "🎮" },
+      { href: "/nft", label: "NFTs", icon: ImageIcon },
+      { href: "/radar", label: "Meme Radar", icon: Radar },
+      { href: "/games", label: "Games", icon: Gamepad2 },
     ],
   },
 ];
 
-const STANDALONE: NavItem = { href: "/dashboard", label: "Rewards", icon: "🏆" };
+const STANDALONE: NavItem = { href: "/dashboard", label: "Rewards", icon: Award };
 
 function groupIsActive(group: { items: NavItem[] }, pathname: string) {
   return group.items.some((i) => pathname.startsWith(i.href));
@@ -129,14 +132,12 @@ function NavGroupDropdown({ group, pathname }: { group: (typeof NAV_GROUPS)[numb
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
-          active ? "bg-accent text-accent-ink" : "text-ink-muted hover:bg-accent-soft hover:text-ink"
+        className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+          active ? "bg-surface-hover text-ink" : "text-ink-muted hover:bg-surface-hover hover:text-ink"
         }`}
       >
         {group.label}
-        <span aria-hidden="true" className={`text-[10px] transition-transform ${open ? "rotate-180" : ""}`}>
-          ▾
-        </span>
+        <ChevronDown className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
       {open && (
         <div className="absolute left-0 top-full z-20 mt-2 w-56 rounded-xl border border-hairline bg-surface p-1.5 shadow-lg">
@@ -147,10 +148,10 @@ function NavGroupDropdown({ group, pathname }: { group: (typeof NAV_GROUPS)[numb
                 key={item.href}
                 href={item.href}
                 className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors ${
-                  itemActive ? "bg-accent-soft text-accent" : "text-ink hover:bg-surface-hover"
+                  itemActive ? "bg-surface-hover text-ink font-medium" : "text-ink hover:bg-surface-hover"
                 }`}
               >
-                <span aria-hidden="true">{item.icon}</span>
+                <item.icon className="size-4 shrink-0 text-ink-faint" aria-hidden="true" />
                 {item.label}
               </Link>
             );
@@ -197,8 +198,8 @@ function MobileNavOverlay({ pathname, open, setOpen }: { pathname: string; open:
           >
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold text-ink">Menu</span>
-              <button onClick={() => setOpen(false)} aria-label="Close menu" className="text-ink-faint hover:text-ink">
-                ✕
+              <button onClick={() => setOpen(false)} aria-label="Close menu" className="flex size-11 items-center justify-center rounded-lg text-ink-muted hover:bg-surface-hover hover:text-ink">
+                <X className="size-5" aria-hidden="true" />
               </button>
             </div>
             {NAV_GROUPS.map((group) => (
@@ -210,11 +211,11 @@ function MobileNavOverlay({ pathname, open, setOpen }: { pathname: string; open:
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors ${
-                        itemActive ? "bg-accent-soft text-accent" : "text-ink hover:bg-surface-hover"
+                      className={`flex min-h-11 items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors ${
+                        itemActive ? "bg-surface-hover text-ink font-medium" : "text-ink hover:bg-surface-hover"
                       }`}
                     >
-                      <span aria-hidden="true">{item.icon}</span>
+                      <item.icon className="size-4 shrink-0 text-ink-faint" aria-hidden="true" />
                       {item.label}
                     </Link>
                   );
@@ -224,11 +225,11 @@ function MobileNavOverlay({ pathname, open, setOpen }: { pathname: string; open:
             <div className="flex flex-col gap-1 border-t border-hairline pt-3">
               <Link
                 href={STANDALONE.href}
-                className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors ${
-                  pathname.startsWith(STANDALONE.href) ? "bg-accent-soft text-accent" : "text-ink hover:bg-surface-hover"
+                className={`flex min-h-11 items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors ${
+                  pathname.startsWith(STANDALONE.href) ? "bg-surface-hover text-ink font-medium" : "text-ink hover:bg-surface-hover"
                 }`}
               >
-                <span aria-hidden="true">{STANDALONE.icon}</span>
+                <STANDALONE.icon className="size-4 shrink-0 text-ink-faint" aria-hidden="true" />
                 {STANDALONE.label}
               </Link>
             </div>
@@ -240,8 +241,8 @@ function MobileNavOverlay({ pathname, open, setOpen }: { pathname: string; open:
 }
 
 const BOTTOM_BAR_TABS: Array<NavItem> = [
-  { href: "/swap", label: "Swap", icon: "⇄" },
-  { href: "/orders", label: "Activity", icon: "⏱️" },
+  { href: "/swap", label: "Swap", icon: ArrowLeftRight },
+  { href: "/orders", label: "Activity", icon: History },
   { href: STANDALONE.href, label: STANDALONE.label, icon: STANDALONE.icon },
 ];
 
@@ -281,13 +282,11 @@ function MobileBottomBar({ pathname, moreOpen, setMoreOpen }: { pathname: string
           <Link
             key={tab.href}
             href={tab.href}
-            className={`flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium transition-colors ${
+            className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors ${
               active ? "text-accent" : "text-ink-muted"
             }`}
           >
-            <span aria-hidden="true" className="text-base leading-none">
-              {tab.icon}
-            </span>
+            <tab.icon className="size-5" aria-hidden="true" />
             {tab.label}
           </Link>
         );
@@ -297,13 +296,11 @@ function MobileBottomBar({ pathname, moreOpen, setMoreOpen }: { pathname: string
         onClick={() => setMoreOpen(!moreOpen)}
         aria-expanded={moreOpen}
         aria-label="More"
-        className={`flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium transition-colors ${
+        className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors ${
           moreOpen ? "text-accent" : "text-ink-muted"
         }`}
       >
-        <span aria-hidden="true" className="text-base leading-none">
-          ☰
-        </span>
+        <Menu className="size-5" aria-hidden="true" />
         More
       </button>
     </nav>,
@@ -331,48 +328,9 @@ export function AppHeader() {
     // NAV_GROUPS' doc comment above for why the old 12-item flat list was
     // the real root cause of the header feeling crowded/broken on both
     // desktop and mobile, not just a missing CSS property).
-    <header className="flex items-center justify-between gap-2 rounded-2xl border border-hairline bg-surface/90 p-2.5 pl-3 shadow-sm backdrop-blur">
+    <header className="flex items-center justify-between gap-3 border-b border-hairline pb-3">
       <div className="flex min-w-0 items-center gap-2 sm:gap-5">
-        <Link href="/" className="flex shrink-0 items-center gap-2">
-          {/* Rebrand 2026-08-04 (ChainBreak → Blockchains.Click, new
-              blockchains.click domain). New icon concept: three small chain
-              nodes converging into one point — "all the blockchains, in one
-              click" — replaces the old crossing-arrows "break/swap" motif,
-              which read as this app's prior swap-focused identity rather
-              than the broader multi-chain-in-one-click positioning. Same
-              accent purple (`var(--accent)`) kept for continuity with the
-              rest of the design system (see STATE.md 2026-07-20g). */}
-          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true" className="shrink-0">
-            <circle cx="6" cy="6" r="2.4" fill="var(--ink-faint)" />
-            <circle cx="20" cy="6" r="2.4" fill="var(--ink-faint)" />
-            <circle cx="6" cy="20" r="2.4" fill="var(--ink-faint)" />
-            <path
-              d="M6 6 13 13M20 6 13 13M6 20 13 13"
-              stroke="var(--ink-faint)"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              opacity="0.6"
-            />
-            <circle cx="13" cy="13" r="4.2" fill="var(--accent)" />
-          </svg>
-          {/* Full wordmark + tagline on wider screens; below `sm` (real risk:
-              logo + nav + "Wallets connected" all crowding a ~360px viewport
-              at once) it shrinks to just the initials so the nav links and
-              wallet button always have room. `whitespace-nowrap` on both —
-              see the header-level comment above for the real bug this
-              closes (text wrapping mid-word inside a squeezed flex item). */}
-          <span className="hidden flex-col sm:flex">
-            <span className="whitespace-nowrap text-[15px] font-semibold tracking-tight text-ink">
-              Blockchains<span className="text-accent">.Click</span>
-            </span>
-            <span className="hidden whitespace-nowrap text-[11px] font-medium leading-tight text-ink-faint lg:block">
-              Swap any token to any blockchain
-            </span>
-          </span>
-          <span className="whitespace-nowrap text-[15px] font-semibold tracking-tight text-ink sm:hidden">
-            B<span className="text-accent">C</span>
-          </span>
-        </Link>
+        <BrandLink />
         {/* Desktop nav: 4 grouped dropdowns + Rewards standalone, hidden
             below `sm` in favor of MobileNav's hamburger overlay. */}
         <nav className="hidden shrink-0 items-center gap-1 sm:flex">
@@ -381,8 +339,8 @@ export function AppHeader() {
           ))}
           <Link
             href={STANDALONE.href}
-            className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
-              pathname.startsWith(STANDALONE.href) ? "bg-accent text-accent-ink" : "text-ink-muted hover:bg-accent-soft hover:text-ink"
+            className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+              pathname.startsWith(STANDALONE.href) ? "bg-surface-hover text-ink" : "text-ink-muted hover:bg-surface-hover hover:text-ink"
             }`}
           >
             {STANDALONE.label}
@@ -390,7 +348,7 @@ export function AppHeader() {
         </nav>
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        <SocialXLink className="hidden h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface text-ink-muted transition-all hover:border-accent/40 hover:text-accent sm:flex" />
+        <SocialXLink className="hidden size-10 items-center justify-center rounded-lg border border-hairline bg-surface text-ink-muted transition-colors hover:bg-surface-hover hover:text-ink sm:flex" />
         <ThemeToggle />
         <PointsPill />
         <PortfolioDrawer />

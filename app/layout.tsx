@@ -1,23 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Calistoga, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { Providers } from "./providers";
 import { JsonLd, siteGraphSchema } from "@/lib/seo/jsonld";
 import { Footer } from "@/app/components/Footer";
-import { AnnouncementBar } from "@/app/components/AnnouncementBar";
 
 // 2026-08-06 (frontend audit, Impeccable detector) — Geist/Geist Mono
 // replaced. Impeccable's "overused-font" rule calls out Geist by name (along
 // with Inter/Roboto/Fraunces/Plus Jakarta Sans/Space Grotesk) as common
 // enough across AI-generated sites to read as generic rather than
-// distinctive. Calistoga is a warm display serif reserved for headings only
-// (bodyPlexSans/JetBrains Mono cover everything else) so it reads as
-// intentional, not a wholesale "use a fancy font everywhere" swap.
+// distinctive.
+// 2026-12-09 redesign: single family — IBM Plex Sans (text + headings) and IBM Plex Mono (addresses only). The previous display serif and data mono fonts were removed.
 //
-// display: "optional" on all three (2026-08-18 perf pass, extended
+// display: "optional" on both (2026-08-18 perf pass, extended
 // 2026-08-18c) — bodySans alone (the /swap hero paragraph's font) fixed
 // LCP's font-swap-as-new-LCP-candidate mechanism (confirmed on a sibling
 // project, Dizayn), but a real, reproducible CLS regression (0.257-0.287,
@@ -25,19 +23,11 @@ import { AnnouncementBar } from "@/app/components/AnnouncementBar";
 // detected in the shift window via a live Playwright layout-shift probe)
 // persisted after that fix — a whole-page reflow with no attributable
 // DOM change is exactly the signature of a LATE FONT SWAP changing
-// character/line metrics (headings via Calistoga, numeric "num"-class
-// text via JetBrains Mono are the two fonts this didn't yet cover).
+// character/line metrics across headings and numeric text.
 // "optional" everywhere removes the mechanism entirely at the cost of a
 // slow-first-visit user seeing the fallback stack for that whole session
 // (upgrades on a later, cached visit) — an accepted trade given CLS 0.257+
 // is solidly in Lighthouse's "Poor" band.
-const displayFont = Calistoga({
-  variable: "--font-display-serif",
-  weight: "400",
-  subsets: ["latin"],
-  display: "optional",
-});
-
 const bodySans = IBM_Plex_Sans({
   variable: "--font-body-sans",
   weight: ["400", "500", "600", "700"],
@@ -45,9 +35,9 @@ const bodySans = IBM_Plex_Sans({
   display: "optional",
 });
 
-const dataMono = JetBrains_Mono({
+const dataMono = IBM_Plex_Mono({
   variable: "--font-data-mono",
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   subsets: ["latin"],
   display: "optional",
 });
@@ -115,15 +105,15 @@ export const metadata: Metadata = {
 // this only makes that possible, doesn't add the padding itself (no
 // full-bleed fixed UI needed it yet). `themeColor` is split light/dark to
 // match this app's existing `prefers-color-scheme`-only theming
-// (globals.css's `--accent` values) — controls the mobile browser chrome
+// (globals.css's `--canvas` values) — controls the mobile browser chrome
 // color, not page content.
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#5b4fe8" },
-    { media: "(prefers-color-scheme: dark)", color: "#8b7fff" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f7f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0c10" },
   ],
 };
 
@@ -146,7 +136,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${bodySans.variable} ${dataMono.variable} h-full antialiased`}
+      className={`${bodySans.variable} ${dataMono.variable} h-full antialiased`}
       // Real bug found live 2026-08-03: THEME_INIT_SCRIPT below intentionally
       // mutates this element's `data-theme` attribute BEFORE React hydrates
       // (that's the whole point — it prevents a flash of the wrong theme).
@@ -185,7 +175,6 @@ export default function RootLayout({
         <JsonLd data={siteGraphSchema()} />
       </head>
       <body className="min-h-full flex flex-col">
-        <AnnouncementBar />
         <Providers>{children}</Providers>
         <Footer />
         {/* 2026-08-04 (reliability/observability pass) — this app had zero

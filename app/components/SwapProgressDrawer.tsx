@@ -1,5 +1,6 @@
 "use client";
 
+import { X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { SwapStepper, type SwapStep } from "@/app/components/SwapStepper";
 import { usePrefersReducedMotion } from "@/lib/client/usePrefersReducedMotion";
@@ -54,7 +55,7 @@ export function SwapProgressDrawer({
                 aria-label="Close"
                 className="flex h-8 w-8 items-center justify-center rounded-full text-ink-faint transition-colors hover:text-ink"
               >
-                ✕
+                <X className="size-4" aria-hidden="true" />
               </button>
             </div>
 

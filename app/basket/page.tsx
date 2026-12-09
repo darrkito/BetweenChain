@@ -1,3 +1,4 @@
+import { BasketIcon } from "@/app/components/BasketIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AppHeader } from "@/app/components/AppHeader";
@@ -22,7 +23,7 @@ export default function BasketIndexPage() {
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-6">
       <AppHeader />
       <div className="flex flex-col gap-1 px-1">
-        <h1 className="font-display text-2xl font-normal text-ink">🧺 Portfolio Baskets</h1>
+        <h1 className="font-display text-2xl font-normal text-ink">Portfolio Baskets</h1>
         <p className="text-sm text-ink-muted">
           Split one token into a curated set of destination tokens across chains — one guided flow instead of several
           manual swaps.
@@ -40,9 +41,7 @@ export default function BasketIndexPage() {
             className="flex flex-col gap-3 bg-surface p-5 transition-colors duration-100 hover:bg-surface-hover"
           >
             <div className="flex items-center gap-2">
-              <span className="text-2xl" aria-hidden="true">
-                {basket.icon}
-              </span>
+              <BasketIcon name={basket.icon} className="size-7 text-accent" />
               <span className="font-display text-lg font-normal text-ink">{basket.name}</span>
             </div>
             <p className="text-sm text-ink-muted">{basket.description}</p>

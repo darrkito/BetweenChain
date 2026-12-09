@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AppHeader } from "@/app/components/AppHeader";
@@ -39,9 +41,9 @@ async function fetchSafety(address: string): Promise<TokenSafety | null> {
 }
 
 function safetyColor(score: number): string {
-  if (score >= 70) return "text-emerald-500";
-  if (score >= 40) return "text-amber-500";
-  return "text-red-500";
+  if (score >= 70) return "text-success";
+  if (score >= 40) return "text-warning";
+  return "text-danger";
 }
 
 // Meme Radar (2026-08-07) — trending Solana tokens (reuses the same
@@ -115,7 +117,7 @@ export function RadarClient() {
         href="/dust-sweeper"
         className="rounded-xl border border-hairline bg-surface px-4 py-3 text-sm text-ink-muted transition-colors hover:border-accent/40"
       >
-        🧹 Already own dust from a token like these? <span className="font-semibold text-accent">Sweep it up →</span>
+        Already own dust from a token like these? <span className="font-semibold text-accent">Sweep it up <ArrowRight className="inline size-3.5" aria-hidden="true" /></span>
       </Link>
 
       {error && <p className="rounded-xl border border-hairline bg-surface px-4 py-3 text-sm text-ink-muted">{error}</p>}

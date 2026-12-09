@@ -12,8 +12,7 @@ import { WebMcpTools } from "@/app/components/WebMcpTools";
 // carries a render-blocking `@import url(fonts.googleapis.com/...DM+Sans)`
 // that used to load on EVERY page, even ones with zero WalletMultiButton
 // on screen (confirmed via Lighthouse on /swap — DM Sans is never even
-// used, this app's own type scale is Calistoga/IBM Plex Sans/JetBrains
-// Mono). WalletModalProvider itself still needs to wrap the app (its
+// used, this app's own type scale is IBM Plex Sans/IBM Plex Mono). WalletModalProvider itself still needs to wrap the app (its
 // context is a real runtime dependency of WalletMultiButton, used in the
 // three NFT buy modals — see NftBuyModal.tsx/NftBuyModalSui.tsx/
 // NftBuyModalMagicEden.tsx), but the CSS only styles that button's DOM and

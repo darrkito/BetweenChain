@@ -6,6 +6,8 @@
 // price/liquidity check for Solana) before being hardcoded here — the
 // pitch this feature came from named tickers, not addresses; addresses
 // were resolved and confirmed live, not guessed.
+export type BasketIconName = "circle-dot" | "bot" | "hexagon" | "feather";
+
 export interface BasketAllocation {
   chainId: number;
   address: string;
@@ -21,7 +23,7 @@ export interface BasketMeta {
   slug: string;
   name: string;
   description: string;
-  icon: string; // emoji, same lightweight-icon convention as GameMeta doesn't need — kept simple for a card grid
+  icon: BasketIconName;
   allocations: BasketAllocation[];
   addedDate: string;
 }
@@ -36,7 +38,7 @@ export const BASKETS: BasketMeta[] = [
     slug: "base-ecosystem-starter",
     name: "Base Ecosystem Starter",
     description: "Exposure to three of Base's most established community meme tokens in one swap, instead of three separate trades.",
-    icon: "🔵",
+    icon: "circle-dot",
     allocations: [
       {
         chainId: BASE_CHAIN_ID,
@@ -75,7 +77,7 @@ export const BASKETS: BasketMeta[] = [
     slug: "ai-agent-index",
     name: "AI Agent Index",
     description: "Cross-chain exposure to the AI-agent-token narrative — one Solana pick, one Base pick, one Ethereum pick, delivered to your own wallet on each.",
-    icon: "🤖",
+    icon: "bot",
     allocations: [
       {
         chainId: BASE_CHAIN_ID,
@@ -114,7 +116,7 @@ export const BASKETS: BasketMeta[] = [
     slug: "solana-ecosystem",
     name: "Solana Ecosystem",
     description: "The DEX/staking/oracle infrastructure powering Solana — Jupiter, Jito, and Pyth in one swap.",
-    icon: "🟣",
+    icon: "hexagon",
     allocations: [
       {
         chainId: SOLANA_CHAIN_ID,
@@ -153,7 +155,7 @@ export const BASKETS: BasketMeta[] = [
     slug: "robinhood-chain-starter",
     name: "Robinhood Chain Starter",
     description: "A blue-chip starter set on Robinhood's new L2 — native ETH, Global Dollar, and ApeCoin. The chain is brand new; most other tokens there are unverified, so this stays deliberately conservative.",
-    icon: "🪶",
+    icon: "feather",
     allocations: [
       {
         chainId: ROBINHOOD_CHAIN_ID,

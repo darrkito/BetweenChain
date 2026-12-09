@@ -1,60 +1,51 @@
 @import "tailwindcss";
 
 /*
-  Design system for ChainBreak — "trading terminal calm."
-  One confident accent (electric indigo-violet), hairline-bordered surfaces on
-  a softly tinted canvas, JetBrains Mono reserved for anything numeric
-  (prices, amounts, addresses) — a deliberate nod to how wallets/explorers
-  already present that data, not a generic mono-everywhere choice. Calistoga
-  (a warm display serif) is reserved for headings only, via the `font-display`
-  utility below — see app/layout.tsx's font-loading comment for why.
-
-  Tokens are defined once here and mapped into Tailwind via @theme inline, so
-  components use plain utilities (bg-canvas, text-ink, border-hairline, ...)
-  that stay correct in both themes automatically.
-
-  2026-08-06 (frontend audit, Impeccable detector) — --ink-muted/--ink-faint
-  darkened in both themes. Old light-mode --ink-faint (#a5a2bb) was 2.3-2.5:1
-  against --surface/--surface-hover/--canvas, well under WCAG AA's 4.5:1 for
-  body text; old dark-mode --ink-faint (#605c78) was 2.7-3.1:1, same failure
-  in the other direction. New values clear 4.5:1+ against all three
-  same-theme backgrounds (verified via WCAG relative-luminance contrast
-  math, not eyeballed) while staying visibly a step lighter than --ink-muted.
+  Design system — "calm, precise, trustworthy" (2026-12-09 redesign).
+  Neutral cool-gray surfaces, one blue accent (#0b5ce8 light / #78a9ff dark),
+  IBM Plex Sans for all text including headings, tabular figures for every
+  number (.num), IBM Plex Mono only for raw addresses/hashes (font-mono).
+  All text tokens verified >= 4.5:1 (WCAG AA) against canvas/surface/surface-hover
+  in both themes.
 */
 
 :root {
-  --canvas: #f5f3fc;
+  --canvas: #f6f7f9;
   --surface: #ffffff;
-  --surface-hover: #faf9ff;
-  --ink: #15131f;
-  --ink-muted: #5a5676;
-  --ink-faint: #6c678d;
-  --accent: #5b4fe8;
+  --surface-hover: #f1f3f6;
+  --ink: #0b0d12;
+  --ink-muted: #4a515e;
+  --ink-faint: #5f6673;
+  --accent: #0b5ce8;
   --accent-ink: #ffffff;
-  --accent-soft: #ecebfc;
-  --hairline: #e6e3f5;
-  --success: #12875f;
-  --success-soft: #e3f6ee;
-  --danger: #d1453d;
-  --danger-soft: #fbe9e8;
+  --accent-soft: #f0f5ff;
+  --hairline: #e3e6ea;
+  --success: #0e7c4a;
+  --success-soft: #e7f5ee;
+  --danger: #c9252c;
+  --danger-soft: #fdeced;
+  --warning: #8a5300;
+  --warning-soft: #fff4dc;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --canvas: #0b0a13;
-    --surface: #16141f;
-    --surface-hover: #1b1929;
-    --ink: #eeedf7;
-    --ink-muted: #9c98b5;
-    --ink-faint: #8783a0;
-    --accent: #8b7fff;
-    --accent-ink: #0b0a13;
-    --accent-soft: #221f3a;
-    --hairline: #262336;
-    --success: #34d399;
-    --success-soft: #113126;
-    --danger: #f87171;
-    --danger-soft: #3a1a1a;
+    --canvas: #0a0c10;
+    --surface: #12151b;
+    --surface-hover: #191d25;
+    --ink: #f1f3f6;
+    --ink-muted: #a7aebb;
+    --ink-faint: #8b93a1;
+    --accent: #78a9ff;
+    --accent-ink: #0a0c10;
+    --accent-soft: #13233f;
+    --hairline: #252a33;
+    --success: #42be65;
+    --success-soft: #0e2a19;
+    --danger: #ff8389;
+    --danger-soft: #3b1518;
+    --warning: #f1c21b;
+    --warning-soft: #332904;
   }
 }
 
@@ -69,43 +60,47 @@
   default, "system" mode) falls through to the media query above unchanged.
 */
 :root[data-theme="dark"] {
-  --canvas: #0b0a13;
-  --surface: #16141f;
-  --surface-hover: #1b1929;
-  --ink: #eeedf7;
-  --ink-muted: #9c98b5;
-  --ink-faint: #8783a0;
-  --accent: #8b7fff;
-  --accent-ink: #0b0a13;
-  --accent-soft: #221f3a;
-  --hairline: #262336;
-  --success: #34d399;
-  --success-soft: #113126;
-  --danger: #f87171;
-  --danger-soft: #3a1a1a;
+  --canvas: #0a0c10;
+  --surface: #12151b;
+  --surface-hover: #191d25;
+  --ink: #f1f3f6;
+  --ink-muted: #a7aebb;
+  --ink-faint: #8b93a1;
+  --accent: #78a9ff;
+  --accent-ink: #0a0c10;
+  --accent-soft: #13233f;
+  --hairline: #252a33;
+  --success: #42be65;
+  --success-soft: #0e2a19;
+  --danger: #ff8389;
+  --danger-soft: #3b1518;
+  --warning: #f1c21b;
+  --warning-soft: #332904;
 }
 
 :root[data-theme="light"] {
-  --canvas: #f5f3fc;
+  --canvas: #f6f7f9;
   --surface: #ffffff;
-  --surface-hover: #faf9ff;
-  --ink: #15131f;
-  --ink-muted: #5a5676;
-  --ink-faint: #6c678d;
-  --accent: #5b4fe8;
+  --surface-hover: #f1f3f6;
+  --ink: #0b0d12;
+  --ink-muted: #4a515e;
+  --ink-faint: #5f6673;
+  --accent: #0b5ce8;
   --accent-ink: #ffffff;
-  --accent-soft: #ecebfc;
-  --hairline: #e6e3f5;
-  --success: #12875f;
-  --success-soft: #e3f6ee;
-  --danger: #d1453d;
-  --danger-soft: #fbe9e8;
+  --accent-soft: #f0f5ff;
+  --hairline: #e3e6ea;
+  --success: #0e7c4a;
+  --success-soft: #e7f5ee;
+  --danger: #c9252c;
+  --danger-soft: #fdeced;
+  --warning: #8a5300;
+  --warning-soft: #fff4dc;
 }
 
 @theme inline {
   --font-sans: var(--font-body-sans);
   --font-mono: var(--font-data-mono);
-  --font-display: var(--font-display-serif), var(--font-body-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-body-sans), ui-sans-serif, system-ui, sans-serif;
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
@@ -120,6 +115,8 @@
   --color-success-soft: var(--success-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
 }
 
 * {
@@ -147,17 +144,23 @@ h3 {
   text-wrap: balance;
 }
 
-/* Anything numeric (prices, amounts, token counts) lines up on tabular
-   figures so columns of digits don't jitter — set globally via .num rather
-   than per-callsite. */
+.font-display {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Numbers (amounts, prices, balances) use tabular figures so digits line up. */
 .num {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+  border-radius: inherit;
 }
 
 /* Theme the Solana wallet-adapter's default button (ships its own purple,
@@ -167,8 +170,9 @@ h3 {
   background-color: var(--accent) !important;
   color: var(--accent-ink) !important;
   font-family: var(--font-sans) !important;
-  border-radius: 9999px !important;
-  height: 38px !important;
+  border-radius: 12px !important;
+  height: 40px !important;
+  font-weight: 600 !important;
   font-size: 14px !important;
 }
 .wallet-adapter-button:not([disabled]):hover {
@@ -190,7 +194,7 @@ h3 {
 }
 
 .skeleton {
-  background: linear-gradient(100deg, var(--accent-soft) 30%, var(--surface-hover) 50%, var(--accent-soft) 70%);
+  background: linear-gradient(100deg, var(--surface-hover) 30%, var(--hairline) 50%, var(--surface-hover) 70%);
   background-size: 200% 100%;
   animation: shimmer 1.6s ease-in-out infinite;
 }
