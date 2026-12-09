@@ -1,0 +1,71 @@
+---
+title: "How to Swap ETH to SOL: Steps, Fees and Address Checks"
+description: "Swap ETH to SOL step by step: pick the right networks, paste a Solana address, read the fee breakdown and know what happens if a swap fails."
+date: "2026-12-09"
+category: "Guides"
+chains: ["solana", "ethereum"]
+faq:
+  - question: "Do I need a Solana wallet connected to swap ETH to SOL?"
+    answer: "No. You sign from your Ethereum wallet. The destination address on Solana can be your own wallet or any address you specify, and it does not need to be connected."
+  - question: "Can I swap a token other than ETH into SOL?"
+    answer: "Yes. The preset page starts with ETH and SOL, and you can pick any supported token on either side once you continue to the full swap page."
+---
+
+<QuickFacts items='["Pick ETH on the source network and SOL on Solana", "Platform fee on the default ETH to SOL swap: 0.25%, plus network gas", "The destination must be a Solana address, not your 0x address", "Keep extra ETH in the wallet for gas", "A failed Relay swap is refunded on the source chain, minus gas, and not always automatically"]' />
+
+To swap ETH to SOL, you sell ETH on Ethereum or another EVM network and receive SOL at a Solana address. Use a Solana address, not your 0x address, and read the quote before you sign. For the other direction, see [how to swap SOL to ETH](/blog/how-to-swap-sol-to-eth).
+
+## How do you swap ETH to SOL?
+
+Open the swap page, set ETH as the token you sell and SOL as the token you receive, enter a Solana destination address, review the quote and sign from your Ethereum wallet. No manual bridging step is needed.
+
+1. Open the [Ethereum to Solana swap](/swap/ethereum-to-solana) page. Both sides start on each chain's native token, ETH and SOL. For another EVM network, start from the [cross-chain swap page](/swap).
+2. Enter how much ETH you want to sell. Leave some ETH in the wallet to pay gas on the source network.
+3. Paste the Solana address that should receive the SOL.
+4. Review the live quote: the rate and the fee breakdown. You can preview it without connecting a wallet.
+5. Connect your Ethereum wallet and confirm.
+
+Relay handles delivery between the chains. For the mechanics, read [how cross-chain swaps work](/blog/how-cross-chain-swaps-work).
+
+<Callout href="/swap/ethereum-to-solana" cta="Preview an ETH to SOL quote">See the live rate and fee breakdown for your amount before you connect a wallet.</Callout>
+
+## What does an ETH to SOL swap cost?
+
+The default ETH to SOL swap costs a flat 0.25% platform fee, plus network gas. On a $1,000 swap, the platform fee is about $2.50. That example only sizes this one line and is not a quote.
+
+The gas is paid on the source network, so it comes on top of the amount you sell. Because of that, do not sell your whole ETH balance. The quote shows the real fee breakdown, so compare the SOL it says you will receive for your exact amount instead of relying on a general estimate.
+
+## How do you check the Solana address before you send?
+
+Make sure the address is a Solana address and not an Ethereum one. An Ethereum address has 42 characters: 0x followed by 40 hexadecimal characters. A Solana address is a 32-byte value usually shown in base58, with no 0x prefix.
+
+Before you confirm:
+
+- **Copy and paste it.** Ethereum's own documentation discourages typing addresses by hand, because a change of a few characters is hard to spot.
+- **Compare the whole address,** not only the first and last characters.
+- **Confirm your wallet controls it.** Open the receiving Solana wallet and copy the address from there.
+
+The destination address is locked in at quote time and cannot be changed afterward. If you spot a mistake after that, start a new quote. For more habits like this, read [swap security 101](/blog/swap-security-101).
+
+## What happens if an ETH to SOL swap fails?
+
+If a Relay swap fails, the refund is paid on the source chain, to the refundTo address or, if none was set, to your address. Relay tries to return the currency you sent, not SOL. The gas of the refund transaction is deducted from it.
+
+Causes of a refund include a reverted transaction, a deposit from a different wallet than the one that received the quote, a deposit lower than requested, the destination chain being down, or high slippage after the quote is regenerated. No fixed refund time is stated, and some errors or screening checks can block an automatic refund.
+
+Two limits matter:
+
+- If a swap happened on the source chain first, what comes back is what the contract received after that swap, not your original deposit.
+- If the receiving side, such as an exchange, rejects funds that were already delivered, the request still counts as successful and there is no automatic refund. Recovery often is not possible.
+
+Save your transaction hash and request ID so you can trace the swap. To see how stalled transfers are shown, read [real bridge status](/blog/stall-transparency-real-bridge-status).
+
+## How do you confirm the SOL arrived?
+
+Open a Solana explorer, paste your destination address and look for the incoming transfer. Delivery time is not fixed and depends on network conditions on both chains. Once you sign, delivery happens automatically.
+
+## Sources
+
+- [Ethereum accounts, ethereum.org](https://ethereum.org/developers/docs/accounts/)
+- [Solana account structure, solana.com](https://solana.com/docs/core/accounts/account-structure)
+- [Relay refunds, docs.relay.link](https://docs.relay.link/references/api/api_core_concepts/refunds.md)

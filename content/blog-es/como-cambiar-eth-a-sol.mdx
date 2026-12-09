@@ -1,0 +1,71 @@
+---
+title: "Cómo cambiar ETH a SOL: pasos, comisiones y direcciones"
+description: "Cambia ETH a SOL paso a paso: elige bien las redes, pega una dirección de Solana, revisa las comisiones y sabe qué pasa si el swap falla."
+date: "2026-12-09"
+category: "Guides"
+chains: ["solana", "ethereum"]
+faq:
+  - question: "¿Necesito una wallet de Solana conectada para cambiar ETH a SOL?"
+    answer: "No. Firmas desde tu wallet de Ethereum. La dirección de destino en Solana puede ser tu propia wallet o cualquier dirección que indiques, y no necesita estar conectada."
+  - question: "¿Puedo cambiar otro token distinto de ETH por SOL?"
+    answer: "Sí. La página predefinida empieza con ETH y SOL, y puedes elegir cualquier token compatible en cualquiera de los dos lados al continuar a la página completa de swap."
+---
+
+<QuickFacts items='["Elige ETH en la red de origen y SOL en Solana", "Comisión de plataforma del swap ETH a SOL predeterminado: 0.25%, más el gas de la red", "El destino debe ser una dirección de Solana, no tu dirección 0x", "Deja ETH de sobra en la wallet para el gas", "Un swap fallido de Relay se reembolsa en la cadena de origen, menos el gas, y no siempre de forma automática"]' />
+
+Para cambiar ETH a SOL, vendes ETH en Ethereum u otra red EVM y recibes SOL en una dirección de Solana. Usa una dirección de Solana, no tu dirección 0x, y lee la cotización antes de firmar. Para la dirección contraria, mira [cómo cambiar SOL a ETH](/blog/how-to-swap-sol-to-eth).
+
+## ¿Cómo se cambia ETH a SOL?
+
+Abre la página de swap, elige ETH como token que vendes y SOL como token que recibes, escribe una dirección de destino de Solana, revisa la cotización y firma desde tu wallet de Ethereum. No hace falta un paso manual de puente.
+
+1. Abre la página de [swap de Ethereum a Solana](/swap/ethereum-to-solana). Ambos lados empiezan con el token nativo de cada cadena, ETH y SOL. Para otra red EVM, empieza desde la [página de swap cross-chain](/swap).
+2. Escribe cuánto ETH quieres vender. Deja algo de ETH en la wallet para pagar el gas en la red de origen.
+3. Pega la dirección de Solana que debe recibir el SOL.
+4. Revisa la cotización en vivo: la tasa y el desglose de comisiones. Puedes verla sin conectar una wallet.
+5. Conecta tu wallet de Ethereum y confirma.
+
+Relay se encarga de la entrega entre las cadenas. Para entender la mecánica, lee [cómo funcionan los swaps cross-chain](/blog/how-cross-chain-swaps-work).
+
+<Callout href="/swap/ethereum-to-solana" cta="Ver cotización de ETH a SOL">Mira la tasa en vivo y el desglose de comisiones para tu monto antes de conectar una wallet.</Callout>
+
+## ¿Cuánto cuesta un swap de ETH a SOL?
+
+El swap de ETH a SOL predeterminado cuesta una comisión de plataforma fija de 0.25%, más el gas de la red. En un swap de $1,000, la comisión de plataforma es de unos $2.50. Ese ejemplo solo dimensiona esta línea y no es una cotización.
+
+El gas se paga en la red de origen, así que se suma al monto que vendes. Por eso no vendas todo tu saldo de ETH. La cotización muestra el desglose real de comisiones, así que compara el SOL que dice que recibirás para tu monto exacto en lugar de confiar en una estimación general.
+
+## ¿Cómo revisar la dirección de Solana antes de enviar?
+
+Asegúrate de que sea una dirección de Solana y no una de Ethereum. Una dirección de Ethereum tiene 42 caracteres: 0x seguido de 40 caracteres hexadecimales. Una dirección de Solana es un valor de 32 bytes que normalmente se muestra en base58, sin el prefijo 0x.
+
+Antes de confirmar:
+
+- **Cópiala y pégala.** La documentación de Ethereum desaconseja escribir direcciones a mano, porque es difícil notar un cambio de pocos caracteres.
+- **Compara la dirección completa,** no solo los primeros y últimos caracteres.
+- **Confirma que tu wallet la controla.** Abre la wallet de Solana que recibirá los fondos y copia la dirección desde ahí.
+
+La dirección de destino queda fijada al momento de la cotización y no se puede cambiar después. Si notas un error luego de eso, empieza una cotización nueva. Para más hábitos como este, lee [seguridad básica en swaps](/blog/swap-security-101).
+
+## ¿Qué pasa si un swap de ETH a SOL falla?
+
+Si un swap de Relay falla, el reembolso se paga en la cadena de origen, a la dirección refundTo o, si no se definió, a tu dirección. Relay intenta devolver la moneda que enviaste, no SOL. Al reembolso se le descuenta el gas de la transacción de devolución.
+
+Entre las causas de un reembolso están una transacción revertida, un depósito desde una wallet distinta de la que recibió la cotización, un depósito inferior al solicitado, la caída de la cadena de destino o un slippage alto tras regenerar la cotización. No se indica un plazo fijo de reembolso, y algunos errores o controles de screening pueden impedir el reembolso automático.
+
+Hay dos límites importantes:
+
+- Si antes hubo un swap en la cadena de origen, lo que vuelve es lo que recibió el contrato tras ese swap, no tu depósito original.
+- Si quien recibe, como un exchange, rechaza fondos que ya fueron entregados, la solicitud sigue contando como exitosa y no hay reembolso automático. A menudo no es posible recuperarlos.
+
+Guarda el hash de tu transacción y el ID de la solicitud para poder rastrear el swap. Para ver cómo se muestran las transferencias detenidas, lee [el estado real del puente](/blog/stall-transparency-real-bridge-status).
+
+## ¿Cómo confirmo que llegó el SOL?
+
+Abre un explorador de Solana, pega tu dirección de destino y busca la transferencia entrante. El tiempo de entrega no es fijo y depende de las condiciones de red en ambas cadenas. Una vez que firmas, la entrega ocurre automáticamente.
+
+## Fuentes
+
+- [Cuentas de Ethereum, ethereum.org](https://ethereum.org/developers/docs/accounts/)
+- [Estructura de cuentas de Solana, solana.com](https://solana.com/docs/core/accounts/account-structure)
+- [Reembolsos de Relay, docs.relay.link](https://docs.relay.link/references/api/api_core_concepts/refunds.md)
