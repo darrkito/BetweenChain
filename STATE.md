@@ -6,6 +6,23 @@ delete history (superseded entries stay for context, just note what replaced the
 
 ---
 
+## 2026-12-09 — ETH(Arbitrum)→SOL swap fixes, trust redesign, Playwright suite
+
+**Bugs (live-reported, all fixed + deployed):**
+- `522bd53` Relay started rejecting the Solana System Program id as a preview recipient → every EVM→Solana preview failed. Placeholder is now the incinerator address (`PREVIEW_SOLANA_PLACEHOLDER`, lib/chains/relay.ts).
+- `61d7b86` flip message blamed the wrong side; now names both tokens/chains.
+- `043611d` `/api/bridge` rejected EVM→Solana with "no cross-chain leg": guard now keys on `swap_quotes.relay_route != null`, not `dest_chain === "solana"`.
+- `817b401` + `d56d0a2` preview errors: Relay `AMOUNT_TOO_LOW` → 422 with the real minimum; `NO_SWAP_ROUTES_FOUND` → 503 "No route available right now" (it is transient — seen for 0.05 ETH, fine seconds later — NOT an amount-size signal).
+- Sell amount ignores non-numeric keystrokes.
+
+**Redesign (`d56d0a2`, `34b6a85`; presentation only — quote-bound swap logic untouched):** owner called the UI "AI slop". New tokens in app/globals.css (neutral canvas, single accent #0b5ce8 / dark #78a9ff, all text AA), IBM Plex Sans/Mono only, lucide icons only, zero UI emoji. /swap = one centered card + `SwapTrustRow` + slippage behind settings + rate/fee details; removed TrendingBar/TrustBar/PointsSummaryCard/AnnouncementBar/StatsBar from pages (TrustBar, StatsBar, AnnouncementBar deleted). New BrandMark, app/icon.svg, favicon.ico, apple/PWA icons, OG images (lib/seo/ogImage.tsx). Fixed mobile horizontal overflow on /swap (536px on 412px). ConnectWalletMenu lint error fixed; `eslint app` = 0 errors.
+
+**Tests:** `tests/e2e/swap.spec.ts`, `api-guards.spec.ts` (mocked; 87 pass / 3 project-skips), `tests/e2e-live/` via `playwright.live.config.ts` (6 real-quote checks, pass vs prod).
+
+**Open:** none from this round. `TrendingBar.tsx` is now unused (left in place).
+
+---
+
 ## 2026-08-08h — ClickPay (cross-chain payment links) + a real bug found/fixed along the way
 
 Real user pitch (two features pasted together: "ClickPay" payment links and a

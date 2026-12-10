@@ -44,7 +44,9 @@ app/
   components/
     SwapPanel.tsx              # Sell/Buy cards, isBuyTokenAllowed() (Buy-side selection rules)
     TokenSelectModal.tsx       # two-column chain+token picker (both sides are multi-chain now)
-    TrendingBar.tsx, TokenIcon.tsx
+    SwapTrustRow.tsx           # trust statements under the swap card (also on /swap/[pair])
+    BrandMark.tsx, TokenIcon.tsx  # BrandMark = logo mark/wordmark (same shape as app/icon.svg)
+    TrendingBar.tsx            # unused since 2026-12-09 (removed from /swap)
     EvmWalletButton.tsx         # minimal injected-wallet connect button
   api/
     auth/{challenge,verify}   # Sign-In-with-Solana
@@ -184,6 +186,8 @@ npm run dev                    # Next.js dev server, http://localhost:3000
 npm run build && npm run start # production build
 npm run lint                   # eslint
 npx tsc --noEmit                # typecheck only
+npx playwright test            # mocked E2E suite (builds + serves on :3100; tests/e2e)
+npm run test:e2e:live          # real Relay/Jupiter preview quotes vs prod (LIVE_BASE_URL to override)
 
 npx supabase start             # boot local Postgres/Auth/REST/Studio stack (Docker)
 npx supabase stop               # stop it
@@ -192,6 +196,7 @@ npx supabase db reset           # drop + recreate local DB, reapply all migratio
 
 ## Verification tooling
 
+- **Swap changes (2026-12-09):** run `npx playwright test` (mocked: swap flows, slippage, review modal, errors, mobile overflow/touch size, API guards) and `npm run test:e2e:live` before pushing. Mocks live in `tests/e2e/fixtures/swapMocks.ts`; selectors use `data-testid`s in SwapPanel/SwapPageClient/SlippageControl — keep them when restyling.
 - For UI changes: use the `claude-in-chrome` skill (real browser automation — click,
   screenshot, read console) before calling a visual change done. Many earlier sessions in
   `STATE.md` shipped UI work flagged "could not verify in a browser, no automation
@@ -253,12 +258,12 @@ independently arrived at what the other three were being pushed toward:**
   decorative — `.skeleton`'s shimmer (standard loading-state convention), `.step-beam`'s
   cross-chain "in-flight" progress sweep (documented reasoning, respects
   `prefers-reduced-motion`), image-legibility scrims on NFT cards/hero, and
-  `SwapPanel.tsx`'s sell/buy gradient built from the **two real chains' actual brand
+  ~~`SwapPanel.tsx`'s sell/buy gradient~~ (removed in the 2026-12-09 redesign) built from the **two real chains' actual brand
   colors** (e.g. Solana teal → Ethereum indigo — real data, not arbitrary decoration).
   None match the banned generic purple/blue-on-white pattern. Nothing to change.
-- **Emoji-as-icon (Section 3.D/9.E discourages by default)**: already covered by the
-  2026-08-11 decision above — deliberate, documented, and explicitly not to be touched
-  piecemeal. Confirmed this taste-skill pass shouldn't override that decision.
+- **Emoji-as-icon (Section 3.D/9.E discourages by default)**: ~~covered by the 2026-08-11
+  decision~~ **Superseded 2026-12-09:** all UI emoji removed; lucide icons only (see the
+  Decision above).
 - **Em-dash ban (Section 9.G) applies to new copy only.** 452 em-dashes exist across
   already-published `content/blog/*.mdx` + `content/blog-es/*.mdx` — correctly
   punctuated existing content, not an AI-writing tic to purge retroactively (taste-skill's
