@@ -16,6 +16,7 @@ export const ES_TO_EN_BLOG_SLUG: Record<string, string> = {
   "revocar-aprobaciones-tokens-seguridad-crypto": "revoke-token-approvals-crypto-security",
   "como-cambiar-eth-a-sol": "how-to-swap-eth-to-sol",
   "nfts-comprimidos-solana-guia-compradores": "compressed-nfts-solana-buyers",
+  "swap-de-arbitrum-a-solana": "arbitrum-to-solana-swap",
 };
 
 export const EN_TO_ES_BLOG_SLUG: Record<string, string> = Object.fromEntries(

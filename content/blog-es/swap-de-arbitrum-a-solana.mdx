@@ -1,0 +1,82 @@
+---
+title: "Swap de Arbitrum a Solana: pasos, comisiones y revisiones"
+metaTitle: "Swap de Arbitrum a Solana: pasos y comisiones"
+description: "Cómo cambiar de Arbitrum a Solana con ETH, ARB o USDC: cuándo hay aprobación, qué gas dejar, la comisión del 0,25 % y qué pasa si falla."
+date: "2026-12-16"
+category: "Guides"
+chains: ["arbitrum", "solana"]
+faq:
+  - question: "¿Puedo ver la cotización antes de conectar una wallet?"
+    answer: "Sí. Blockchains.Click te deja previsualizar la cotización en vivo sin conectarte. Conectas la wallet de Arbitrum cuando quieras confirmar."
+  - question: "¿La wallet de Solana que recibe tiene que estar conectada?"
+    answer: "No. El destino puede ser tu propia wallet de Solana u otra dirección de Solana que indiques, sin conectarla."
+---
+
+<QuickFacts items='["Vender ETH nativo en Arbitrum no requiere aprobación de token", "ARB, USDC y otros tokens pueden requerir antes otra confirmación", "El gas de la transacción en Arbitrum se paga con ETH en Arbitrum", "Comisión de plataforma en la ruta por defecto de ETH a SOL: 0,25 %, más costos de red y de ruta", "La recarga de gas no cubre Solana: prevé tener SOL si recibes otro token"]' />
+
+Un swap de Arbitrum a Solana vende un token que tienes en Arbitrum y entrega un token en Solana, sin un paso de bridge aparte. Lo que cambia de una wallet a otra es en qué red está tu ETH, si tu token necesita una aprobación y si tienes gas en ambos lados.
+
+## ¿Tu ETH está en Arbitrum o en Ethereum mainnet?
+
+Revisa la red junto al saldo, porque el ticker es ETH en ambas. Si dice Arbitrum, usa el [swap de Arbitrum a Solana](/swap/arbitrum-to-solana). Si dice Ethereum, usa [Ethereum a Solana](/swap/ethereum-to-solana) o lee la [guía de ETH a SOL](/es/blog/como-cambiar-eth-a-sol).
+
+Una wallet puede mostrar la misma dirección 0x en ambas redes y tener saldos separados. El ETH en mainnet no paga una transacción que firmas en Arbitrum.
+
+## ¿ETH, ARB y USDC necesitan una aprobación de token?
+
+El ETH nativo no. ARB, USDC y otros tokens pueden pedirte que apruebes primero el token, que es una confirmación aparte en tu wallet antes del swap.
+
+- **ETH en Arbitrum:** sin aprobación de token. También es el activo que necesitas para el gas, así que no vendas todo el saldo.
+- **ARB:** elígelo en la página completa de swap si está disponible y carga una cotización. Puede haber una aprobación antes, y sigues necesitando ETH para el gas.
+- **USDC en Arbitrum:** puede haber una aprobación antes. Compara la dirección del contrato del token además de su nombre, porque hay copias con el mismo nombre y símbolo. Si solo te interesa el costo de una ruta con USDC, mira [rutas cross-chain con USDC](/blog/usdc-cross-chain-swap-cheapest-route).
+
+Cuando tu wallet pida una aprobación, lee el token y la cantidad antes de aceptar. Después puedes [revisar y revocar aprobaciones](/es/blog/revocar-aprobaciones-tokens-seguridad-crypto).
+
+## Cómo hacer el swap de Arbitrum a Solana
+
+Elige primero los dos tokens, luego revisa la dirección y al final confirma.
+
+1. Abre la página de Arbitrum a Solana. Empieza con el token nativo de cada lado, ETH y SOL.
+2. Para vender ARB o USDC, o para recibir algo distinto de SOL, elige un token compatible en la página completa de swap.
+3. Escribe la cantidad y deja ETH en Arbitrum para el gas.
+4. Escribe la dirección de recepción de tu wallet de Solana. Tu dirección 0x de Arbitrum es la equivocada aquí. El destino queda fijado al momento de cotizar y no se puede cambiar después.
+5. Lee la cantidad a recibir y el desglose de comisiones.
+6. Conecta en Arbitrum y confirma. Aprueba antes el token si tu wallet lo pide.
+
+<Callout href="/swap/arbitrum-to-solana" cta="Abrir Arbitrum a Solana">
+Previsualiza la tasa en vivo y el desglose de comisiones para tu monto antes de firmar nada.
+</Callout>
+
+## ¿Cuánto cuesta el swap?
+
+En la ruta por defecto de ETH a SOL, la comisión de plataforma de Blockchains.Click es del 0,25 %. Se calcula aproximadamente sobre el valor en dólares que se entrega, así que, a modo de ilustración, un swap que entrega unos 500 USD lleva cerca de 1,25 USD en esa línea. Esa cifra es aritmética. Tu cotización en vivo tiene los montos reales.
+
+Los demás costos van aparte de ese 0,25 %:
+
+- **Gas de Arbitrum** del swap, y de la aprobación si la hay.
+- **Ejecución de Relay**, que Relay describe como 0,02 USD fijos más el gas estimado en la cadena de destino.
+- **Costo de swap**, que incluye comisiones de DEX, impacto en el precio y el costo del solver por rebalancear fondos entre cadenas.
+- **Comisión de plataforma de Relay**, que depende del tipo de ruta.
+
+Vender ARB o USDC en Arbitrum no añade nuestro segundo tramo de conversión. Ese tramo extra corresponde a vender en Solana un token distinto de SOL, algo que importa en el camino de vuelta.
+
+## ¿Vas a poder usar los tokens cuando lleguen?
+
+Si recibes SOL, ya tienes el activo que Solana usa para las comisiones. Si recibes USDC u otro token y la wallet no tiene SOL, vas a necesitar SOL antes de poder moverlo. Nuestra [recarga de gas](/blog/gas-top-up-cross-chain-swaps) no cubre Solana, así que consigue ese SOL por separado o recibe SOL primero.
+
+## ¿Qué cambia de Solana a Arbitrum?
+
+El destino pasa a ser una dirección 0x y el gas de origen pasa a ser SOL. Usa el [swap de Solana a Arbitrum](/swap/solana-to-arbitrum) para este sentido.
+
+Vender SOL es el caso simple. Vender otro token de Solana, como USDC, añade un tramo de conversión por Jupiter antes de Relay, y ese tramo puede llevar su propia comisión del 0,25 %. El desglose de la cotización muestra lo que aplica. En este sentido, la recarga de gas puede servirte si tu wallet de Arbitrum no tiene ETH; revisa la [guía de recarga de gas](/blog/gas-top-up-cross-chain-swaps) para ver cómo funciona.
+
+## ¿Qué pasa si el swap tarda o falla?
+
+Si tarda, revisa la transacción de origen y el estado del swap antes de volver a enviar nada. El tiempo de llegada depende de ambas redes y no está garantizado.
+
+Si la orden no se puede completar, los fondos pueden ser reembolsados en la cadena de origen, que en esta ruta es Arbitrum. Por eso revisa tu wallet de Arbitrum además de la de Solana. [Cómo funcionan los swaps cross-chain](/blog/how-cross-chain-swaps-work) explica los dos tramos y el caso de reembolso.
+
+## Sources
+
+- [Relay: Fees](https://docs.relay.link/how-it-works/fees)
+- [Jupiter: Bridges](https://docs.jup.ag/user-docs/onramp/deposit/bridges)

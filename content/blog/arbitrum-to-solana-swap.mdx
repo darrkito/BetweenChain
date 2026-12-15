@@ -1,0 +1,81 @@
+---
+title: "Arbitrum to Solana Swap: Steps, Fees and Checks"
+description: "How to swap Arbitrum to Solana with ETH, ARB or USDC: when an approval is needed, what gas to keep, the 0.25% fee and what happens if it fails."
+date: "2026-12-16"
+category: "Guides"
+chains: ["arbitrum", "solana"]
+faq:
+  - question: "Can I see the quote before connecting a wallet?"
+    answer: "Yes. Blockchains.Click lets you preview the live quote without connecting. You connect the Arbitrum wallet when you are ready to confirm."
+  - question: "Does the receiving Solana wallet have to be connected?"
+    answer: "No. The destination can be your own Solana wallet or another Solana address you specify, without connecting it."
+---
+
+<QuickFacts items='["Selling native ETH on Arbitrum needs no token approval", "ARB, USDC and other tokens may need an extra confirmation first", "Gas for the Arbitrum transaction is paid with ETH on Arbitrum", "Platform fee on the default ETH to SOL route: 0.25%, plus network and route costs", "Gas top-up does not cover Solana, so plan for SOL if you receive another token"]' />
+
+An Arbitrum to Solana swap sells a token you hold on Arbitrum and delivers a token on Solana, with no separate bridging step. What changes from one wallet to the next is which network your ETH is on, whether your token needs an approval and whether you have gas on both sides.
+
+## Is your ETH on Arbitrum or on Ethereum mainnet?
+
+Check the network next to the balance, because the ticker is ETH on both. If it says Arbitrum, use the [Arbitrum to Solana swap](/swap/arbitrum-to-solana). If it says Ethereum, use [Ethereum to Solana](/swap/ethereum-to-solana) or read the [ETH to SOL guide](/blog/how-to-swap-eth-to-sol).
+
+A wallet can show the same 0x address on both networks while holding separate balances. ETH on mainnet will not pay for a transaction you sign on Arbitrum.
+
+## Do ETH, ARB and USDC need a token approval?
+
+Native ETH does not. ARB, USDC and other tokens may ask you to approve the token first, which is a separate confirmation in your wallet before the swap itself.
+
+- **ETH on Arbitrum:** no token approval. It is also the asset you need for gas, so do not sell the entire balance.
+- **ARB:** choose it on the full swap page if it is offered and a quote loads. An approval may come first, and you still need ETH for gas.
+- **USDC on Arbitrum:** an approval may come first. Match the token's contract address as well as its name, since copies can share a name and symbol. If you only care about the cost of a USDC route, see [USDC cross-chain routes](/blog/usdc-cross-chain-swap-cheapest-route).
+
+When your wallet asks for an approval, read the token and the amount before accepting. You can [review and revoke approvals](/blog/revoke-token-approvals-crypto-security) later.
+
+## How to swap from Arbitrum to Solana
+
+Set both tokens first, then check the address, then confirm.
+
+1. Open the Arbitrum to Solana page. It starts with the native token on each side, ETH and SOL.
+2. To sell ARB or USDC, or to receive something other than SOL, pick a supported token on the full swap page.
+3. Enter the amount and leave ETH on Arbitrum for gas.
+4. Enter the receiving address from your Solana wallet. Your Arbitrum 0x address is the wrong one here. The destination is locked in at quote time and cannot be changed afterward.
+5. Read the received amount and the fee breakdown.
+6. Connect on Arbitrum and confirm. Approve the token first if your wallet asks.
+
+<Callout href="/swap/arbitrum-to-solana" cta="Open Arbitrum to Solana">
+Preview the live rate and fee breakdown for your amount before you sign anything.
+</Callout>
+
+## What does the swap cost?
+
+On the default ETH to SOL route, the Blockchains.Click platform fee is 0.25%. It is calculated on approximately the dollar value delivered, so as an illustration, a swap delivering about $500 carries about $1.25 on that line. That figure is arithmetic. Your live quote has the real amounts.
+
+The other costs are separate from that 0.25%:
+
+- **Arbitrum gas** for the swap, and for the approval if there is one.
+- **Relay execution**, which Relay describes as a fixed $0.02 plus estimated gas on the destination chain.
+- **Swap cost**, which includes DEX fees, price impact and the solver's cost of rebalancing funds between chains.
+- **Relay's own platform fee**, which depends on the type of route.
+
+Selling ARB or USDC on Arbitrum does not add our second conversion leg. That extra leg belongs to selling a token other than SOL on Solana, which matters on the way back.
+
+## Will you be able to use the tokens when they arrive?
+
+If you receive SOL, you have the asset Solana uses for fees. If you receive USDC or another token and the wallet holds no SOL, you will need SOL before you can move it. Our [gas top-up](/blog/gas-top-up-cross-chain-swaps) does not cover Solana, so arrange that SOL separately or receive SOL first.
+
+## What changes from Solana to Arbitrum?
+
+The destination becomes a 0x address and the source gas becomes SOL. Use the [Solana to Arbitrum swap](/swap/solana-to-arbitrum) for this direction.
+
+Selling SOL is the simple case. Selling another Solana token, such as USDC, adds a Jupiter conversion leg before Relay, and that leg can carry its own 0.25% fee. The quote's breakdown shows what applies. In this direction, gas top-up can be useful if your Arbitrum wallet has no ETH; check the [gas top-up guide](/blog/gas-top-up-cross-chain-swaps) for how it works.
+
+## What if the swap is slow or fails?
+
+If it is slow, check the source transaction and the swap status before sending anything again. Arrival time depends on both networks and is not guaranteed.
+
+If the order cannot be filled, the funds may be refunded on the source chain, which for this route is Arbitrum. So look at your Arbitrum wallet as well as the Solana one. [How cross-chain swaps work](/blog/how-cross-chain-swaps-work) explains the two legs and the refund case.
+
+## Sources
+
+- [Relay: Fees](https://docs.relay.link/how-it-works/fees)
+- [Jupiter: Bridges](https://docs.jup.ag/user-docs/onramp/deposit/bridges)
