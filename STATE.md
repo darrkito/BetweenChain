@@ -6,6 +6,15 @@ delete history (superseded entries stay for context, just note what replaced the
 
 ---
 
+## 2026-12-15 — Sitemap cut from 206 to 139 URLs
+
+Owner decision: only our own pages (99) plus the top 5 NFT collections per network (40, eight networks).
+- `SITEMAP_COLLECTIONS` in `lib/nft/indexable.ts` is a fixed list (7-day volume order on 2026-12-15). `isIndexableCollection` accepts it or `INDEXABLE_COLLECTIONS`, so a sitemap URL is never noindex. Collections that left the sitemap stay indexable.
+- **Open:** Sui is missing. Tradeport's API (`api.indexer.xyz/graphql`) answers 502 and `/nft?family=move` shows its error; pages have had no real name since at least 12-09. Add its top 5 when it answers again.
+- GSC: submitted 2026-12-15 07:37 UTC, pending with 0 errors. Check on 12-17.
+
+---
+
 ## 2026-12-09 — ETH(Arbitrum)→SOL swap fixes, trust redesign, Playwright suite
 
 **Bugs (live-reported, all fixed + deployed):**
