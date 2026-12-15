@@ -15,6 +15,7 @@ export const ES_TO_EN_BLOG_SLUG: Record<string, string> = {
   "mejor-wallet-swap-cross-chain-phantom-metamask": "best-wallet-cross-chain-swap-phantom-metamask",
   "revocar-aprobaciones-tokens-seguridad-crypto": "revoke-token-approvals-crypto-security",
   "como-cambiar-eth-a-sol": "how-to-swap-eth-to-sol",
+  "nfts-comprimidos-solana-guia-compradores": "compressed-nfts-solana-buyers",
 };
 
 export const EN_TO_ES_BLOG_SLUG: Record<string, string> = Object.fromEntries(

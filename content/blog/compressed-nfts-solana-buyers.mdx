@@ -1,0 +1,62 @@
+---
+title: "Compressed NFTs on Solana: What Buyers Should Know"
+description: "Compressed NFTs on Solana explained for buyers: how they differ from regular NFTs, why wallets may hide them, and a checklist to verify one."
+date: "2026-12-15"
+category: "Guides"
+chains: ["solana"]
+faq:
+  - question: "Can a compressed NFT be turned into a regular NFT?"
+    answer: "Bubblegum includes a decompress operation. This guide has not verified its cost or steps, so check the documentation of your wallet or marketplace before trying it."
+  - question: "Are compressed NFTs safer or riskier than regular NFTs?"
+    answer: "There is no general verdict. The documented risks are dependence on indexers to show and prove the data, and the need to verify the collection and creator before you interact."
+---
+
+<QuickFacts items='["A compressed NFT stores its data in a Merkle tree, and only the root hash is kept on-chain", "Wallets and marketplaces need an indexer that supports the DAS API to show them", "Check the verified collection and verified creator before you buy", "This guide does not promise that Blockchains.Click can buy compressed NFTs"]' />
+
+A compressed NFT (cNFT) on Solana is an NFT whose data is stored in a Merkle tree instead of in separate on-chain accounts. For a buyer, the practical effects are that it can be much cheaper to create, and that you need an indexer-aware wallet or marketplace to even see it.
+
+## What is a compressed NFT on Solana?
+
+A compressed NFT is an NFT stored as a leaf in a Merkle tree, with only the tree's root hash kept on-chain. A regular Solana NFT has its own mint, token and metadata accounts. A cNFT has none of those, which is why creating one costs far less. The program that manages them is called Bubblegum.
+
+The full data is not lost. It lives in the Solana ledger, and indexers serve it to apps.
+
+On cost, the Solana Foundation reported that at 20 December 2023, minting 1 million cNFTs cost $247.80, against more than $6 million on Ethereum. That is a dated figure from 2023, so do not treat it as a current price.
+
+## How is a compressed NFT different from a regular one for a buyer?
+
+The main difference is how you find and move it. A regular NFT sits in accounts any wallet can read directly. A compressed NFT can only be read through the Metaplex DAS API, on an RPC provider that indexes it. A call such as getAssetsByOwner returns the tokens, NFTs and compressed assets of a wallet.
+
+Moving a cNFT also needs a Merkle proof, which the DAS API provides. Bubblegum supports transfer, burn, delegate, redeem, decompress, verify creator and verify collection.
+
+The Solana Foundation also notes that compression adds complexity to the backend of web3 platforms, especially between RPC providers and developers. For you, that means support varies by app.
+
+## Why might a wallet or marketplace not show a compressed NFT?
+
+Because it may not use an indexer that supports the DAS API. Compressed NFTs have no token account to read, so an app that only looks at regular accounts will show an empty wallet. Support depends on the provider: Alchemy and Helius, for example, offer DAS methods, including proofs for compressed assets.
+
+If a cNFT is missing, that does not mean it is gone or fake. Try another wallet or explorer that lists compressed assets. This guide does not cover which specific wallets or marketplaces support cNFTs, royalties on them, or the cost and steps of decompressing, because we have not verified those.
+
+## How do I check a compressed NFT is real?
+
+Check three things before you buy or interact: the collection is verified, the creator is verified, and the data matches the on-chain root. Bubblegum has verify collection and verify creator operations for exactly this reason.
+
+1. **Verified collection.** Confirm the NFT belongs to the collection you expect, and that the collection is marked verified, not just named the same.
+2. **Verified creator.** Confirm the creator address is verified and matches the project's official channels.
+3. **On-chain root.** Indexer data can be checked against the root hash on-chain. If the data was altered, the fingerprint does not match.
+4. **Unexpected NFTs.** Treat an NFT you did not ask for as untrusted. Do not click links or connect your wallet to sites it points to. See [swap security basics](/blog/swap-security-101) and the [security page](/security).
+
+## Can you buy compressed NFTs on Blockchains.Click?
+
+This guide does not promise it. Blockchains.Click offers cross-chain NFT buying on Solana, EVM and Sui, and its collection pages are on the [NFT page](/nft). Check the collection page itself for what a listing supports, and do not assume a compressed NFT can be bought there.
+
+If you want SOL to buy on Solana, you can swap into it first. For example, [Ethereum to Solana](/swap/ethereum-to-solana) uses a flat 0.25% platform fee for the default native-token swap, plus network gas. For the Solana versus Ethereum picture, read [Solana vs Ethereum NFTs](/blog/solana-vs-ethereum-nfts), and for how cross-chain buying works, see [cross-chain NFT buying](/blog/cross-chain-nft-buying-democratized).
+
+<Callout href="/nft" cta="Browse NFT collections">Check each collection page for what it supports before you buy.</Callout>
+
+## Sources
+
+- Helius, Solana NFT compression: https://www.helius.dev/blog/solana-nft-compression
+- Solana Foundation, State compression update, December 2023: https://solana.com/news/state-compression-update-december-2023
+- QuickNode, Metaplex DAS API: https://www.quicknode.com/metaplex-das-api
+- Alchemy, DAS APIs for Solana: https://www.alchemy.com/docs/reference/alchemy-das-apis-for-solana.md

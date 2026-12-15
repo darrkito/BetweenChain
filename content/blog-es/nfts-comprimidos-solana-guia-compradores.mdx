@@ -1,0 +1,62 @@
+---
+title: "NFT comprimidos en Solana: lo que debe saber el comprador"
+description: "NFT comprimidos en Solana: en qué se diferencian de un NFT normal, por qué una wallet puede no mostrarlos y cómo verificarlos."
+date: "2026-12-15"
+category: "Guides"
+chains: ["solana"]
+faq:
+  - question: "¿Se puede convertir un NFT comprimido en un NFT normal?"
+    answer: "Bubblegum incluye una operación de decompress. Esta guía no ha verificado su coste ni sus pasos, así que revisa la documentación de tu wallet o marketplace antes de intentarlo."
+  - question: "¿Los NFT comprimidos son más seguros o más arriesgados que los normales?"
+    answer: "No hay un veredicto general. Los riesgos documentados son la dependencia de indexadores para mostrar y probar los datos, y la necesidad de verificar la colección y el creador antes de interactuar."
+---
+
+<QuickFacts items='["Un NFT comprimido guarda sus datos en un árbol de Merkle y solo el hash raíz queda en la cadena", "Las wallets y marketplaces necesitan un indexador compatible con la DAS API para mostrarlos", "Revisa la colección verificada y el creador verificado antes de comprar", "Esta guía no promete que Blockchains.Click pueda comprar NFT comprimidos"]' />
+
+Un NFT comprimido (cNFT) en Solana es un NFT cuyos datos se guardan en un árbol de Merkle en lugar de en cuentas separadas en la cadena. Para quien compra, el efecto práctico es que puede ser mucho más barato de crear y que necesitas una wallet o marketplace con indexador para siquiera verlo.
+
+## ¿Qué es un NFT comprimido en Solana?
+
+Un NFT comprimido es un NFT guardado como hoja de un árbol de Merkle, con solo el hash raíz del árbol en la cadena. Un NFT normal de Solana tiene sus propias cuentas de mint, token y metadatos. Un cNFT no tiene ninguna, y por eso crearlo cuesta mucho menos. El programa que los gestiona se llama Bubblegum.
+
+Los datos completos no se pierden. Viven en el ledger de Solana y los indexadores los sirven a las apps.
+
+En costes, la Fundación Solana informó que a 20 de diciembre de 2023 acuñar 1 millón de cNFT costaba 247,80 $, frente a más de 6 millones de $ en Ethereum. Es una cifra fechada de 2023, así que no la tomes como precio actual.
+
+## ¿En qué se diferencia un NFT comprimido de uno normal para el comprador?
+
+La diferencia principal es cómo lo encuentras y lo mueves. Un NFT normal está en cuentas que cualquier wallet puede leer directamente. Un NFT comprimido solo se puede leer mediante la Metaplex DAS API, con un proveedor RPC que indexe. Una llamada como getAssetsByOwner devuelve los tokens, NFT y activos comprimidos de una wallet.
+
+Mover un cNFT también exige una prueba de Merkle, que da la DAS API. Bubblegum admite transferir, quemar, delegar, redeem, decompress, verificar creador y verificar colección.
+
+La Fundación Solana también reconoce que la compresión añade complejidad al backend de las plataformas web3, sobre todo entre proveedores RPC y desarrolladores. Para ti, eso significa que el soporte varía según la app.
+
+## ¿Por qué una wallet o marketplace puede no mostrar un NFT comprimido?
+
+Porque puede no usar un indexador compatible con la DAS API. Los NFT comprimidos no tienen cuenta de token que leer, así que una app que solo mira cuentas normales mostrará la wallet vacía. El soporte depende del proveedor: Alchemy y Helius, por ejemplo, ofrecen métodos DAS, incluidas pruebas para activos comprimidos.
+
+Si falta un cNFT, eso no significa que haya desaparecido ni que sea falso. Prueba otra wallet o explorador que liste activos comprimidos. Esta guía no cubre qué wallets o marketplaces concretos admiten cNFT, ni las regalías, ni el coste y los pasos de decompress, porque no los hemos verificado.
+
+## ¿Cómo compruebo que un NFT comprimido es auténtico?
+
+Revisa tres cosas antes de comprar o interactuar: que la colección esté verificada, que el creador esté verificado y que los datos coincidan con la raíz en la cadena. Bubblegum tiene operaciones de verificar colección y verificar creador justo para esto.
+
+1. **Colección verificada.** Confirma que el NFT pertenece a la colección que esperas y que está marcada como verificada, no solo con el mismo nombre.
+2. **Creador verificado.** Confirma que la dirección del creador está verificada y coincide con los canales oficiales del proyecto.
+3. **Raíz en la cadena.** Los datos del indexador se pueden comprobar contra el hash raíz en la cadena. Si los datos se alteraron, la huella no coincide.
+4. **NFT inesperados.** Trata como no confiable un NFT que no pediste. No hagas clic en enlaces ni conectes tu wallet a sitios a los que apunte. Mira los [conceptos básicos de seguridad en swaps](/blog/swap-security-101) y la [página de seguridad](/security).
+
+## ¿Se pueden comprar NFT comprimidos en Blockchains.Click?
+
+Esta guía no lo promete. Blockchains.Click ofrece compra cross-chain de NFT en Solana, EVM y Sui, y sus páginas de colección están en la [página de NFT](/nft). Revisa la página de cada colección para ver qué admite el listado, y no des por hecho que un NFT comprimido se pueda comprar ahí.
+
+Si quieres SOL para comprar en Solana, puedes cambiar a SOL primero. Por ejemplo, [Ethereum a Solana](/swap/ethereum-to-solana) usa una comisión de plataforma fija de 0,25% para el swap predeterminado de token nativo, más el gas de la red. Para comparar Solana y Ethereum, lee [NFT en Solana vs Ethereum](/blog/solana-vs-ethereum-nfts), y para ver cómo funciona la compra cross-chain, mira la [compra cross-chain de NFT](/blog/cross-chain-nft-buying-democratized).
+
+<Callout href="/nft" cta="Ver colecciones de NFT">Revisa la página de cada colección para ver qué admite antes de comprar.</Callout>
+
+## Fuentes
+
+- Helius, compresión de NFT en Solana: https://www.helius.dev/blog/solana-nft-compression
+- Fundación Solana, actualización de state compression, diciembre de 2023: https://solana.com/news/state-compression-update-december-2023
+- QuickNode, Metaplex DAS API: https://www.quicknode.com/metaplex-das-api
+- Alchemy, DAS APIs para Solana: https://www.alchemy.com/docs/reference/alchemy-das-apis-for-solana.md
