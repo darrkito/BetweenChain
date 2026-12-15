@@ -110,6 +110,19 @@ export const INDEXABLE_COLLECTIONS = new Set([
   "tradeport/0x8894fa02fc6f36cbc485ae9145d05f247a78e220814fb8419ab261bd81f08f32",
 ]);
 
+/** Top 5 per network by 7-day volume as shown on /nft on 2026-12-15. A fixed list on purpose: a live ranking would add and drop URLs on every crawl. Sui is missing because Tradeport's API is down; add its top 5 when it answers again. */
+export const SITEMAP_COLLECTIONS: Record<string, string[]> = {
+  solana: ["magiceden/okay_bears", "magiceden/tomorrowland_winter", "magiceden/famous_fox_federation", "magiceden/degods", "magiceden/the_reflection_of_love"],
+  ethereum: ["opensea/cryptopunks", "opensea/boredapeyachtclub", "opensea/pudgypenguins", "opensea/mutant-ape-yacht-club", "opensea/argonauts"],
+  base: ["opensea/re-gens", "opensea/shredding-sassy-base", "opensea/gribbits", "opensea/dyli", "opensea/collector-crypt-base"],
+  polygon: ["opensea/courtyard-nft", "opensea/sandbox", "opensea/galaxy-habbos", "opensea/sunflower-land", "opensea/avenged-sevenfold-concert-tickets"],
+  arbitrum: ["opensea/footium-players", "opensea/footium-clubs", "opensea/zeeverse-items", "opensea/trex-rexy", "opensea/smol-brains"],
+  optimism: ["opensea/apetimism", "opensea/boredtown", "opensea/optiapeyachtclub", "opensea/optimism-name-service", "opensea/optichads"],
+  avalanche: ["opensea/forge-keys", "opensea/nochillio", "opensea/steadynftavax", "opensea/msu-name", "opensea/bloodloop-opensea-collaboration"],
+  robinhood: ["opensea/yield-field-deeds", "opensea/hooja", "opensea/stonkbrokers-434284142", "opensea/tmo-initiates", "opensea/spacerz-rh"],
+};
+
 export function isIndexableCollection(vendor: string, slug: string): boolean {
-  return INDEXABLE_COLLECTIONS.has(`${vendor}/${slug}`);
+  const collection = `${vendor}/${slug}`;
+  return INDEXABLE_COLLECTIONS.has(collection) || Object.values(SITEMAP_COLLECTIONS).some((collections) => collections.includes(collection));
 }

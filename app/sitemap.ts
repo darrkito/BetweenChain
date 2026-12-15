@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { INDEXABLE_COLLECTIONS } from "@/lib/nft/indexable";
+import { SITEMAP_COLLECTIONS } from "@/lib/nft/indexable";
 import { getAllBlogPosts, getAllBlogPostsEs } from "@/lib/content/blog";
 import { SWAP_PAIRS, SWAP_PAIRS_UPDATED } from "@/lib/content/swapPairs";
 import { getAllGames } from "@/lib/content/games";
@@ -9,11 +9,11 @@ import { EN_TO_ES_BLOG_SLUG, ES_TO_EN_BLOG_SLUG } from "@/lib/content/blogEsMap"
 const SITE_URL = "https://blockchains.click";
 
 function nftCollectionEntries(): MetadataRoute.Sitemap {
-  return Array.from(INDEXABLE_COLLECTIONS, (collection) => {
+  return Object.values(SITEMAP_COLLECTIONS).flat().map((collection) => {
     const [vendor, slug] = collection.split("/");
     return {
       url: `${SITE_URL}/nft/${vendor}/${encodeURIComponent(slug)}`,
-      changeFrequency: "hourly",
+      changeFrequency: "daily",
     };
   });
 }
