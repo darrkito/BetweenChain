@@ -17,6 +17,7 @@ export const ES_TO_EN_BLOG_SLUG: Record<string, string> = {
   "como-cambiar-eth-a-sol": "how-to-swap-eth-to-sol",
   "nfts-comprimidos-solana-guia-compradores": "compressed-nfts-solana-buyers",
   "swap-de-arbitrum-a-solana": "arbitrum-to-solana-swap",
+  "puente-de-solana-a-base": "solana-to-base-bridge",
 };
 
 export const EN_TO_ES_BLOG_SLUG: Record<string, string> = Object.fromEntries(

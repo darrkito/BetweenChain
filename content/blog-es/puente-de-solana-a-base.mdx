@@ -1,0 +1,55 @@
+---
+title: "De Solana a Base: cómo puentear SOL o USDC"
+metaTitle: "Puente de Solana a Base: SOL o USDC"
+description: "Puente de Solana a Base: cambia SOL por ETH o USDC por USDC, revisa la dirección en Base y conoce en qué difiere el bridge oficial de Base."
+date: "2026-12-22"
+updatedDate: "2026-12-22"
+category: "Guides"
+chains: ["solana", "base"]
+faq:
+  - question: "¿Necesito conectar una wallet de Base?"
+    answer: "No. Firmas con tu wallet de Solana. El destino en Base puede ser tu propia wallet u otra dirección que indiques, y no necesita estar conectada."
+  - question: "¿Cuánto tarda un swap de Solana a Base?"
+    answer: "Depende de las condiciones de red en ambas cadenas. Blockchains.Click no garantiza un tiempo fijo."
+---
+
+Para mover fondos de Solana a Base en Blockchains.Click, cambia SOL por ETH, o cambia USDC en Solana por USDC en Base. No hay un paso manual de bridge aparte. Si necesitas el propio SOL en Base, revisa el bridge oficial de Base, explicado más abajo.
+
+## Cómo puentear SOL o USDC de Solana a Base
+
+Elige los tokens, lee la cotización en vivo, revisa la dirección en Base y firma con tu wallet de Solana.
+
+1. Abre el [swap de Solana a Base](/swap/solana-to-base). Empieza con SOL en Solana y ETH en Base. Para USDC, cambia ambos tokens a USDC en la [página de swap completa](/swap).
+2. Escribe el monto. Deja algo de SOL en tu wallet para el gas de red. Un primer envío pequeño te permite probar la ruta.
+3. Lee la cotización en vivo y su desglose de comisiones. Puedes hacerlo antes de conectar una wallet.
+4. Comprueba que la cadena de destino sea Base y verifica la dirección. Queda fijada al cotizar y no se puede cambiar después.
+5. Conecta tu wallet de Solana y confirma.
+6. Busca la dirección de destino en un explorador de bloques de Base y revisa el token y el monto recibidos.
+
+Relay se encarga del tramo entre las dos cadenas.
+
+<Callout href="/swap/solana-to-base" cta="Abrir Solana a Base">¿Quieres ver las cifras para tu propio monto?</Callout>
+
+## ¿Cuánto cuesta puentear de Solana a Base?
+
+El swap por defecto de SOL a ETH cuesta una comisión de plataforma de 0.25% más el gas de red. Si eliges otros tokens, como USDC, revisa el desglose de comisiones en tu cotización antes de firmar.
+
+## ¿Puedes usar el bridge oficial de Base?
+
+Sí, para SOL y tokens SPL. Su documentación no menciona USDC. El SOL llega a Base como un token ERC20, no como ETH.
+
+La transferencia de Solana a Base tiene tres etapas:
+
+1. El SOL se bloquea en una bóveda en Solana.
+2. Esperas a que los validadores preaprueben el mensaje.
+3. El mensaje se ejecuta en Base, que acuña la versión ERC20 de SOL.
+
+Un relayer opcional puede pagar por adelantado el gas de Base si la transacción incluye la instrucción PayForRelay.
+
+Base advierte que una llamada que no se puede ejecutar en Base no se puede deshacer. Si una transferencia de tokens lleva una llamada que falla, los tokens de esa transacción quedan bloqueados.
+
+Para una ruta relacionada en sentido contrario entre cadenas, lee nuestra guía para [cambiar ETH a SOL](/es/blog/como-cambiar-eth-a-sol).
+
+## Fuentes
+
+- [Documentación de Base: bridge Base-Solana](https://docs.base.org/base-chain/network-information/base-solana-bridge.md)
